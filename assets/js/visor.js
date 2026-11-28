@@ -338,6 +338,19 @@
     L.DomEvent.disableClickPropagation(control);
     L.DomEvent.disableScrollPropagation(control);
 
+    // The result note is transient: it would otherwise stay over the map.
+    let feedbackTimer;
+    const clearFeedback = () => {
+      clearTimeout(feedbackTimer);
+      feedback.textContent = '';
+    };
+    new MutationObserver(() => {
+      clearTimeout(feedbackTimer);
+      if (feedback.textContent) feedbackTimer = setTimeout(clearFeedback, 6000);
+    }).observe(feedback, { childList: true, characterData: true, subtree: true });
+    // Area clicks stop at the layer, so also clear when one opens its popup.
+    map.on('click dragstart popupopen', clearFeedback);
+
     button.addEventListener('click', async () => {
       if (!navigator.geolocation) {
         feedback.textContent = 'Tu navegador no permite obtener la ubicación.';
@@ -370,6 +383,7 @@
         userMarker?.remove();
         userMarker = L.circleMarker(userCenter, {
           pane: 'user-location',
+          renderer: userLocationRenderer,
           radius: 7,
           color: '#fff',
           weight: 2,
@@ -412,7 +426,14 @@
     });
     return control;
   };
-  map.createPane('user-location').style.zIndex = '450';
+  // With preferCanvas, a marker in its own pane gets a canvas covering the
+  // whole map above the postal areas, which swallows every click on them.
+  // Draw it with SVG and let the pane pass events through, so only the dot
+  // itself (for its tooltip) is interactive.
+  const userLocationPane = map.createPane('user-location');
+  userLocationPane.style.zIndex = '450';
+  userLocationPane.style.pointerEvents = 'none';
+  const userLocationRenderer = L.svg({ pane: 'user-location' });
   locateControl.addTo(map);
 
   async function lookupPostalCode(coords, signal) {

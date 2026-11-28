@@ -174,7 +174,7 @@
     font-size: .75rem;
     padding-inline: .4rem;
   }
-  .postal-map-app :is(.viewer-controls, .postal-map-actions) :is(.form-control, .btn) {
+  .postal-map-app .viewer-controls :is(.form-control, .btn) {
     min-height: 44px;
   }
   .postal-map-app :is(#postal-prefix, #postal-code, #address-query, #share-url, #code-filter, #code-list) {
@@ -790,9 +790,7 @@
   #postal-code,
   #address-query,
   #postal-search button,
-  #address-search button[type="submit"],
-  .postal-map-actions > button,
-  .postal-map-actions > details > summary {
+  #address-search button[type="submit"] {
     min-height: 44px;
   }
   .help-toggle {
@@ -802,10 +800,20 @@
   .share-label-detail {
     display: none;
   }
+  /* Compact ribbon: 32px buttons, as on desktop, still above the
+     WCAG 2.2 AA 24px target minimum. */
   .postal-map-actions > button,
   .postal-map-actions > details > summary {
+    box-sizing: border-box;
+    min-height: 32px;
+    padding-block: 0.2rem;
     font-size: 0.75rem;
     padding-inline: 0.4rem;
+  }
+  /* The CP list summary keeps its native marker (display: list-item), so
+     centre its 18px line in the 32px row with padding instead of flexbox. */
+  .postal-map-actions > .postal-code-browser > summary {
+    padding-block: 7px;
   }
   .prefix-row {
     grid-template-columns: auto minmax(0, 1fr) auto 44px;
@@ -837,7 +845,7 @@
     min-height: 40dvh;
   }
   .postal-map-actions {
-    min-height: 44px;
+    padding-block: 0.25rem;
   }
   .postal-legend-content {
     top: var(--legend-top, 12rem);
