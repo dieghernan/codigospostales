@@ -216,7 +216,7 @@ existan otros CP entre los puntos consultados o en componentes no muestreados.
 ## Sitio web y visor
 
 La web del proyecto se encuentra en `docs/` y utiliza **Jekyll** con **Chulapa** y la
-skin **Focal**. Para previsualizarla con **Ruby** y **Bundler** instalados:
+skin **Media**. Para previsualizarla con **Ruby** y **Bundler** instalados:
 
 ```sh
 cd docs
@@ -325,7 +325,7 @@ posteriores. También puede ejecutarse manualmente desde GitHub Actions.
 Se ha utilizado **OpenAI Codex** como apoyo en el desarrollo del código,
 la redacción y revisión de la documentación y la preparación del sitio web.
 Los banners del proyecto se generan con geometrías reales mediante
-`scripts/focal_banners.py`, con Fira Sans y la paleta de **Focal**. Estas
+`scripts/media_banners.py`, con Mona Sans, Source Serif 4 y la paleta de **Media**. Estas
 herramientas no son la fuente de los datos geográficos: se utilizan las
 direcciones de CartoCiudad y los límites administrativos de Goerlich y
 Pérez Vázquez, referenciados en este documento.

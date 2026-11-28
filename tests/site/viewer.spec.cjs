@@ -28,7 +28,7 @@ test('transitions hover fill and restores it without losing selection', async ({
     window.testArea.fire('click');
     window.testArea.fire('mouseout');
   });
-  await expect.poll(() => page.evaluate(() => window.testArea.options.fillColor)).toBe('#ff9285');
+  await expect.poll(() => page.evaluate(() => window.testArea.options.fillColor)).toBe('#ffc017');
   await expect(page.locator('.leaflet-popup-content')).toContainText('Código postal');
 });
 

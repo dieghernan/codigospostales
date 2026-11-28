@@ -2,6 +2,7 @@
 
 ## En desarrollo
 
+- La web migra de la skin Focal a Media: tipografías Mona Sans y Source Serif 4, nuevos banners e iconos, y visor retematizado con la paleta de Media (selección en amarillo, acentos en verde).
 - La web adopta la skin Focal, con nuevos banners, iconos y colores de selección en el visor.
 - El visor unifica sus formularios con Focal, permite cerrar el enlace compartido y conserva los márgenes del tema en la página de presentación.
 - El visor incorpora controles plegables en móvil, una leyenda lateral y estados de carga, y mejora el cierre del panel de capas y la selección de áreas.

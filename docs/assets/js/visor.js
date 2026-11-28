@@ -81,7 +81,7 @@
   });
 
   const selectedStyle = {
-    color: '#262626', weight: 4, fillColor: '#ff9285', fillOpacity: 0.5
+    color: '#242424', weight: 4, fillColor: '#ffc017', fillOpacity: 0.5
   };
   const hoverStyle = {
     color: '#142c3d', weight: 3, fillColor: '#58a879', fillOpacity: 0.5
