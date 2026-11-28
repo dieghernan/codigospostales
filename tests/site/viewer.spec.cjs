@@ -577,3 +577,22 @@ test('replaces a stalled background spinner with a useful message and recovers a
   release();
   await expect(page.locator('#map-background-status')).toBeHidden();
 });
+
+test('keeps postal areas clickable after geolocating and clears the location note', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 41.3874, longitude: 2.1686 });
+  await page.route('**/reverseGeocode?*', route => route.fulfill({ json: { postalCode: '08002' } }));
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(mapPath);
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
+  await page.getByRole('button', { name: 'Localizarme', exact: true }).click();
+  const note = page.locator('.postal-locate-status');
+  await expect(note).toHaveText('Ubicación encontrada. Se muestran las áreas 08xxx.');
+  const map = await page.locator('#postal-map').boundingBox();
+  const point = { x: map.x + map.width / 2 + 60, y: map.y + map.height / 2 + 40 };
+  // The user-location layer must not cover the postal areas.
+  expect(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y).closest('.leaflet-user-location-pane') === null, point)).toBe(true);
+  await page.mouse.click(point.x, point.y);
+  await expect(page.locator('.leaflet-popup-content')).toContainText('Código postal');
+  await expect(note).toBeEmpty();
+});
