@@ -57,7 +57,7 @@ publisher:
 
 
 chulapa-skin:
-  skin: focal
+  skin: media
   highlight: github
 
 webmentions:

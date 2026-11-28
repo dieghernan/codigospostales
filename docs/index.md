@@ -197,7 +197,7 @@ Si utilizas estos datos, cita el proyecto de la siguiente forma:
 Se ha utilizado **OpenAI Codex** como apoyo en el desarrollo del código,
 la redacción y revisión de la documentación y la preparación de este sitio web.
 Los banners del proyecto se generan con geometrías reales mediante
-`scripts/focal_banners.py`, con Fira Sans y la paleta de **Focal**. Estas
+`scripts/media_banners.py`, con Mona Sans, Source Serif 4 y la paleta de **Media**. Estas
 herramientas no son la fuente de los datos geográficos: las fuentes y los
 trabajos metodológicos utilizados se citan a continuación.
 
