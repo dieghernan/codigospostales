@@ -26,6 +26,9 @@
   height: 100vh;
   height: 100dvh;
   color: #333;
+  /* Media sets body copy in Source Serif 4; the viewer is UI, so it uses
+     the skin's sans face (as it did under Focal) and stays compact on phones. */
+  font-family: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .postal-map-toolbar {
   display: flex;
