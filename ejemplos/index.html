@@ -6,7 +6,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa -->
     <!-- Repo: https://github.com/dieghernan/chulapa -->
-    <!-- Page build 2026-11-25 -->
+    <!-- Page build 2026-11-28 -->
     <!-- Jekyll Version 4.4.1 -->
     <!-- Google structured data -->
     <script type="application/ld+json">
@@ -147,7 +147,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/codigospostales/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/codigospostales/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/codigospostales/manifest.webmanifest">
-<meta name="theme-color" content="#ff9285">
+<meta name="theme-color" content="#ffffff">
 <meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
 <link rel="author" href="https://dieghernan.github.io/">
 <link rel="describedby" type="text/plain" title="Información para asistentes de IA" href="https://dieghernan.github.io/codigospostales/llms.txt">
@@ -206,8 +206,7 @@ abarcar varias provincias. Una selección por provincia requiere un criterio
 espacial sobre sus límites administrativos.</p>
 <p>Los códigos postales tienen cinco dígitos y se conservan como texto para
 mantener los ceros iniciales. Para otro dominio, cambia <code class="language-plaintext highlighter-rouge">'28%'</code> por el prefijo
-deseado seguido de <code class="language-plaintext highlighter-rouge">%</code>, por ejemplo <code class="language-plaintext highlighter-rouge">'080%'</code> para <code class="language-plaintext highlighter-rouge">080xx</code>.</p>
-<h2 id="inicio-rápido">Inicio rápido</h2>
+deseado seguido de <code class="language-plaintext highlighter-rouge">%</code>, por ejemplo <code class="language-plaintext highlighter-rouge">'080%'</code> para <code class="language-plaintext highlighter-rouge">080xx</code>.</p><h2 id="inicio-rápido">Inicio rápido<a href="#inicio-rápido" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Inicio rápido</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ol>
  <li><a href="/codigospostales/#archivos-disponibles">Descarga el consolidado simplificado</a> para visualizar o el completo para análisis. No necesitas clonar el repositorio ni instalar <strong>Git LFS</strong> si usas esas descargas directas.</li>
  <li>Guarda el archivo en una carpeta <code class="language-plaintext highlighter-rouge">data/</code> de tu directorio de trabajo e instala las dependencias del ejemplo elegido.</li>
@@ -216,8 +215,7 @@ deseado seguido de <code class="language-plaintext highlighter-rouge">%</code>, 
 <p>Ambos productos contienen las capas <code class="language-plaintext highlighter-rouge">codigos_postales</code> y <code class="language-plaintext highlighter-rouge">pendientes</code>.
 Los archivos provinciales son intermedios de generación. Los ejemplos utilizan
 los consolidados. Para analizar la geometría completa, cambia la ruta a
-<code class="language-plaintext highlighter-rouge">data/codigos_postales.gpkg</code>. Las áreas son estimadas, no oficiales.</p>
-<h2 id="qgis"><strong>QGIS</strong></h2>
+<code class="language-plaintext highlighter-rouge">data/codigos_postales.gpkg</code>. Las áreas son estimadas, no oficiales.</p><h2 id="qgis"><strong>QGIS</strong><a href="#qgis" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to QGIS</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <ol>
  <li>Arrastra el GeoPackage descargado a <strong>QGIS</strong> y selecciona la capa <code class="language-plaintext highlighter-rouge">codigos_postales</code>.</li>
  <li>Abre el filtro de la capa e introduce <code class="language-plaintext highlighter-rouge">"COD_POSTAL" LIKE '28%'</code> para ver los códigos con prefijo 28. Para un CP concreto, usa <code class="language-plaintext highlighter-rouge">"COD_POSTAL" = '08001'</code>.</li>
@@ -225,8 +223,7 @@ los consolidados. Para analizar la geometría completa, cambia la ruta a
 </ol>
 <p>El filtro por prefijo selecciona códigos completos, sin recortar por provincia.
 La versión simplificada sirve para visualizar. El campo <code class="language-plaintext highlighter-rouge">AREA_M2</code> de sus
-pendientes conserva la superficie del consolidado completo.</p>
-<h2 id="r"><strong>R</strong></h2>
+pendientes conserva la superficie del consolidado completo.</p><h2 id="r"><strong>R</strong><a href="#r" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to R</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Instala <strong>sf</strong> y <strong>ggplot2</strong> con <code class="language-plaintext highlighter-rouge">install.packages(c("sf", "ggplot2"))</code>.</p>
 <div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">library</span><span class="p">(</span><span class="n">sf</span><span class="p">)</span><span class="w">
 </span><span class="n">library</span><span class="p">(</span><span class="n">ggplot2</span><span class="p">)</span><span class="w">
@@ -265,8 +262,7 @@ pendientes conserva la superficie del consolidado completo.</p>
   </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w">
   </span><span class="n">dpi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">160</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span></code></pre></div></div>
-<h2 id="python"><strong>Python</strong></h2>
+</span></code></pre></div></div><h2 id="python"><strong>Python</strong><a href="#python" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Python</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p>Instala <strong>GeoPandas</strong>, <strong>Pyogrio</strong>, <strong>Matplotlib</strong> y sus dependencias con
 <code class="language-plaintext highlighter-rouge">pip install -r scripts/requirements-ejemplos.txt</code>. Este archivo fija las
 versiones del entorno utilizado para comprobar el ejemplo.</p>
@@ -302,8 +298,7 @@ versiones del entorno utilizado para comprobar el ejemplo.</p>
     <span class="sh">"</span><span class="s">docs/assets/img/codigos-postales-28-python.png</span><span class="sh">"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">160</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="sh">"</span><span class="s">white</span><span class="sh">"</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="p">.</span><span class="nf">close</span><span class="p">(</span><span class="n">ax</span><span class="p">.</span><span class="n">figure</span><span class="p">)</span>
-</code></pre></div></div>
-<h2 id="previsualización">Previsualización</h2>
+</code></pre></div></div><h2 id="previsualización">Previsualización<a href="#previsualización" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Previsualización</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
 <p><img src="/codigospostales/assets/img/codigos-postales-28.png" alt="Mapa de las delimitaciones estimadas de los códigos postales con prefijo 28, con relleno azul claro y contornos oscuros." /></p>
 <p>La imagen mostrada se genera con <code class="language-plaintext highlighter-rouge">source("scripts/ejemplo_prefijo.R")</code> desde
 la raíz del repositorio y se guarda en

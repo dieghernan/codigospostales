@@ -14,7 +14,7 @@
   width: 100%;
   height: 75vh;
   min-height: 540px;
-  border: 1px solid #a8c4cb;
+  border: 1px solid #e6e6e6;
   margin-bottom: 2rem;
 }
 .postal-map-page {
@@ -26,6 +26,9 @@
   height: 100vh;
   height: 100dvh;
   color: #333;
+  /* Media sets body copy in Source Serif 4; the viewer is UI, so it uses
+     the skin's sans face (as it did under Focal) and stays compact on phones. */
+  font-family: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .postal-map-toolbar {
   display: flex;
@@ -34,13 +37,13 @@
   justify-content: flex-start;
   gap: 0.15rem 0.75rem;
   padding: 0.25rem 0.7rem;
-  background: #f2f1f1;
+  background: #f2f2f2;
   font-size: 0.75rem;
   line-height: 1.3;
   flex: none;
 }
 .postal-map-toolbar a {
-  color: #262626;
+  color: #242424;
   font-weight: 600;
   text-decoration: none;
 }
@@ -51,7 +54,7 @@
 .postal-map-toolbar span {
   margin-left: auto;
 }
-/* Use Focal's Bootstrap controls consistently throughout the viewer. */
+/* Use Media's Bootstrap controls consistently throughout the viewer. */
 .postal-map-app .viewer-controls,
 .postal-map-app .postal-map-actions {
   font-family: inherit;
@@ -64,7 +67,7 @@
   border: 1px solid #ced4da;
   border-radius: .25rem;
   background-color: #fff;
-  color: #262626;
+  color: #242424;
   font-family: inherit;
   font-size: .875rem;
   line-height: 1.5;
@@ -82,24 +85,24 @@
   text-transform: none;
 }
 .postal-map-app :is(#postal-search, #address-search, #browse-codes) .btn-primary {
-  background: #ff9285;
-  border-color: #ff9285;
-  color: #262626;
+  background: #242424;
+  border-color: #242424;
+  color: #fff;
 }
 .postal-map-app :is(#postal-search, #address-search, #browse-codes) .btn-primary:hover {
-  background: #ff7160;
-  border-color: #ff7160;
+  background: #000;
+  border-color: #000;
 }
 .postal-map-app .postal-map-actions #share-view {
   background: #fff;
-  color: #6e6e6e;
-  border-color: #6e6e6e;
+  color: #555555;
+  border-color: #555555;
   font-weight: 400;
   font-size: .75rem;
   padding: .2rem .4rem;
 }
 .postal-map-app .postal-map-actions #share-view:hover {
-  background: #6e6e6e;
+  background: #555555;
   color: #fff;
 }
 .postal-map-app #code-list {
@@ -115,7 +118,7 @@
 #postal-map .leaflet-popup-content-wrapper,
 #postal-map .leaflet-tooltip {
   background: #fff;
-  color: #262626;
+  color: #242424;
   border: 1px solid #ced4da;
   border-radius: .25rem;
   box-shadow: none;
@@ -130,7 +133,7 @@
   line-height: 1.5;
 }
 #postal-map .leaflet-popup-content strong {
-  color: #262626;
+  color: #242424;
   font-size: inherit;
   font-weight: 600;
 }
@@ -143,20 +146,20 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  color: #262626;
-  font: 1.125rem/1 "Fira Sans", sans-serif;
+  color: #242424;
+  font: 1.125rem/1 "Mona Sans", sans-serif;
   border-radius: .25rem;
   text-decoration: none;
 }
 #postal-map .leaflet-popup-close-button:hover {
-  background: #fff0ed;
+  background: #f2f2f2;
 }
 #postal-map .leaflet-popup-close-button:focus-visible {
-  outline: 2px solid #262626;
+  outline: 2px solid #242424;
   outline-offset: -3px;
 }
 .postal-map-app :is(input, select, button):focus-visible {
-  outline: 2px solid #262626;
+  outline: 2px solid #242424;
   outline-offset: 2px;
 }
 @media (max-width: 600px) {
@@ -233,7 +236,7 @@
 #map-status[data-state="error"] {
   grid-column: 1 / -1;
   white-space: normal;
-  color: #965047;
+  color: #a83f3f;
 }
 .help-toggle {
   flex: none;
@@ -285,11 +288,11 @@
 }
 .tab:hover {
   color: #222;
-  background: #f2f1f1;
+  background: #f2f2f2;
 }
 .tab.active {
-  color: #965047;
-  border-bottom-color: #965047;
+  color: #156d12;
+  border-bottom-color: #1a8917;
   font-weight: 600;
 }
 .tab-panel {
@@ -358,7 +361,7 @@
 }
 #address-results button:hover,
 #address-results button:focus-visible {
-  background: #fff0ed;
+  background: #f2f2f2;
 }
 .postal-map-actions {
   position: relative;
@@ -372,13 +375,13 @@
 }
 .postal-map-actions #share-view {
   background: #fff;
-  color: #965047;
+  color: #156d12;
   border-color: #bbb;
   font-weight: 600;
 }
 .postal-map-actions #share-view:hover {
-  background: #f2f1f1;
-  border-color: #965047;
+  background: #f2f2f2;
+  border-color: #1a8917;
 }
 #share-url {
   width: 100%;
@@ -398,8 +401,8 @@
   width: 32px;
   padding: 0;
   font-size: 1.25rem;
-  color: #262626;
-  border-color: #6e6e6e;
+  color: #242424;
+  border-color: #555555;
   background: #fff;
 }
 @media (max-width: 600px) {
@@ -446,12 +449,12 @@
 #postal-search button,
 #address-search button[type="submit"] {
   color: #fff;
-  background: #965047;
-  border-color: #965047;
+  background: #242424;
+  border-color: #242424;
 }
 #postal-search button:hover,
 #address-search button[type="submit"]:hover {
-  background: #784039;
+  background: #000;
 }
 .postal-legend summary {
   display: inline-flex;
@@ -468,7 +471,7 @@
 }
 .postal-legend summary:hover,
 .postal-legend[open] > summary {
-  background: #f2f1f1;
+  background: #f2f2f2;
   border-color: #555;
 }
 .legend-key {
@@ -538,8 +541,8 @@
   background: rgba(46, 139, 87, 0.3);
 }
 .legend-selected {
-  border: 3px solid #262626;
-  background: rgba(255, 146, 133, 0.5);
+  border: 3px solid #242424;
+  background: rgba(255, 192, 23, 0.5);
 }
 .postal-map-stage {
   position: relative;
@@ -552,8 +555,8 @@
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  background: #f2f1f1;
-  border: 1px solid #a8c4cb;
+  background: #f2f2f2;
+  border: 1px solid #e6e6e6;
 }
 #postal-map .leaflet-control-layers {
   max-width: min(260px, 75vw);
@@ -569,7 +572,7 @@
   line-height: 1.4;
 }
 #postal-map .leaflet-control-attribution a {
-  color: #71302d;
+  color: #242424;
   text-decoration: underline;
 }
 .layers-close {
@@ -621,8 +624,8 @@
   height: 30px;
 }
 #postal-map :is(.postal-full-window a, .postal-locate button):is(:hover, :focus-visible) {
-  color: #b52f2b;
-  background: #fff0ed;
+  color: #156d12;
+  background: #f2f2f2;
 }
 #postal-map .postal-locate button:disabled {
   cursor: wait;
@@ -682,7 +685,7 @@
   height: 1rem;
   flex: none;
   border: 2px solid #ddd;
-  border-top-color: #965047;
+  border-top-color: #1a8917;
   border-radius: 50%;
   animation: postal-spin 0.8s linear infinite;
 }
