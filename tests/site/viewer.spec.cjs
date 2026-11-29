@@ -595,4 +595,10 @@ test('keeps postal areas clickable after geolocating and clears the location not
   await page.mouse.click(point.x, point.y);
   await expect(page.locator('.leaflet-popup-content')).toContainText('Código postal');
   await expect(note).toBeEmpty();
+  // Loading another prefix clears the previous location dot.
+  const dot = page.locator('.leaflet-user-location-pane path');
+  await expect(dot).toHaveCount(1);
+  await page.locator('#postal-prefix').selectOption('28');
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
+  await expect(dot).toHaveCount(0);
 });
