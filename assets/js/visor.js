@@ -380,7 +380,6 @@
         if (current.signal.aborted) return;
 
         userCenter = L.latLng(coords.latitude, coords.longitude);
-        userMarker?.remove();
         userMarker = L.circleMarker(userCenter, {
           pane: 'user-location',
           renderer: userLocationRenderer,
@@ -723,8 +722,18 @@
     addressMarker = undefined;
   }
 
+  function removeUserMarker() {
+    userMarker?.remove();
+    userMarker = undefined;
+    userCenter = undefined;
+  }
+
+  // Every new search or prefix change starts from a clean map: drop the
+  // previous address marker and location dot. Geolocation and address
+  // search add their own marker after calling this.
   function resetAddressSearch() {
     geolocationRequest?.abort();
+    removeUserMarker();
     ++addressSelection;
     addressRequest?.abort();
     locationRequest?.abort();
