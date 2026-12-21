@@ -1,4 +1,4 @@
-name: Deploy Chulapa Jekyll site to Pages
+name: Deploy chulapa2 Jekyll site to Pages
 
 on:
   push:
@@ -54,6 +54,10 @@ jobs:
         run: |
           python3 -m unittest discover -s tests
           python3 scripts/check_site.py --baseurl "${{ steps.pages.outputs.base_path }}"
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - name: Install viewer smoke-check dependencies
         run: |
           npm ci --prefix tests/site

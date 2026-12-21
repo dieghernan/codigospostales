@@ -1,71 +1,46 @@
-# Sitio del proyecto. Compilar con docs/ como directorio de trabajo.
-remote_theme: dieghernan/chulapa2@a559bd6b001ed8c255f959fb1f21b4d8330876a0
-repository: dieghernan/codigospostales
-url: https://dieghernan.github.io
-baseurl: /codigospostales
+# Configuración de Códigos postales de España con Chulapa2. Compilar desde docs/.
+# https://dieghernan.github.io/chulapa2/docs/configuration
 
-lang: es-ES
-social_locale: es_ES
-timezone: Europe/Madrid
+# =============================================================================
+# 1. Identidad del sitio
+# =============================================================================
+
 title: Códigos postales de España
-subtitle: Mapa y descarga de áreas postales estimadas
 description: >-
   Áreas postales estimadas a partir de CartoCiudad y límites administrativos.
   Disponible en GeoPackage para R, Python y SIG.
-
-social_image: /assets/img/social-preview.jpg
-social_image_alt: Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto.
-social_image_width: 1200
-social_image_height: 630
-social_image_type: image/jpeg
-x_handle: dhernangomez
-gtag_id: G-YJD3C3D1M1
+subtitle: Mapa y descarga de áreas postales estimadas
+lang: es-ES
 
 author:
   name: dieghernan
-  x_handle: dhernangomez
   url: https://dieghernan.github.io/
   avatar: https://dieghernan.github.io/assets/img/site/avatar.png
-  location: Madrid, Spain
+  location: Madrid, España
+  x_handle: dhernangomez
   links:
-    - url: https://dieghernan.github.io/
-      icon: fas fa-blog
-      label: Web personal
-    - url: https://github.com/dieghernan
-      icon: fab fa-github
+    - url: https://x.com/dhernangomez
+      icon: bi bi-twitter-x
+      label: Twitter/X
+    - url: https://fosstodon.org/@dhernangomez
+      icon: bi bi-mastodon
+      label: Mastodon
+    - url: https://bsky.app/profile/dieghernan.bsky.social
+      icon: bi bi-bluesky
+      label: Bluesky
+    - url: https://github.com/dieghernan/
+      icon: bi bi-github
       label: GitHub
+    - url: https://stackoverflow.com/users/7877917/dieghernan
+      icon: bi bi-stack-overflow
+      label: Stack Overflow
     - url: https://orcid.org/0000-0001-8457-4658
       icon: fa-brands fa-orcid
       label: ORCID
-    - url: https://fosstodon.org/@dhernangomez
-      icon: fa-brands fa-mastodon
-      label: Mastodon
-    - url: https://bsky.app/profile/dieghernan.bsky.social
-      icon: fa-brands fa-square-bluesky
-      label: Bluesky
-    - url: https://x.com/dhernangomez
-      icon: fab fa-square-x-twitter
-      label: Twitter/X
-    - url: https://stackoverflow.com/users/7877917/dieghernan
-      icon: fab fa-stack-overflow
-      label: Stack Overflow
 
-publisher:
-  type: Person
-  name: dieghernan
-  url: https://dieghernan.github.io/
-  image: https://dieghernan.github.io/assets/img/site/avatar.png
-
-
-fa_version: 7
-
-chulapa-skin:
-  skin: media
-  highlight: github
-
-webmentions:
-  endpoint: https://webmention.io/dieghernan.github.io/webmention
-  pingback: https://webmention.io/dieghernan.github.io/xmlrpc
+# =============================================================================
+# 2. Navegación y apariencia
+# =============================================================================
 
 navbar:
   brand:
@@ -83,28 +58,62 @@ navbar:
 
 footer:
   links:
-    - label: dieghernan
-      icon: fas fa-blog
+    - label: Blog
+      icon: bi bi-journal-text
       url: https://dieghernan.github.io/
     - label: GitHub
-      icon: fab fa-github
-      url: https://github.com/dieghernan/codigospostales
-    - label: ORCID
-      icon: fa-brands fa-orcid
-      url: https://orcid.org/0000-0001-8457-4658
+      icon: bi bi-github
+      url: https://github.com/dieghernan/
+    - label: Twitter/X
+      icon: bi bi-twitter-x
+      url: https://x.com/dhernangomez
     - label: Mastodon
-      icon: fa-brands fa-mastodon
+      icon: bi bi-mastodon
       url: https://fosstodon.org/@dhernangomez
     - label: Bluesky
-      icon: fa-brands fa-square-bluesky
+      icon: bi bi-bluesky
       url: https://bsky.app/profile/dieghernan.bsky.social
-    - label: Twitter/X
-      icon: fab fa-square-x-twitter
-      url: https://x.com/dhernangomez
-    - label: Stack Overflow
-      icon: fab fa-stack-overflow
-      url: https://stackoverflow.com/users/7877917/dieghernan
 
+chulapa-skin:
+  skin: media
+  highlight: github
+
+# Font Awesome proporciona el icono de ORCID y los iconos de la barra de navegación.
+fa_version: 7
+
+# =============================================================================
+# 3. Configuración avanzada
+# =============================================================================
+
+remote_theme: dieghernan/chulapa2
+repository: dieghernan/codigospostales
+url: https://dieghernan.github.io
+baseurl: /codigospostales
+timezone: Europe/Madrid
+
+# Metadatos para compartir y datos estructurados.
+x_handle: dhernangomez
+social_locale: es_ES
+social_image: /assets/img/social-preview.jpg
+social_image_alt: Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto.
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
+publisher:
+  type: Person
+  name: dieghernan
+  url: https://dieghernan.github.io/
+  image: https://dieghernan.github.io/assets/img/site/avatar.png
+
+# Analítica.
+gtag_id: G-YJD3C3D1M1
+
+# Webmentions y Pingback.
+webmentions:
+  endpoint: https://webmention.io/dieghernan.github.io/webmention
+  pingback: https://webmention.io/dieghernan.github.io/xmlrpc
+
+# Valores predeterminados de las páginas.
 defaults:
   - scope:
       path: ""
@@ -117,21 +126,18 @@ defaults:
       include_on_search: false
       include_on_feed: false
 
+# Jekyll.
 plugins:
   - jekyll-remote-theme
   - jekyll-github-metadata
-  - jekyll-include-cache
   - jekyll-sitemap
 
 include:
   - _pages
 
 exclude:
-  - Gemfile
-  - Gemfile.lock
   - vendor
   - README.md
-  - .bundle
 
 markdown: kramdown
 highlighter: rouge

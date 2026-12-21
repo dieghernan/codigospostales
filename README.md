@@ -267,7 +267,7 @@ El ejemplo equivalente de **Python** se ejecuta con
 `docs/assets/img/`, con las fuentes y la autoría incluidas. El código y las
 versiones comprobadas se describen en los [ejemplos](docs/_pages/ejemplos.md).
 
-El flujo `.github/workflows/build-chulapa-gh-pages.yml` compila la web una vez
+El flujo `.github/workflows/build-chulapa2-gh-pages.yml` compila la web una vez
 y utiliza el mismo artefacto para desplegar en GitHub Pages y actualizar la
 rama `gh-pages`. Antes del primer despliegue hay que seleccionar **GitHub
 Actions** como origen en la configuración de Pages del repositorio.
