@@ -283,29 +283,43 @@
   layersLink.title = 'Capas';
   layersLink.setAttribute('aria-label', 'Capas');
   const layersPanel = layersControl.getContainer();
-  layersPanel.querySelector('.leaflet-control-layers-list').id = 'postal-layer-options';
+  const layerOptions = layersPanel.querySelector('.leaflet-control-layers-list');
+  layerOptions.id = 'postal-layer-options';
   layersLink.setAttribute('aria-controls', 'postal-layer-options');
   layersLink.setAttribute('aria-expanded', 'false');
+  // Keep the native layer list open until the user dismisses it or opens another panel.
+  L.DomEvent.off(layersPanel, 'mouseenter mouseleave');
+  map.off('click', layersControl.collapse, layersControl);
+
+  const foldLayers = document.createElement('button');
+  foldLayers.type = 'button';
+  foldLayers.className = 'btn-icon theme-secondary postal-fold-layers';
+  foldLayers.setAttribute('aria-label', 'Plegar capas');
+  foldLayers.title = 'Plegar capas';
+  foldLayers.innerHTML = '<i class="bi bi-dash-lg" aria-hidden="true"></i>';
+  layerOptions.prepend(foldLayers);
+  function closeLayers() {
+    layersControl.collapse();
+    layersLink.focus();
+  }
+  foldLayers.addEventListener('click', closeLayers);
   new MutationObserver(() => {
     const expanded = layersPanel.classList.contains('leaflet-control-layers-expanded');
     layersLink.setAttribute('aria-expanded', String(expanded));
     if (expanded) legend.open = false;
   }).observe(layersPanel, { attributes: true, attributeFilter: ['class'] });
   layersLink.addEventListener('keydown', event => {
-    if (event.key === ' ') {
+    if (event.key === ' ' || event.key === 'Enter') {
       event.preventDefault();
       layersControl.expand();
-      layersPanel.querySelector('input:checked')?.focus();
+      foldLayers.focus();
     }
   });
-  document.addEventListener('click', event => {
-    if (!layersPanel.contains(event.target)) layersControl.collapse();
-  }, true);
-  document.addEventListener('keydown', event => {
+  layersLink.addEventListener('click', () => foldLayers.focus());
+  layersPanel.addEventListener('keydown', event => {
     if (event.key === 'Escape' && layersPanel.classList.contains('leaflet-control-layers-expanded')) {
       event.preventDefault();
-      layersControl.collapse();
-      layersLink.focus();
+      closeLayers();
     }
   });
   if (typeof ResizeObserver !== 'undefined') {
@@ -888,9 +902,10 @@
       activeTool = undefined;
       toolbar.hidden = !mobile.matches;
       addressSearch.sync();
+      if (mobile.matches) layersControl.collapse();
+      else layersControl.expand();
       legend.open = false;
       codeBrowser.open = false;
-      layersControl.collapse();
       for (const { panel, element, position } of movable) {
         if (mobile.matches) panel.append(element);
         else position.after(element);
@@ -906,6 +921,7 @@
         mobileTools.close();
         return;
       }
+      layersControl.collapse();
       activeTool = button;
       for (const tool of toolButtons) {
         tool.setAttribute('aria-expanded', String(tool === button));

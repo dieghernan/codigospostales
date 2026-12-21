@@ -10,12 +10,6 @@ async function searchCode(page, code) {
   await searchField(page).press('Enter');
 }
 
-async function hoverLayers(page) {
-  const control = page.locator('#postal-map .leaflet-control-layers');
-  const bounds = await control.boundingBox();
-  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
-}
-
 test('transitions hover fill and restores it without losing selection', async ({ page }) => {
   await page.route('**/assets/js/visor.js*', async route => {
     const response = await route.fetch();
@@ -293,20 +287,34 @@ test('shows a loading state until a new prefix has finished downloading', async 
   await expect(page.locator('#postal-map')).toHaveAttribute('aria-busy', 'false');
 });
 
-test('the native Leaflet layer control has working pointer and keyboard dismissal', async ({ page }) => {
-  await page.goto(mapPath);
-  const layers = page.getByRole('button', { name: 'Capas', exact: true });
-  const control = page.locator('#postal-map .leaflet-control-layers');
-  await hoverLayers(page);
-  await expect(control).toHaveClass(/leaflet-control-layers-expanded/);
-  await searchField(page).click();
-  await expect(control).not.toHaveClass(/leaflet-control-layers-expanded/);
-  await layers.press('Space');
-  await expect(control).toHaveClass(/leaflet-control-layers-expanded/);
-  await page.keyboard.press('Escape');
-  await expect(control).not.toHaveClass(/leaflet-control-layers-expanded/);
-  await expect(layers).toBeFocused();
-});
+for (const width of [390, 1280]) {
+  test(`sets the initial Leaflet layer state and allows folding at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(mapPath);
+    const layers = page.getByRole('button', { name: 'Capas', exact: true });
+    const fold = page.getByRole('button', { name: 'Plegar capas', exact: true });
+    const control = page.locator('#postal-map .leaflet-control-layers');
+    const pnoa = control.getByRole('radio', { name: 'PNOA' });
+    if (width < 601) {
+      await expect(pnoa).toBeHidden();
+      await layers.click();
+    }
+    await expect(pnoa).toBeVisible();
+    await pnoa.check();
+    await page.locator('#postal-map').click({ position: { x: 120, y: 460 } });
+    await expect(pnoa).toBeChecked();
+    await fold.click();
+    await expect(control).not.toHaveClass(/leaflet-control-layers-expanded/);
+    await expect(layers).toBeFocused();
+    await layers.hover();
+    await expect(control).not.toHaveClass(/leaflet-control-layers-expanded/);
+    await layers.press('Space');
+    await expect(pnoa).toBeChecked();
+    await fold.press('Escape');
+    await expect(control).not.toHaveClass(/leaflet-control-layers-expanded/);
+    await expect(layers).toBeFocused();
+  });
+}
 
 test('closes the legend drawer with Escape and returns focus to its trigger', async ({ page }) => {
   await page.goto(mapPath);
@@ -348,7 +356,7 @@ test('keeps the desktop legend clear of map controls and attribution', async ({ 
     });
   });
   expect(overlaps).toEqual([]);
-  await hoverLayers(page);
+  await page.getByRole('button', { name: 'Capas', exact: true }).click();
   await expect(page.locator('.postal-legend-content')).toBeHidden();
   await expect(page.getByRole('radio', { name: 'PNOA' })).toBeVisible();
 });
@@ -392,7 +400,6 @@ test('mobile information is separate from the native layer control and preserves
   await expect(bar).toBeHidden();
   await expect(field).toBeVisible();
   await expect(field).toHaveValue('08001');
-  await hoverLayers(page);
   await expect(layers.getByRole('radio', { name: 'PNOA' })).toBeChecked();
 });
 

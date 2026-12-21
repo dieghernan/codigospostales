@@ -25,7 +25,7 @@ y no muestra los recintos pendientes de asignación.
 - El **prefijo** son los dos primeros dígitos del CP y carga todos sus códigos: **no recorta por provincia**.
 - Pulsa un área para consultar su CP. Los colores y líneas se explican en **Información**.
 - **Lista de códigos postales** muestra los códigos del prefijo como botones. Escribe para filtrarlos y pulsa uno para ver su área; con Intro se elige el primero.
-- Usa el control **Capas** de Leaflet, arriba a la derecha del mapa, para cambiar el fondo o activar capas como los límites administrativos del IGN.
+- El control **Capas** de Leaflet empieza plegado en móvil y desplegado en escritorio. Permite cambiar el fondo o activar capas como los límites administrativos del IGN. Pulsa **Plegar capas** para despejar el mapa y el icono de capas para volver a abrirlo.
 - En escritorio, el prefijo, la lista de códigos, **Compartir vista** e **Información** están en una fila sobre el mapa. Los paneles se cierran con su botón, con Escape o pulsando fuera.
 - En móvil, la barra inferior abre **Buscar**, **Explorar** (prefijo y lista de códigos) e **Información** (leyenda y alcance de los datos). **Compartir** está bajo el control de capas y los créditos del mapa se despliegan con su flecha.
 - El WMS de **CartoCiudad aparece desde el zoom 11**. Las áreas estimadas y CartoCiudad están activados inicialmente.
