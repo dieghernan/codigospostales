@@ -422,12 +422,16 @@ body:has(> .postal-map-app) > #site-header {
   display: grid;
   align-content: center;
   justify-items: center;
-  min-height: 52px;
+  /* A fixed height and line height keep the bar, and the map above it, from
+     moving when the theme's fonts replace the fallback ones. */
+  height: 52px;
   gap: .125rem;
   padding-inline: .125rem;
   font-size: .6875rem;
+  line-height: 1.2;
 }
 .postal-tool-bar .bi {
+  display: block;
   font-size: 1.125rem;
   line-height: 1;
 }
@@ -679,6 +683,9 @@ body:has(> .postal-map-app) > #site-header {
 @media (width >= 768px) {
   .postal-map-actions {
     flex-wrap: nowrap;
+    /* Its own height, not its content's, so loading fonts or icons cannot move the map. */
+    box-sizing: border-box;
+    height: 2.9rem;
   }
   .postal-map-actions > :is(details, #share-view) {
     flex: none;
