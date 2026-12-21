@@ -43,6 +43,8 @@ y no muestra los recintos pendientes de asignación.
   y vuelve a abrirlo con el icono de capas.
 - Ajusta **Opacidad de las áreas** para ver mejor el fondo u otras
   capas. El ajuste solo afecta al relleno de **Códigos postales estimados**.
+  Baja la opacidad al 0 % para ver el fondo con solo los contornos de las
+  áreas postales.
 - En escritorio, el prefijo, la lista de códigos, **Compartir vista** e
   **Información** están en una fila sobre el mapa.
 - En móvil, la barra inferior ofrece **Buscar**, **Explorar** para el prefijo
