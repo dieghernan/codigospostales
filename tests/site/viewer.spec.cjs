@@ -39,7 +39,7 @@ test('transitions hover fill and adjusts its opacity without losing selection', 
   await expect.poll(() => page.evaluate(() => window.testArea.options.fillColor)).toBe('#ffc017');
   await expect(page.locator('.leaflet-popup-content')).toContainText('Código postal');
   const opacity = page.getByRole('slider', { name: 'Opacidad de las áreas' });
-  await expect(opacity).toHaveValue('30');
+  await expect(opacity).toHaveValue('20');
   await opacity.press('Home');
   await expect(opacity).toHaveAttribute('aria-valuetext', '0 %');
   expect(await page.evaluate(() => {
@@ -124,8 +124,7 @@ test('loads areas, finds a CP and restores a shared view', async ({ page }) => {
   await expect(page.locator('#address-status')).toHaveText('CP 28013: área estimada seleccionada.');
   await expect(page.locator('#postal-prefix')).toHaveValue('28');
   await expect(page).toHaveURL(/cp=28013/);
-  await expect(page.locator('.leaflet-popup-content')).toContainText('Código postal 28013');
-  await page.getByRole('button', { name: 'Cerrar ventana', exact: true }).click();
+  // A typed code is already known: it is highlighted without a popup.
   await expect(page.locator('.leaflet-popup')).toHaveCount(0);
   await page.reload();
   await expect(page.locator('#postal-code-status')).toHaveText('CP 28013: área estimada seleccionada.');
@@ -403,6 +402,13 @@ test('keeps the desktop legend clear of map controls and attribution', async ({ 
     });
   });
   expect(overlaps).toEqual([]);
+  // The panel is as tall as its content, not as tall as the map.
+  const fit = await page.locator('.postal-legend-content').evaluate(panel => ({
+    overflow: panel.scrollHeight - panel.clientHeight,
+    share: panel.getBoundingClientRect().height / document.getElementById('postal-map').getBoundingClientRect().height
+  }));
+  expect(fit.overflow).toBeLessThanOrEqual(1);
+  expect(fit.share).toBeLessThan(0.75);
   await page.getByRole('button', { name: 'Capas', exact: true }).click();
   await expect(page.locator('.postal-legend-content')).toBeHidden();
   await expect(page.getByRole('radio', { name: 'PNOA' })).toBeVisible();
@@ -639,7 +645,7 @@ test('keeps the CP list reachable in a narrow embedded map', async ({ page }) =>
   await code.click();
   await expect(panel).toBeHidden();
   await expect(explore).toBeFocused();
-  await expect(frame.locator('.leaflet-popup-content')).toContainText('Código postal');
+  await expect(frame.locator('.leaflet-popup')).toHaveCount(0);
 });
 
 test('shows startup feedback while the prefix catalogue is pending and clears it on failure', async ({ page }) => {

@@ -378,7 +378,7 @@ body:has(> .postal-map-app) > #site-header {
   position: fixed;
   right: var(--legend-right, 4rem);
   top: var(--legend-top, 12rem);
-  bottom: var(--legend-bottom, 4rem);
+  max-height: var(--legend-max-height, calc(100dvh - 16rem));
   z-index: 1300;
   width: min(var(--legend-width, 320px), calc(100vw - 5rem));
   background: var(--bs-bg-body);
@@ -431,8 +431,12 @@ body:has(> .postal-map-app) > #site-header {
   font-size: 1.125rem;
   line-height: 1;
 }
+/* The open section is marked like leaflet-providersESP's viewer: the theme's color and a line along the top. */
+.postal-tool-bar button { border-radius: 0; }
 .postal-tool-bar button[aria-expanded="true"] {
-  background: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-fg-emphasis);
+  background: transparent;
+  box-shadow: inset 0 3px var(--bs-primary-base);
 }
 #postal-mobile-tools {
   position: absolute;
@@ -466,6 +470,16 @@ body:has(> .postal-map-app) > #site-header {
   width: 44px;
   height: 44px;
   padding: 0;
+  border-color: transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bs-fg-2);
+}
+.sheet-close:hover,
+.sheet-close:active {
+  border-color: transparent;
+  background: var(--bs-bg-2);
+  color: var(--bs-fg-body);
 }
 #postal-mobile-tools .postal-code-browser-content,
 #postal-mobile-tools .postal-legend-content {
@@ -476,7 +490,7 @@ body:has(> .postal-map-app) > #site-header {
   padding: .6rem 0 0;
   box-shadow: none;
 }
-#postal-mobile-tools #legend-close {
+#postal-mobile-tools .legend-heading-row {
   display: none;
 }
 #postal-map {
