@@ -165,12 +165,12 @@
 <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Principal">
   <div class="lg:container">
     <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/codigospostales/">
-      <span><i class="fas fa-home me-1" aria-hidden="true"></i> Códigos postales</span>
+      <span><i class="bi bi-house-fill me-1" aria-hidden="true"></i> Códigos postales</span>
     </a>
     <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
             data-more-label="Más">
       <div class="drawer-header">
-        <h2 class="drawer-title" id="primary-menu-title"><span><i class="fas fa-home me-1" aria-hidden="true"></i> Códigos postales</span></h2>
+        <h2 class="drawer-title" id="primary-menu-title"><span><i class="bi bi-house-fill me-1" aria-hidden="true"></i> Códigos postales</span></h2>
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el menú"></button>
       </div>
       <div class="drawer-body">
@@ -185,7 +185,7 @@
             <a class="nav-link" href="https://dieghernan.github.io/codigospostales/ejemplos/"><span>Ejemplos</span></a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="https://github.com/dieghernan/codigospostales"><span><i class="fab fa-github me-1" aria-hidden="true"></i><span class="md:d-none">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span></span></a>
+            <a class="nav-link" href="https://github.com/dieghernan/codigospostales"><span><i class="bi bi-github me-1" aria-hidden="true"></i><span class="md:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span></span></a>
           </li>
         </ul>
       </div>
@@ -238,14 +238,14 @@
   <span id="share-status" role="status" aria-live="polite"></span>
   <div id="share-panel" hidden>
     <input id="share-url" class="form-control form-control-sm" type="text" readonly hidden aria-label="Enlace a esta vista">
-    <button id="share-close" class="sheet-close" type="button" aria-label="Cerrar enlace compartido" title="Cerrar enlace compartido"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    <button id="share-close" class="btn-icon theme-secondary sheet-close" type="button" aria-label="Cerrar enlace compartido" title="Cerrar enlace compartido"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </div>
   <details class="postal-legend">
     <summary><i class="bi bi-info-circle" aria-hidden="true"></i> Información</summary>
     <div class="postal-legend-content" role="region" aria-labelledby="legend-heading">
-      <div class="legend-heading-row">
-        <h2 id="legend-heading">Leyenda del mapa</h2>
-        <button id="legend-close" type="button" aria-label="Cerrar leyenda">×</button>
+      <div class="legend-heading-row d-flex align-items-center justify-content-between gap-3 border-bottom mb-4 pb-3">
+        <h2 class="fs-lg mb-0" id="legend-heading">Leyenda del mapa</h2>
+        <button id="legend-close" class="btn-icon theme-secondary sheet-close" type="button" aria-label="Cerrar leyenda"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </div>
       <p><span class="legend-estimated" aria-hidden="true"></span> Áreas estimadas del proyecto</p>
       <p><span class="legend-selected" aria-hidden="true"></span> CP seleccionado</p>
@@ -268,9 +268,9 @@
   <span id="map-background-text"></span>
 </div>
 <dialog id="postal-mobile-tools" aria-labelledby="postal-tools-title">
-  <header class="sheet-header">
-    <h2 id="postal-tools-title"></h2>
-    <button class="sheet-close" type="button" aria-label="Cerrar panel" title="Cerrar panel" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  <header class="sheet-header d-flex align-items-center justify-content-between gap-3">
+    <h2 class="fs-lg mb-0" id="postal-tools-title"></h2>
+    <button class="btn-icon theme-secondary sheet-close" type="button" aria-label="Cerrar panel" title="Cerrar panel" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </header>
   <div data-postal-panel="explore" hidden></div>
   <div data-postal-panel="info" hidden></div>
