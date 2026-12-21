@@ -292,7 +292,7 @@ for (const width of [390, 767, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(mapPath);
     const layers = page.getByRole('button', { name: 'Capas', exact: true });
-    const fold = page.getByRole('button', { name: 'Plegar capas', exact: true });
+    const fold = page.getByRole('button', { name: 'Cerrar capas', exact: true });
     const control = page.locator('#postal-map .leaflet-control-layers');
     const pnoa = control.getByRole('radio', { name: 'PNOA' });
     const toolbar = page.getByRole('navigation', { name: 'Herramientas del visor' });
@@ -305,6 +305,8 @@ for (const width of [390, 767, 768, 1280]) {
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await expect(pnoa).toBeVisible();
+    await expect(control.getByRole('heading', { name: 'Capas del mapa' })).toBeVisible();
+    await expect(control.locator('.leaflet-control-layers-list')).toHaveAttribute('aria-labelledby', 'postal-layer-title');
     await pnoa.check();
     await page.locator('#postal-map').click({ position: { x: 120, y: 460 } });
     await expect(pnoa).toBeChecked();

@@ -39,8 +39,8 @@ y no muestra los recintos pendientes de asignación.
   la lista.
 - El control **Capas** de Leaflet empieza plegado en móvil y desplegado en
   escritorio. Permite cambiar el fondo o activar capas como los límites
-  administrativos del IGN. Pulsa **Plegar capas** para despejar el mapa o el
-  icono de capas para volver a abrirlo.
+  administrativos del IGN. Ciérralo con su botón **×** para despejar el mapa
+  y vuelve a abrirlo con el icono de capas.
 - En escritorio, el prefijo, la lista de códigos, **Compartir vista** e
   **Información** están en una fila sobre el mapa.
 - En móvil, la barra inferior ofrece **Buscar**, **Explorar** para el prefijo

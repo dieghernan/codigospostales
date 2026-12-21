@@ -2,7 +2,7 @@
 
 ## En desarrollo
 
-- La web migra a chulapa2 y Bootstrap 6. El visor incorpora la navegación del tema y mantiene el selector de capas de Leaflet plegado en móvil y desplegado en escritorio.
+- La web migra a chulapa2 y Bootstrap 6. El visor incorpora la navegación del tema y mantiene el selector de capas de Leaflet plegado en móvil y desplegado en escritorio, con el título «Capas del mapa» y un botón × de cierre como en Leaflet-providersESP.
 - El visor reúne la búsqueda de CP y de dirección en un único campo, muestra la lista de códigos como botones, agrupa los controles de escritorio en una fila y, en móvil, pliega los créditos del mapa y deja tres accesos en la barra inferior.
 - La web migra de la skin Focal a Media: tipografías Mona Sans y Source Serif 4, nuevos banners e iconos, y visor retematizado con la paleta de Media (selección en amarillo, acentos en verde).
 - La web adopta la skin Focal, con nuevos banners, iconos y colores de selección en el visor.
