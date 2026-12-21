@@ -732,32 +732,63 @@
       : `El CP ${code} no está en las áreas publicadas. Esto no implica que no exista.`;
   }
 
+  // Sharing opens a card under its button, outside the toolbar's flow. When
+  // the copy works the card only confirms it and closes itself; the link
+  // field appears only when the link has to be copied by hand.
   const sharePanel = document.getElementById('share-panel');
-  function closeShare() {
+  const shareButton = document.getElementById('share-view');
+  let shareTimer;
+  const shareIcon = shareButton.querySelector('.bi');
+  // Like chulapa2's copy buttons, the icon turns into a check while the copy is confirmed.
+  function markCopied(copied) {
+    shareIcon.classList.toggle('bi-share', !copied);
+    shareIcon.classList.toggle('bi-check-lg', copied);
+  }
+  function closeShare(restoreFocus = true) {
+    window.clearTimeout(shareTimer);
+    markCopied(false);
+    const hadFocus = sharePanel.contains(document.activeElement);
     sharePanel.hidden = true;
     document.getElementById('share-url').hidden = true;
     document.getElementById('share-status').textContent = '';
-    document.getElementById('share-view').focus();
+    if (restoreFocus || hadFocus) shareButton.focus();
   }
-  document.getElementById('share-close').addEventListener('click', closeShare);
+  function placeShare() {
+    const strip = document.querySelector('.postal-map-actions').getBoundingClientRect();
+    const button = shareButton.getBoundingClientRect();
+    sharePanel.style.setProperty('--share-right', `${Math.max(0, strip.right - button.right)}px`);
+  }
+  document.getElementById('share-close').addEventListener('click', () => closeShare());
+  document.addEventListener('click', event => {
+    if (!sharePanel.hidden && !sharePanel.contains(event.target) && !shareButton.contains(event.target)) {
+      closeShare(false);
+    }
+  }, true);
   sharePanel.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       event.preventDefault();
       closeShare();
     }
   });
-  document.getElementById('share-view').addEventListener('click', async () => {
+  shareButton.addEventListener('click', async () => {
     const shareStatus = document.getElementById('share-status');
     const field = document.getElementById('share-url');
+    window.clearTimeout(shareTimer);
+    markCopied(false);
     field.value = loadedPrefix ? viewUrl() : window.location.href;
+    field.hidden = true;
+    shareStatus.textContent = '';
+    placeShare();
     sharePanel.hidden = false;
-    field.hidden = false;
     try {
       await navigator.clipboard.writeText(field.value);
       if (sharePanel.hidden) return;
       shareStatus.textContent = 'Enlace copiado. No incluye direcciones buscadas.';
+      markCopied(true);
+      shareTimer = window.setTimeout(() => closeShare(false), 4000);
     } catch {
       if (sharePanel.hidden) return;
+      field.hidden = false;
       field.focus();
       field.select();
       shareStatus.textContent = 'Copia el enlace del campo para compartir esta vista.';

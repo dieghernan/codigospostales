@@ -33,8 +33,8 @@ show_author: false
     </form>
   </details>
   <button class="btn-outline theme-secondary btn-sm" id="share-view" type="button" aria-label="Compartir vista" title="Compartir vista"><i class="bi bi-share" aria-hidden="true"></i><span class="share-label"> Compartir<span class="share-label-detail"> vista</span></span></button>
-  <span id="share-status" role="status" aria-live="polite"></span>
-  <div id="share-panel" hidden>
+  <div id="share-panel" class="share-card" hidden>
+    <p id="share-status" role="status" aria-live="polite"></p>
     <input id="share-url" class="form-control form-control-sm" type="text" readonly hidden aria-label="Enlace a esta vista">
     <button id="share-close" class="btn-icon theme-secondary sheet-close" type="button" aria-label="Cerrar enlace compartido" title="Cerrar enlace compartido"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </div>

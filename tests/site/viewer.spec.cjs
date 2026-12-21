@@ -74,6 +74,30 @@ async function locateMadridAddress(page) {
   await expect(page.locator('#address-status')).toContainText('Dirección localizada.');
 }
 
+test('confirms a copied link in a card that leaves the desktop toolbar untouched', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await page.goto(mapPath);
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
+  const toolbar = page.locator('.postal-map-actions');
+  const before = await toolbar.boundingBox();
+  const share = page.getByRole('button', { name: 'Compartir vista', exact: true });
+  await share.click();
+  await expect(page.locator('#share-status')).toHaveText('Enlace copiado. No incluye direcciones buscadas.');
+  await expect(page.locator('#share-url')).toBeHidden();
+  await expect(share.locator('.bi')).toHaveClass(/bi-check-lg/);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/#prefix=08&/);
+  // The card floats under the button: the toolbar keeps its size.
+  const after = await toolbar.boundingBox();
+  expect(after.height).toBeCloseTo(before.height, 0);
+  const card = await page.locator('#share-panel').boundingBox();
+  const button = await share.boundingBox();
+  expect(card.y).toBeGreaterThanOrEqual(button.y + button.height);
+  expect(card.x + card.width).toBeLessThanOrEqual(1100);
+  await expect(page.locator('#share-panel')).toBeHidden({ timeout: 6000 });
+  await expect(share.locator('.bi')).toHaveClass(/bi-share/);
+});
+
 test('loads areas, finds a CP and restores a shared view', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
