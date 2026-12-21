@@ -128,10 +128,10 @@
                   <a class="nav-link" href="https://dieghernan.github.io/codigospostales/#archivos-disponibles"><span>Descargas</span></a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/codigospostales/visor/"><span>Visor</span></a>
+                  <a class="nav-link active fw-bold" href="https://dieghernan.github.io/codigospostales/ejemplos/" aria-current="page"><span>Ejemplos</span></a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link active fw-bold" href="https://dieghernan.github.io/codigospostales/ejemplos/" aria-current="page"><span>Ejemplos</span></a>
+                  <a class="nav-link" href="https://dieghernan.github.io/codigospostales/visor/"><span>Visor</span></a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="https://github.com/dieghernan/codigospostales"><span><i class="bi bi-github me-1" aria-hidden="true"></i><span class="md:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span></span></a>
@@ -147,7 +147,7 @@
         </div>
       </nav>
     </header>
-    <main class="h-entry" id="chulapa-content" tabindex="-1">
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/codigospostales/ejemplos/" hidden>https://dieghernan.github.io/codigospostales/ejemplos/</a>
       <data class="u-photo u-featured" value="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg" hidden></data>
       <span class="p-author h-card" hidden>
@@ -169,7 +169,7 @@
       </header>
       <div class="lg:container">
         <div class="row justify-content-center">
-          <article class="lg:col-8 py-5">
+          <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
               <p>Los datos se distribuyen como archivos GeoPackage y se pueden utilizar desde <strong>R</strong>,
 <strong>Python</strong> o <strong>QGIS</strong>. No es necesario instalar un paquete propio del proyecto.</p>
@@ -199,7 +199,7 @@ Los archivos provinciales son intermedios de generación. Los ejemplos utilizan
 los consolidados. Para analizar la geometría completa, cambia la ruta a
 <code class="language-plaintext highlighter-rouge">data/codigos_postales.gpkg</code>. Las áreas son estimadas, no oficiales.</p>
 
-<h2 id="qgis" aria-label="QGIS"><strong>QGIS</strong><a href="#qgis" class="chulapa-heading-anchor" title="Enlace permanente a QGIS"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a QGIS</span></a></h2>
+<h2 id="qgis" aria-label="QGIS">QGIS<a href="#qgis" class="chulapa-heading-anchor" title="Enlace permanente a QGIS"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a QGIS</span></a></h2>
 
 <ol>
   <li>Arrastra el GeoPackage descargado a <strong>QGIS</strong> y selecciona la capa <code class="language-plaintext highlighter-rouge">codigos_postales</code>.</li>
@@ -211,7 +211,7 @@ los consolidados. Para analizar la geometría completa, cambia la ruta a
 La versión simplificada sirve para visualizar. El campo <code class="language-plaintext highlighter-rouge">AREA_M2</code> de sus
 pendientes conserva la superficie del consolidado completo.</p>
 
-<h2 id="r" aria-label="R"><strong>R</strong><a href="#r" class="chulapa-heading-anchor" title="Enlace permanente a R"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a R</span></a></h2>
+<h2 id="r" aria-label="R">R<a href="#r" class="chulapa-heading-anchor" title="Enlace permanente a R"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a R</span></a></h2>
 
 <p>Instala <strong>sf</strong> y <strong>ggplot2</strong> con <code class="language-plaintext highlighter-rouge">install.packages(c("sf", "ggplot2"))</code>.</p>
 
@@ -254,7 +254,7 @@ pendientes conserva la superficie del consolidado completo.</p>
 </span><span class="p">)</span><span class="w">
 </span></code></pre></div></div>
 
-<h2 id="python" aria-label="Python"><strong>Python</strong><a href="#python" class="chulapa-heading-anchor" title="Enlace permanente a Python"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Python</span></a></h2>
+<h2 id="python" aria-label="Python">Python<a href="#python" class="chulapa-heading-anchor" title="Enlace permanente a Python"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Python</span></a></h2>
 
 <p>Instala <strong>GeoPandas</strong>, <strong>Pyogrio</strong>, <strong>Matplotlib</strong> y sus dependencias con
 <code class="language-plaintext highlighter-rouge">pip install -r scripts/requirements-ejemplos.txt</code>. Este archivo fija las
@@ -317,6 +317,25 @@ el aspecto puede variar entre <strong>R</strong> y <strong>Python</strong> o con
 
             </div>
           </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>En esta página
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">En esta página</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el índice"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Índice lateral">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#inicio-rápido" class="nav-link">Inicio rápido</a></li><li class="nav-item d-block"><a href="#qgis" class="nav-link">QGIS</a></li><li class="nav-item d-block"><a href="#r" class="nav-link">R</a></li><li class="nav-item d-block"><a href="#python" class="nav-link">Python</a></li><li class="nav-item d-block"><a href="#previsualización" class="nav-link">Previsualización</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
         </div>
       </div>
     </main>
@@ -346,6 +365,7 @@ el aspecto puede variar entre <strong>R</strong> y <strong>Python</strong> o con
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copiar el código"
             data-copied="¡Copiado!"
