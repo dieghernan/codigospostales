@@ -103,6 +103,7 @@
   };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const styleAnimations = new WeakMap();
+  const hoveredAreas = new WeakSet();
 
   function stopStyleAnimation(layer) {
     cancelAnimationFrame(styleAnimations.get(layer));
@@ -202,7 +203,8 @@
   const postal = L.geoJSON(null, {
     style: {
       color: '#1a3446',
-      weight: 1.8,
+      weight: 1,
+      dashArray: '3, 3',
       fillColor: '#2e8b57',
       fillOpacity: 0.3
     },
@@ -219,6 +221,7 @@
         },
         mouseover(event) {
           const polygon = event.target;
+          hoveredAreas.add(polygon);
 
           transitionStyle(polygon, feature.properties.COD_POSTAL === selectedCode
             ? selectedStyle : hoverStyle);
@@ -227,6 +230,7 @@
         },
 
         mouseout(event) {
+          hoveredAreas.delete(event.target);
           if (feature.properties.COD_POSTAL === selectedCode) {
             transitionStyle(event.target, selectedStyle);
           } else {
@@ -291,6 +295,27 @@
   const layersPanel = layersControl.getContainer();
   const layerOptions = layersPanel.querySelector('.leaflet-control-layers-list');
   layerOptions.id = 'postal-layer-options';
+  layerOptions.append(document.getElementById('postal-opacity-control').content.cloneNode(true));
+  const opacity = layerOptions.querySelector('#postal-fill-opacity');
+  const opacityLabel = layerOptions.querySelector('output');
+  opacity.addEventListener('input', () => {
+    const fillOpacity = opacity.valueAsNumber / 100;
+    postal.options.style.fillOpacity = fillOpacity;
+    const highlightOpacity = Math.min(1, fillOpacity * 5 / 3);
+    selectedStyle.fillOpacity = highlightOpacity;
+    hoverStyle.fillOpacity = highlightOpacity;
+    opacityLabel.value = `${opacity.value} %`;
+    opacity.setAttribute('aria-valuetext', opacityLabel.value);
+    postal.eachLayer(layer => {
+      stopStyleAnimation(layer);
+      if (layer.feature.properties.COD_POSTAL === selectedCode) {
+        layer.setStyle(selectedStyle);
+      } else {
+        layer.setStyle(hoveredAreas.has(layer) ? hoverStyle : postal.options.style);
+      }
+    });
+  });
+  postal.on('add remove', () => { opacity.disabled = !map.hasLayer(postal); });
   layersLink.setAttribute('aria-controls', 'postal-layer-options');
   layersLink.setAttribute('aria-expanded', 'false');
   // Keep the native layer list open until the user dismisses it or opens another panel.
