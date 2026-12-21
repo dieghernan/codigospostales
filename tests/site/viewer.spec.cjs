@@ -2,6 +2,20 @@ const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_BASEURL ?? '/codigospostales';
 const mapPath = `${base}/visor/mapa/`;
 
+// The single search field takes a five-digit CP or an address.
+const searchField = page => page.getByRole('searchbox', { name: 'Código postal o dirección', exact: true });
+
+async function searchCode(page, code) {
+  await searchField(page).fill(code);
+  await searchField(page).press('Enter');
+}
+
+async function hoverLayers(page) {
+  const control = page.locator('#postal-map .leaflet-control-layers');
+  const bounds = await control.boundingBox();
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+}
+
 test('transitions hover fill and restores it without losing selection', async ({ page }) => {
   await page.route('**/assets/js/visor.js*', async route => {
     const response = await route.fetch();
@@ -60,8 +74,7 @@ async function locateMadridAddress(page) {
   }));
   await page.goto(mapPath);
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
-  await page.getByRole('tab', { name: 'Dirección', exact: true }).click();
-  await page.getByRole('searchbox', { name: 'Dirección', exact: true }).fill('Calle Mayor 1, Madrid');
+  await searchField(page).fill('Calle Mayor 1, Madrid');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await page.getByRole('button', { name: 'CALLE MAYOR 1, Madrid · 28013', exact: true }).click();
   await expect(page.locator('#address-status')).toContainText('Dirección localizada.');
@@ -73,9 +86,8 @@ test('loads areas, finds a CP and restores a shared view', async ({ page }) => {
   await page.goto(mapPath);
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
   await expect(page.locator('#postal-map canvas')).toBeVisible();
-  await page.getByRole('searchbox', { name: 'Código postal', exact: true }).fill('28013');
-  await page.getByRole('button', { name: 'Ver código postal', exact: true }).click();
-  await expect(page.locator('#postal-code-status')).toHaveText('CP 28013: área estimada seleccionada.');
+  await searchCode(page, '28013');
+  await expect(page.locator('#address-status')).toHaveText('CP 28013: área estimada seleccionada.');
   await expect(page.locator('#postal-prefix')).toHaveValue('28');
   await expect(page).toHaveURL(/cp=28013/);
   await expect(page.locator('.leaflet-popup-content')).toContainText('Código postal 28013');
@@ -90,9 +102,15 @@ test('loads areas, finds a CP and restores a shared view', async ({ page }) => {
 test('explains that a missing area does not mean a CP does not exist', async ({ page }) => {
   await page.goto(mapPath);
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
-  await page.locator('#postal-code').fill('08000');
-  await page.getByRole('button', { name: 'Ver código postal', exact: true }).click();
-  await expect(page.locator('#postal-code-status')).toContainText('no está en las áreas publicadas');
+  await searchCode(page, '08000');
+  await expect(page.locator('#address-status')).toContainText('no está en las áreas publicadas');
+});
+
+test('asks for five digits when a numeric query is too short', async ({ page }) => {
+  await page.goto(mapPath);
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
+  await searchCode(page, '0800');
+  await expect(page.locator('#address-status')).toHaveText('Un código postal tiene cinco dígitos.');
 });
 
 test('retains the previous areas when a prefix download fails', async ({ page }) => {
@@ -112,8 +130,7 @@ test('shares the view without the searched address or marker', async ({ page }) 
   }));
   await page.goto(mapPath);
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
-  await page.getByRole('tab', { name: 'Dirección', exact: true }).click();
-  await page.getByRole('searchbox', { name: 'Dirección', exact: true }).fill('Calle Mayor 1, Madrid');
+  await searchField(page).fill('Calle Mayor 1, Madrid');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await page.getByRole('button', { name: 'CALLE MAYOR 1, Madrid · 28013', exact: true }).click();
   await expect(page.locator('#address-status')).toContainText('Dirección localizada.');
@@ -122,20 +139,17 @@ test('shares the view without the searched address or marker', async ({ page }) 
   await page.reload();
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(0);
-  await page.getByRole('tab', { name: 'Dirección', exact: true }).click();
-  await expect(page.getByRole('searchbox', { name: 'Dirección', exact: true })).toHaveValue('');
+  await expect(searchField(page)).toHaveValue('');
 });
 
 for (const code of ['28013', '08001']) {
   test(`removes the address marker when searching for CP ${code}`, async ({ page }) => {
     await locateMadridAddress(page);
     await expect(page.locator('.leaflet-marker-icon')).toHaveCount(1);
-    await page.getByRole('tab', { name: 'Código postal', exact: true }).click();
-    await page.getByRole('searchbox', { name: 'Código postal', exact: true }).fill(code);
-    await page.getByRole('button', { name: 'Ver código postal', exact: true }).click();
+    await searchCode(page, code);
     await expect(page.locator('.leaflet-marker-icon')).toHaveCount(0);
-    await expect(page.locator('#postal-code-status')).toHaveText(`CP ${code}: área estimada seleccionada.`);
-    await expect(page.locator('#address-status')).toBeEmpty();
+    await expect(page.locator('#address-status')).toHaveText(`CP ${code}: área estimada seleccionada.`);
+    await expect(page.locator('#address-results')).toBeHidden();
   });
 }
 
@@ -152,7 +166,7 @@ test('removes the previous marker even when a new address search finds nothing',
   await locateMadridAddress(page);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(1);
   await page.route('**/geocoder/candidates?*', route => route.fulfill({ json: [] }));
-  await page.getByRole('searchbox', { name: 'Dirección', exact: true }).fill('Nueva dirección');
+  await searchField(page).fill('Nueva dirección');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(0);
   await expect(page.locator('#address-status')).toContainText('No se han encontrado direcciones.');
@@ -167,19 +181,16 @@ test('cancels a pending address prefix load when a CP search takes over', async 
   let holdPrefix;
   const prefixRequested = new Promise(resolve => { holdPrefix = resolve; });
   await page.route('**/cp-28.geojson', () => { holdPrefix(); });
-  await page.getByRole('tab', { name: 'Dirección', exact: true }).click();
-  await page.getByRole('searchbox', { name: 'Dirección', exact: true }).fill('Calle Mayor 1, Madrid');
+  await searchField(page).fill('Calle Mayor 1, Madrid');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await page.getByRole('button', { name: 'CALLE MAYOR 1, Madrid · 28013', exact: true }).click();
   await prefixRequested;
   const cancelled = page.waitForEvent('requestfailed', {
     predicate: request => request.url().endsWith('/cp-28.geojson')
   });
-  await page.getByRole('tab', { name: 'Código postal', exact: true }).click();
-  await page.getByRole('searchbox', { name: 'Código postal', exact: true }).fill('08001');
-  await page.getByRole('button', { name: 'Ver código postal', exact: true }).click();
+  await searchCode(page, '08001');
   await cancelled;
-  await expect(page.locator('#postal-code-status')).toHaveText('CP 08001: área estimada seleccionada.');
+  await expect(page.locator('#address-status')).toHaveText('CP 08001: área estimada seleccionada.');
   await expect(page.locator('#postal-prefix')).toHaveValue('08');
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(0);
   await expect(page.locator('#map-loading')).toBeHidden();
@@ -197,9 +208,11 @@ test('shows the map early on mobile and keeps controls within the viewport', asy
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width);
   const map = await page.locator('#postal-map').boundingBox();
   expect(map.height).toBeGreaterThanOrEqual(844 * 0.65);
-  await expect(page.getByRole('searchbox', { name: 'Código postal', exact: true })).toBeHidden();
-  await page.locator('#viewer-controls > summary').click();
-  await expect(page.getByRole('searchbox', { name: 'Código postal', exact: true })).toBeVisible();
+  const bar = page.getByRole('navigation', { name: 'Herramientas del visor' });
+  await expect(bar.getByRole('button')).toHaveCount(3);
+  await expect(searchField(page)).toBeHidden();
+  await bar.getByRole('button', { name: 'Buscar', exact: true }).click();
+  await expect(searchField(page)).toBeFocused();
 });
 
 for (const width of [320, 390]) {
@@ -207,8 +220,8 @@ for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(mapPath);
     await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
-    await page.locator('.postal-legend summary').click();
-    const legend = await page.locator('.postal-legend-content').boundingBox();
+    await page.getByRole('button', { name: 'Información', exact: true }).click();
+    const legend = await page.locator('#postal-mobile-tools').boundingBox();
     expect(legend.x).toBeGreaterThanOrEqual(0);
     expect(legend.x + legend.width).toBeLessThanOrEqual(width);
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -218,8 +231,7 @@ for (const width of [320, 390]) {
   test(`keeps prefix help readable within a ${width}px mobile panel`, async ({ page }) => {
     await page.setViewportSize({ width, height: 568 });
     await page.goto(mapPath);
-    await page.locator('#viewer-controls > summary').click();
-    await page.getByRole('button', { name: 'Información sobre el prefijo', exact: true }).click();
+    await page.getByRole('button', { name: 'Explorar', exact: true }).click();
     const help = page.locator('#postal-prefix-help');
     await expect(help).toBeVisible();
     const bounds = await help.boundingBox();
@@ -232,49 +244,35 @@ for (const width of [320, 390]) {
   });
 }
 
-test('uses one tab stop and supports keyboard navigation between search panels', async ({ page }) => {
+test('the desktop search field stays on the map and its button clears it', async ({ page }) => {
   await page.goto(mapPath);
-  const cpTab = page.getByRole('tab', { name: 'Código postal', exact: true });
-  const addressTab = page.getByRole('tab', { name: 'Dirección', exact: true });
-  await expect(cpTab).toHaveAttribute('tabindex', '0');
-  await expect(addressTab).toHaveAttribute('tabindex', '-1');
-  await cpTab.press('ArrowRight');
-  await expect(addressTab).toBeFocused();
-  await expect(addressTab).toHaveAttribute('aria-selected', 'true');
-  await expect(addressTab).toHaveAttribute('tabindex', '0');
-  await expect(cpTab).toHaveAttribute('tabindex', '-1');
-  await expect(page.getByRole('searchbox', { name: 'Código postal', exact: true })).toBeHidden();
-  await addressTab.press('Tab');
-  await expect(page.getByRole('searchbox', { name: 'Dirección', exact: true })).toBeFocused();
-  await addressTab.press('Home');
-  await expect(cpTab).toBeFocused();
-  await expect(cpTab).toHaveAttribute('aria-selected', 'true');
-  await cpTab.press('End');
-  await expect(addressTab).toBeFocused();
-  await addressTab.press('ArrowLeft');
-  await expect(cpTab).toBeFocused();
+  const panel = page.getByRole('region', { name: 'Buscar código postal o dirección' });
+  const field = searchField(page);
+  await expect(field).toBeVisible();
+  const zoom = await page.locator('.leaflet-control-zoom').boundingBox();
+  const search = await panel.boundingBox();
+  expect(search.y + search.height).toBeLessThanOrEqual(zoom.y);
+  await field.fill('Calle Mayor');
+  const clear = page.getByRole('button', { name: 'Borrar búsqueda', exact: true });
+  await clear.click();
+  await expect(field).toHaveValue('');
+  await expect(field).toBeFocused();
+  await field.press('Escape');
+  await expect(field).toBeVisible();
 });
 
-test('toggles the prefix explanation with its accessible help button', async ({ page }) => {
+test('shows the prefix explanation next to the selector', async ({ page }) => {
   await page.goto(mapPath);
-  const help = page.getByRole('button', { name: 'Información sobre el prefijo', exact: true });
-  await expect(page.locator('#postal-prefix-help')).toBeHidden();
-  await expect(help).toHaveAttribute('aria-expanded', 'false');
-  await help.click();
   await expect(page.locator('#postal-prefix-help')).toBeVisible();
-  await expect(help).toHaveAttribute('aria-expanded', 'true');
-  await help.click();
-  await expect(page.locator('#postal-prefix-help')).toBeHidden();
-  await expect(help).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#postal-prefix')).toHaveAttribute('aria-describedby', /postal-prefix-help/);
 });
 
 test('closes the legend when clicking outside it', async ({ page }) => {
   await page.goto(mapPath);
   await page.locator('.postal-legend summary').click();
   await expect(page.locator('.postal-legend-content')).toBeVisible();
-  await page.getByRole('tab', { name: 'Dirección', exact: true }).click();
+  await searchField(page).click();
   await expect(page.locator('.postal-legend-content')).toBeHidden();
-  await expect(page.getByRole('searchbox', { name: 'Dirección', exact: true })).toBeVisible();
 });
 
 test('shows a loading state until a new prefix has finished downloading', async ({ page }) => {
@@ -295,17 +293,19 @@ test('shows a loading state until a new prefix has finished downloading', async 
   await expect(page.locator('#postal-map')).toHaveAttribute('aria-busy', 'false');
 });
 
-test('closes the layer panel with its close button or an outside click', async ({ page }) => {
+test('the native Leaflet layer control has working pointer and keyboard dismissal', async ({ page }) => {
   await page.goto(mapPath);
   const layers = page.getByRole('button', { name: 'Capas', exact: true });
-  await layers.click();
-  await expect(page.locator('.leaflet-control-layers-toggle')).toHaveAttribute('aria-expanded', 'true');
-  await page.getByRole('button', { name: 'Cerrar capas', exact: true }).click();
-  await expect(page.locator('.leaflet-control-layers')).not.toHaveClass(/leaflet-control-layers-expanded/);
-  await expect(layers).toHaveAttribute('aria-expanded', 'false');
-  await layers.click();
-  await page.getByRole('tab', { name: 'Dirección', exact: true }).click();
-  await expect(page.locator('.leaflet-control-layers')).not.toHaveClass(/leaflet-control-layers-expanded/);
+  const control = page.locator('#postal-map .leaflet-control-layers');
+  await hoverLayers(page);
+  await expect(control).toHaveClass(/leaflet-control-layers-expanded/);
+  await searchField(page).click();
+  await expect(control).not.toHaveClass(/leaflet-control-layers-expanded/);
+  await layers.press('Space');
+  await expect(control).toHaveClass(/leaflet-control-layers-expanded/);
+  await page.keyboard.press('Escape');
+  await expect(control).not.toHaveClass(/leaflet-control-layers-expanded/);
+  await expect(layers).toBeFocused();
 });
 
 test('closes the legend drawer with Escape and returns focus to its trigger', async ({ page }) => {
@@ -326,35 +326,109 @@ test('clears CP search loading feedback when the download fails', async ({ page 
     await held;
     await route.fulfill({ status: 503, body: '' });
   });
-  await page.getByRole('searchbox', { name: 'Código postal', exact: true }).fill('28013');
-  await page.getByRole('button', { name: 'Ver código postal', exact: true }).click();
+  await searchCode(page, '28013');
   await expect(page.locator('#map-loading')).toBeVisible();
   await expect(page.locator('#postal-map')).toHaveAttribute('aria-busy', 'true');
   releaseDownload();
-  await expect(page.locator('#postal-code-status')).toContainText('No se ha completado la búsqueda.');
+  await expect(page.locator('#address-status')).toContainText('No se ha completado la búsqueda.');
   await expect(page.locator('#map-loading')).toBeHidden();
   await expect(page.locator('#postal-map')).toHaveAttribute('aria-busy', 'false');
 });
 
-for (const width of [390, 1280]) {
-  test(`keeps the legend clear of map controls and attribution at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto(mapPath);
-    await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
-    await page.locator('.postal-legend summary').click();
-    const overlaps = await page.locator('.postal-legend-content').evaluate(panel => {
-      const legend = panel.getBoundingClientRect();
-      return ['.leaflet-control-zoom', '.leaflet-control-layers', '.leaflet-control-attribution'].filter(selector => {
-        const rect = document.querySelector(selector).getBoundingClientRect();
-        return legend.left < rect.right && legend.right > rect.left && legend.top < rect.bottom && legend.bottom > rect.top;
-      });
+test('keeps the desktop legend clear of map controls and attribution', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto(mapPath);
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
+  await page.locator('.postal-legend summary').click();
+  const overlaps = await page.locator('.postal-legend-content').evaluate(panel => {
+    const legend = panel.getBoundingClientRect();
+    return ['.leaflet-control-zoom', '.leaflet-control-layers', '.leaflet-control-attribution'].filter(selector => {
+      const rect = document.querySelector(selector).getBoundingClientRect();
+      return legend.left < rect.right && legend.right > rect.left && legend.top < rect.bottom && legend.bottom > rect.top;
     });
-    expect(overlaps).toEqual([]);
-    await page.getByRole('button', { name: 'Capas', exact: true }).click();
-    await expect(page.locator('.postal-legend-content')).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Cerrar capas', exact: true })).toBeVisible();
   });
-}
+  expect(overlaps).toEqual([]);
+  await hoverLayers(page);
+  await expect(page.locator('.postal-legend-content')).toBeHidden();
+  await expect(page.getByRole('radio', { name: 'PNOA' })).toBeVisible();
+});
+
+test('mobile information is separate from the native layer control and preserves state', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(mapPath);
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
+  const bar = page.getByRole('navigation', { name: 'Herramientas del visor' });
+  await expect(bar).toHaveCSS('font-family', /Mona Sans/);
+  const search = bar.getByRole('button', { name: 'Buscar' });
+  const info = bar.getByRole('button', { name: 'Información' });
+  await search.click();
+  const field = searchField(page);
+  await field.fill('08001');
+  await info.click();
+  await expect(search).toHaveAttribute('aria-expanded', 'false');
+  await expect(field).toBeHidden();
+  const dialog = page.getByRole('dialog', { name: 'Información' });
+  // The sheet's title names the legend, so its own heading stays hidden.
+  await expect(dialog.getByRole('heading', { name: 'Información', exact: true })).toBeVisible();
+  await expect(dialog.getByText('Áreas estimadas del proyecto')).toBeVisible();
+  await expect(dialog.getByRole('radio')).toHaveCount(0);
+  const panel = await dialog.boundingBox();
+  const attribution = await page.locator('.leaflet-control-attribution').boundingBox();
+  expect(panel.y + panel.height).toBeLessThan(attribution.y);
+  await dialog.getByRole('button', { name: 'Cerrar panel' }).press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(info).toBeFocused();
+
+  const layers = page.locator('#postal-map .leaflet-control-layers');
+  await layers.getByRole('button', { name: 'Capas' }).press('Space');
+  const pnoa = layers.getByRole('radio', { name: 'PNOA' });
+  await pnoa.hover();
+  await pnoa.click();
+  await expect(pnoa).toBeChecked();
+  await page.keyboard.press('Escape');
+  await search.click();
+  await expect(field).toHaveValue('08001');
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await expect(bar).toBeHidden();
+  await expect(field).toBeVisible();
+  await expect(field).toHaveValue('08001');
+  await hoverLayers(page);
+  await expect(layers.getByRole('radio', { name: 'PNOA' })).toBeChecked();
+});
+
+test('folds the map credits into one line on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(mapPath);
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
+  const credits = page.locator('.leaflet-control-attribution');
+  const folded = (await credits.boundingBox()).height;
+  expect(folded).toBeLessThan(24);
+  const toggle = page.getByRole('button', { name: 'Mostrar créditos del mapa', exact: true });
+  await toggle.click();
+  await expect(page.getByRole('button', { name: 'Ocultar créditos del mapa', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  expect((await credits.boundingBox()).height).toBeGreaterThan(folded);
+  await expect(credits.getByRole('link', { name: 'Leaflet' })).toBeVisible();
+});
+
+test('keeps the active mobile address search above a reduced visual viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(mapPath);
+  const launcher = page.getByRole('navigation', { name: 'Herramientas del visor' })
+    .getByRole('button', { name: 'Buscar', exact: true });
+  await launcher.click();
+  const panel = page.getByRole('region', { name: 'Buscar código postal o dirección' });
+  const field = searchField(page);
+  await expect(field).toBeFocused();
+  await page.evaluate(() => {
+    Object.defineProperty(visualViewport, 'height', { value: 500 });
+    visualViewport.dispatchEvent(new Event('resize'));
+  });
+  const bounds = await panel.boundingBox();
+  expect(bounds.y + bounds.height).toBeLessThanOrEqual(501);
+  await field.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(launcher).toBeFocused();
+});
 
 test('distinguishes polygon hover from selection and restores each on mouseout', async ({ page }) => {
   await page.route('**/cp-08.geojson', route => route.fulfill({ json: {
@@ -375,60 +449,57 @@ test('distinguishes polygon hover from selection and restores each on mouseout',
   await map.hover({ position });
   await expect.poll(centerPixel).not.toEqual(normal);
   const hover = await centerPixel();
-  await page.getByRole('tab', { name: 'Código postal', exact: true }).hover();
+  await page.locator('#postal-prefix').hover();
   await expect.poll(centerPixel).toEqual(normal);
   await map.click({ position });
   await expect(page.locator('#postal-code-status')).toHaveText('CP 08001: área estimada seleccionada.');
   await expect.poll(centerPixel).not.toEqual(hover);
   const selected = await centerPixel();
-  await page.getByRole('tab', { name: 'Código postal', exact: true }).hover();
+  await page.locator('#postal-prefix').hover();
   await expect.poll(centerPixel).toEqual(selected);
 });
 
 for (const width of [850, 1280]) {
-  for (const mode of ['Código postal', 'Dirección']) {
-    test(`aligns desktop search controls in one row at ${width}px in ${mode} mode`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(mapPath);
-      await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
-      await page.getByRole('tab', { name: mode, exact: true }).click();
-      const boxes = await page.locator('#postal-prefix, .search-tabs, .tab-panel.active input, .tab-panel.active form button[type="submit"]').evaluateAll(elements => elements.map(element => {
-        const { x, y, width, height } = element.getBoundingClientRect();
-        return { x, y, width, height };
-      }));
-      expect(boxes).toHaveLength(4);
-      for (const box of boxes) {
-        expect(box.height).toBeCloseTo(32, 0);
-        expect(Math.abs(box.y - boxes[0].y)).toBeLessThanOrEqual(1);
-        expect(box.width).toBeGreaterThan(40);
-        expect(box.x + box.width).toBeLessThanOrEqual(width);
-      }
-      const share = await page.locator('#share-view').boundingBox();
-      const legend = await page.locator('.postal-legend > summary').boundingBox();
-      expect(share.y).toBeGreaterThanOrEqual(boxes[0].y + 32);
-      expect(Math.abs((share.y + share.height / 2) - (legend.y + legend.height / 2))).toBeLessThanOrEqual(1);
-      expect(legend.x).toBeGreaterThan(share.x + share.width);
-    });
-  }
-}
-
-for (const width of [320, 1280]) {
-  test(`toggles accessible address help without horizontal overflow at ${width}px`, async ({ page }) => {
+  test(`aligns desktop postal controls in one row at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(mapPath);
-    if (width < 601) await page.locator('#viewer-controls > summary').click();
-    await page.getByRole('tab', { name: 'Dirección', exact: true }).click();
-    const help = page.getByRole('button', { name: 'Información sobre la búsqueda por dirección', exact: true });
-    await expect(page.locator('#address-help')).toBeHidden();
-    await help.click();
-    await expect(help).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#address-help')).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await help.click();
-    await expect(help).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('#address-help')).toBeHidden();
+    await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
+    const boxes = await page.locator('#postal-prefix, .postal-code-browser > summary, #share-view, .postal-legend > summary').evaluateAll(elements => elements.map(element => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height, center: y + height / 2 };
+    }));
+    expect(boxes).toHaveLength(4);
+    for (const box of boxes) {
+      expect(Math.abs(box.center - boxes[0].center)).toBeLessThanOrEqual(2);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }
   });
 }
+
+test('resolves a CartoCiudad candidate without coordinates through find', async ({ page }) => {
+  await page.route('**/geocoder/candidates?*', route => route.fulfill({
+    json: [{ address: 'Calle Mayor 1, Madrid', id: 12, type: 'portal' }]
+  }));
+  await page.route('**/geocoder/find?*', route => route.fulfill({
+    json: { lat: 40.415, lng: -3.707, postalCode: '28013' }
+  }));
+  await page.goto(mapPath);
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
+  await searchField(page).fill('Calle Mayor 1, Madrid');
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+  await page.getByRole('button', { name: 'Calle Mayor 1, Madrid', exact: true }).click();
+  await expect(page.locator('#postal-prefix')).toHaveValue('28');
+  await expect(page.locator('.leaflet-popup-content')).toContainText('CP 28013');
+});
+
+test('the native navbar in the embed opens site pages in the parent window', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${base}/visor/`);
+  const frame = page.frameLocator('iframe.postal-map-frame');
+  const navbar = frame.getByRole('navigation', { name: 'Principal' });
+  await navbar.getByRole('link', { name: 'Ejemplos', exact: true }).click();
+  await expect(page).toHaveURL(`${base}/ejemplos/`);
+});
 
 test('returns keyboard focus to the address field after choosing a result', async ({ page }) => {
   await page.route('**/geocoder/candidates?*', route => route.fulfill({
@@ -436,8 +507,7 @@ test('returns keyboard focus to the address field after choosing a result', asyn
   }));
   await page.goto(mapPath);
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
-  await page.getByRole('tab', { name: 'Dirección', exact: true }).click();
-  await page.getByRole('searchbox', { name: 'Dirección', exact: true }).fill('Calle Mayor 1, Madrid');
+  await searchField(page).fill('Calle Mayor 1, Madrid');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await page.getByRole('button', { name: 'CALLE MAYOR 1, Madrid · 28013', exact: true }).focus();
   await page.keyboard.press('Enter');
@@ -445,19 +515,28 @@ test('returns keyboard focus to the address field after choosing a result', asyn
   await expect(page.locator('#address-query')).toBeFocused();
 });
 
-test('explores and selects a CP using the filterable keyboard list', async ({ page }) => {
+test('explores and selects a CP from the filterable list of buttons', async ({ page }) => {
   await page.goto(mapPath);
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
   await page.locator('.postal-code-browser > summary').focus();
   await page.keyboard.press('Enter');
-  await page.getByRole('searchbox', { name: 'Filtrar códigos del prefijo' }).fill('08001');
-  await expect(page.locator('#code-list option')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Ver área', exact: true }).click();
-  await expect(page.locator('#postal-code-status')).toHaveText('CP 08001: área estimada seleccionada.');
+  const filter = page.getByRole('searchbox', { name: 'Filtrar códigos del prefijo' });
+  await filter.fill('0800');
+  const codes = page.getByRole('list', { name: 'Códigos disponibles' }).getByRole('button');
+  await expect(codes).toHaveCount(9);
+  await codes.filter({ hasText: '08003' }).click();
+  await expect(page.locator('#postal-code-status')).toHaveText('CP 08003: área estimada seleccionada.');
   await expect(page.locator('.postal-code-browser > summary')).toBeFocused();
   await page.keyboard.press('Enter');
-  await page.getByRole('searchbox', { name: 'Filtrar códigos del prefijo' }).fill('99999');
-  await expect(page.getByRole('button', { name: 'Ver área', exact: true })).toBeDisabled();
+  await expect(codes.filter({ hasText: '08003' })).toHaveAttribute('aria-current', 'true');
+  // Enter in the filter selects the first code that matches.
+  await filter.fill('08001');
+  await filter.press('Enter');
+  await expect(page.locator('#postal-code-status')).toHaveText('CP 08001: área estimada seleccionada.');
+  await page.keyboard.press('Enter');
+  await filter.fill('99999');
+  await expect(codes).toHaveCount(0);
+  await expect(page.locator('#code-list-status')).toHaveText('0 CP disponibles.');
   await page.keyboard.press('Escape');
   await expect(page.locator('.postal-code-browser > summary')).toBeFocused();
   await expect(page.locator('#code-list')).toBeHidden();
@@ -466,31 +545,30 @@ test('explores and selects a CP using the filterable keyboard list', async ({ pa
 test('keeps the embedded desktop map within the standard page layout', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${base}/ejemplos/`);
-  const standard = await page.locator('#maincontent').boundingBox();
+  const standard = await page.getByRole('main').locator('article').boundingBox();
   await page.goto(`${base}/visor/`);
-  const content = await page.locator('#maincontent').boundingBox();
+  const content = await page.getByRole('main').locator('article').boundingBox();
   const frame = await page.locator('iframe.postal-map-frame').boundingBox();
   expect(Math.abs(content.width - standard.width)).toBeLessThan(2);
   expect(Math.abs(content.x - standard.x)).toBeLessThan(2);
   expect(frame.width).toBeLessThanOrEqual(content.width);
 });
 
-test('keeps the CP browser and its submit button reachable in a narrow embedded map', async ({ page }) => {
+test('keeps the CP list reachable in a narrow embedded map', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto(`${base}/visor/`);
   const frame = page.frameLocator('iframe.postal-map-frame');
-  await expect(frame.locator('.postal-code-browser > summary')).toHaveAccessibleName('Lista de códigos postales');
-  await frame.locator('#viewer-controls > summary').click();
-  await frame.getByRole('tab', { name: 'Dirección', exact: true }).click();
-  const share = await frame.locator('#share-view').boundingBox();
-  const legend = await frame.locator('.postal-legend > summary').boundingBox();
-  expect(Math.abs((share.y + share.height / 2) - (legend.y + legend.height / 2))).toBeLessThanOrEqual(1);
-  await frame.locator('.postal-code-browser > summary').click();
-  const panel = frame.locator('.postal-code-browser-content');
-  await expect.poll(() => panel.evaluate(element => element.getBoundingClientRect().bottom <= innerHeight)).toBe(true);
-  await expect.poll(() => panel.evaluate(element => element.getBoundingClientRect().bottom <= document.querySelector('.leaflet-control-attribution').getBoundingClientRect().top)).toBe(true);
-  await frame.getByRole('button', { name: 'Ver área', exact: true }).scrollIntoViewIfNeeded();
-  await expect(frame.getByRole('button', { name: 'Ver área', exact: true })).toBeInViewport();
+  const explore = frame.getByRole('button', { name: 'Explorar', exact: true });
+  await explore.click();
+  const panel = frame.getByRole('dialog', { name: 'Explorar' });
+  await expect(panel.getByRole('combobox', { name: 'Prefijo postal' })).toBeEnabled();
+  const code = panel.getByRole('list', { name: 'Códigos disponibles' }).getByRole('button').first();
+  await code.scrollIntoViewIfNeeded();
+  await expect(code).toBeInViewport();
+  await code.click();
+  await expect(panel).toBeHidden();
+  await expect(explore).toBeFocused();
+  await expect(frame.locator('.leaflet-popup-content')).toContainText('Código postal');
 });
 
 test('shows startup feedback while the prefix catalogue is pending and clears it on failure', async ({ page }) => {

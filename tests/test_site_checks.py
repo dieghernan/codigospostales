@@ -20,7 +20,7 @@ def built_site(root):
         path.parent.mkdir(parents=True, exist_ok=True)
         canonical = "https://example.org/project/" + name.removesuffix("index.html")
         metadata = "".join(f'<meta name="{key}" content="Example">' for key in (
-            "description", "og:title", "og:description", "og:image", "twitter:title", "twitter:image", "viewport"
+            "description", "og:title", "og:description", "og:image", "og:image:alt", "twitter:card", "viewport"
         ))
         schema = json.dumps({"@type": "Dataset", "distribution": [{}, {}]})
         path.write_text(f'<title>{name}</title>{metadata}<link rel="canonical" href="{canonical}">'

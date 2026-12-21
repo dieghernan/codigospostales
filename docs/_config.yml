@@ -1,11 +1,11 @@
 # Sitio del proyecto. Compilar con docs/ como directorio de trabajo.
-remote_theme: dieghernan/chulapa
+remote_theme: dieghernan/chulapa2@a559bd6b001ed8c255f959fb1f21b4d8330876a0
 repository: dieghernan/codigospostales
 url: https://dieghernan.github.io
 baseurl: /codigospostales
 
-locale: es-ES
-og_locale: es_ES
+lang: es-ES
+social_locale: es_ES
 timezone: Europe/Madrid
 title: Códigos postales de España
 subtitle: Mapa y descarga de áreas postales estimadas
@@ -13,16 +13,17 @@ description: >-
   Áreas postales estimadas a partir de CartoCiudad y límites administrativos.
   Disponible en GeoPackage para R, Python y SIG.
 
-og_image: /assets/img/social-preview.jpg
-og_image_alt: Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto.
-og_image_width: 1200
-og_image_height: 630
-og_image_type: image/jpeg
-twitter_site: dhernangomez
+social_image: /assets/img/social-preview.jpg
+social_image_alt: Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto.
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
+x_handle: dhernangomez
 gtag_id: G-YJD3C3D1M1
 
 author:
   name: dieghernan
+  x_handle: dhernangomez
   url: https://dieghernan.github.io/
   avatar: https://dieghernan.github.io/assets/img/site/avatar.png
   location: Madrid, Spain
@@ -56,6 +57,8 @@ publisher:
   image: https://dieghernan.github.io/assets/img/site/avatar.png
 
 
+fa_version: 7
+
 chulapa-skin:
   skin: media
   highlight: github
@@ -66,7 +69,7 @@ webmentions:
 
 navbar:
   brand:
-    title: '<i class="fas fa-home mr-1" aria-hidden="true"></i> Códigos postales'
+    title: '<i class="fas fa-home me-1" aria-hidden="true"></i> Códigos postales'
 
   nav:
     - title: Descargas
@@ -75,7 +78,7 @@ navbar:
       url: /visor/
     - title: Ejemplos
       url: /ejemplos/
-    - title: <i class="fab fa-github mr-1" aria-hidden="true"></i><span class="d-md-none">GitHub</span><span class="sr-only">GitHub repo of this project</span>
+    - title: <i class="fab fa-github me-1" aria-hidden="true"></i><span class="md:d-none">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span>
       url: https://github.com/dieghernan/codigospostales
 
 footer:
@@ -111,7 +114,6 @@ defaults:
       show_author: false
       show_date: false
       show_sociallinks: false
-      show_webmentions: true
       include_on_search: false
       include_on_feed: false
 
@@ -140,18 +142,7 @@ kramdown:
   toc_levels: 2..4
 
 sass:
-  sass_dir: _sass
   style: compressed
-  quiet_deps: true
-  silence_deprecations:
-  - import
-  - global-builtin
-  - color-functions
-  - abs-percent
-  - function-units
-
-compress_html:
-  clippings: all
-  blanklines: true
+  sourcemap: never
 
 strict_front_matter: true

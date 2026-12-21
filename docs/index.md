@@ -5,7 +5,7 @@ seo_title: "Códigos postales de España: mapa y descarga GeoPackage"
 description: >-
   Explora las áreas postales estimadas de España y descarga los consolidados
   GeoPackage completo y simplificado para R, Python y QGIS.
-og_image_alt: Mapa de las áreas postales estimadas de España con prefijo 28.
+social_image_alt: Mapa de las áreas postales estimadas de España con prefijo 28.
 subtitle: Mapa y descarga de áreas postales estimadas
 header_type: base
 dataset: true
@@ -30,28 +30,28 @@ la inclusión de todos los códigos postales de las fuentes.</p>
   <section class="product-download" aria-labelledby="download-full">
     <h3 id="download-full">Consolidado completo</h3>
     <p>Geometría completa para análisis y mediciones sobre la estimación.</p>
-    <a class="btn btn-primary" href="{{ full.url }}">Descargar completo · {{ full.size_mb | replace: '.', ',' }} MB</a>
-    <p class="mt-2 mb-0">Generado: <time datetime="{{ full.generated }}">{{ full.generated }}</time><br>Versión (SHA-256): <code title="{{ full.revision }}">{{ full.revision | slice: 0, 12 }}</code></p>
+    <a class="btn-solid theme-primary" href="{{ full.url }}">Descargar completo · {{ full.size_mb | replace: '.', ',' }} MB</a>
+    <p class="mt-3 mb-0">Generado: <time datetime="{{ full.generated }}">{{ full.generated }}</time><br>Versión (SHA-256): <code title="{{ full.revision }}">{{ full.revision | slice: 0, 12 }}</code></p>
   </section>
   <section class="product-download" aria-labelledby="download-simple">
     <h3 id="download-simple">Consolidado simplificado</h3>
     <p>Archivo más ligero para mapas y visualización. Evita mediciones precisas.</p>
-    <a class="btn btn-primary" href="{{ simple.url }}">Descargar simplificado · {{ simple.size_mb | replace: '.', ',' }} MB</a>
-    <p class="mt-2 mb-0">Generado: <time datetime="{{ simple.generated }}">{{ simple.generated }}</time><br>Versión (SHA-256): <code title="{{ simple.revision }}">{{ simple.revision | slice: 0, 12 }}</code></p>
+    <a class="btn-solid theme-primary" href="{{ simple.url }}">Descargar simplificado · {{ simple.size_mb | replace: '.', ',' }} MB</a>
+    <p class="mt-3 mb-0">Generado: <time datetime="{{ simple.generated }}">{{ simple.generated }}</time><br>Versión (SHA-256): <code title="{{ simple.revision }}">{{ simple.revision | slice: 0, 12 }}</code></p>
   </section>
 </div>
 
 
-<div class="row align-items-center text-center my-4">
-  <div class="col-12 col-sm-6 mb-3">
-    <a class="btn btn-outline-primary"
+<div class="row align-items-center text-center my-7">
+  <div class="col-12 sm:col-6 mb-5">
+    <a class="btn-outline theme-primary"
        href="{{ '/visor/' | relative_url }}">
       Explorar el mapa
     </a>
   </div>
 
-  <div class="col-12 col-sm-6 mb-3">
-    <a class="btn btn-outline-primary"
+  <div class="col-12 sm:col-6 mb-5">
+    <a class="btn-outline theme-primary"
        href="{{ '/ejemplos/' | relative_url }}">
       Inicio rápido con <strong>R</strong>, <strong>Python</strong> y <strong>QGIS</strong>
     </a>

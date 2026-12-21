@@ -1,6 +1,6 @@
 /* Full-window viewer and its embedded version. */
 @media (max-width: 600px) {
-  body:has(.postal-map-frame) .header-chulapa h1 {
+  body:has(.postal-map-frame) .chulapa-header h1 {
     font-size: 1.8rem;
     margin-bottom: 0.3rem;
   }
@@ -14,117 +14,40 @@
   width: 100%;
   height: 75vh;
   min-height: 540px;
-  border: 1px solid #e6e6e6;
+  border: 1px solid var(--bs-border-color);
   margin-bottom: 2rem;
 }
 .postal-map-page {
-  margin: 0;
-}
-.postal-map-app {
   display: flex;
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
-  color: #333;
-  /* Media sets body copy in Source Serif 4; the viewer is UI, so it uses
-     the skin's sans face (as it did under Focal) and stays compact on phones. */
-  font-family: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin: 0;
 }
-.postal-map-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.15rem 0.75rem;
-  padding: 0.25rem 0.7rem;
-  background: #f2f2f2;
-  font-size: 0.75rem;
-  line-height: 1.3;
+.postal-map-page > .chulapa-navbar {
   flex: none;
 }
-.postal-map-toolbar a {
-  color: #242424;
-  font-weight: 600;
-  text-decoration: none;
-}
-.postal-map-toolbar a:hover,
-.postal-map-toolbar a:focus-visible {
-  text-decoration: underline;
-}
-.postal-map-toolbar span {
-  margin-left: auto;
-}
-/* Use Media's Bootstrap controls consistently throughout the viewer. */
-.postal-map-app .viewer-controls,
-.postal-map-app .postal-map-actions {
-  font-family: inherit;
-}
-.postal-map-app :is(.viewer-controls, .postal-map-actions) :is(input, select, button) {
-  box-shadow: none;
-}
-.postal-map-app :is(#postal-prefix, #postal-code, #address-query, #share-url, #code-filter, #code-list) {
-  box-sizing: border-box;
-  border: 1px solid #ced4da;
-  border-radius: .25rem;
-  background-color: #fff;
-  color: #242424;
-  font-family: inherit;
-  font-size: .875rem;
-  line-height: 1.5;
-  padding: .25rem .5rem;
-}
-.postal-map-app :is(.viewer-controls, .postal-map-actions) .btn {
-  box-sizing: border-box;
-  font-family: inherit;
-  font-size: .875rem;
-  line-height: 1.5;
-  min-height: 32px;
-  padding: .25rem .5rem;
-  border-width: 1px;
-  border-radius: .25rem;
-  text-transform: none;
-}
-.postal-map-app :is(#postal-search, #address-search, #browse-codes) .btn-primary {
-  background: #242424;
-  border-color: #242424;
-  color: #fff;
-}
-.postal-map-app :is(#postal-search, #address-search, #browse-codes) .btn-primary:hover {
-  background: #000;
-  border-color: #000;
-}
-.postal-map-app .postal-map-actions #share-view {
-  background: #fff;
-  color: #555555;
-  border-color: #555555;
-  font-weight: 400;
-  font-size: .75rem;
-  padding: .2rem .4rem;
-}
-.postal-map-app .postal-map-actions #share-view:hover {
-  background: #555555;
-  color: #fff;
-}
-.postal-map-app #code-list {
-  height: auto;
-  min-height: 9rem;
-}
-.postal-map-app #code-list option {
-  padding: .2rem .35rem;
+.postal-map-app {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--bs-fg-body);
+  font-family: var(--bs-heading-font-family);
 }
 .postal-map-app .leaflet-container {
   font-family: inherit;
 }
 #postal-map .leaflet-popup-content-wrapper,
 #postal-map .leaflet-tooltip {
-  background: #fff;
-  color: #242424;
-  border: 1px solid #ced4da;
+  background: var(--bs-bg-body);
+  color: var(--bs-fg-body);
+  border: 1px solid var(--bs-border-color);
   border-radius: .25rem;
   box-shadow: none;
 }
 #postal-map .leaflet-popup-tip {
-  background: #fff;
+  background: var(--bs-bg-body);
   box-shadow: none;
 }
 #postal-map .leaflet-popup-content,
@@ -133,7 +56,7 @@
   line-height: 1.5;
 }
 #postal-map .leaflet-popup-content strong {
-  color: #242424;
+  color: var(--bs-fg-body);
   font-size: inherit;
   font-weight: 600;
 }
@@ -146,20 +69,20 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  color: #242424;
-  font: 1.125rem/1 "Mona Sans", sans-serif;
+  color: var(--bs-fg-body);
+  font: 1.125rem/1 var(--bs-heading-font-family);
   border-radius: .25rem;
   text-decoration: none;
 }
 #postal-map .leaflet-popup-close-button:hover {
-  background: #f2f2f2;
+  background: var(--bs-bg-2);
 }
 #postal-map .leaflet-popup-close-button:focus-visible {
-  outline: 2px solid #242424;
+  outline: 2px solid var(--bs-focus-ring-color);
   outline-offset: -3px;
 }
 .postal-map-app :is(input, select, button):focus-visible {
-  outline: 2px solid #242424;
+  outline: 2px solid var(--bs-focus-ring-color);
   outline-offset: 2px;
 }
 @media (max-width: 600px) {
@@ -170,50 +93,23 @@
     width: 32px;
     height: 32px;
   }
-  .postal-map-app .postal-map-actions #share-view {
-    font-size: .75rem;
-    padding-inline: .4rem;
-  }
-  .postal-map-app .viewer-controls :is(.form-control, .btn) {
+  #postal-mobile-tools :is(.form-control, .btn-solid, .btn-outline) {
     min-height: 44px;
   }
-  .postal-map-app :is(#postal-prefix, #postal-code, #address-query, #share-url, #code-filter, #code-list) {
+  .postal-map-app :is(#postal-prefix, #address-query, #share-url, #code-filter) {
     font-size: 16px;
   }
 }
-.viewer-controls {
-  flex: none;
-  background: #fff;
-  border-bottom: 1px solid #e3e3e3;
-}
-.viewer-controls > summary {
-  display: none;
-  cursor: pointer;
-  padding: 0.65rem 0.7rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-}
-.viewer-controls-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(20rem, 1fr);
-  column-gap: 1rem;
-  padding: 0.4rem 0.7rem 0.5rem;
-}
-.viewer-onboarding {
-  grid-column: 1 / -1;
-  margin: 0 0 0.4rem;
-  font-size: 0.8rem;
-  color: #333;
-}
-.postal-map-controls,
-.postal-search-panel {
+.postal-map-controls {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: .125rem .75rem;
   min-width: 0;
   font-size: 0.8rem;
 }
 .prefix-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 20rem) auto 1.5rem;
-  justify-content: start;
+  display: flex;
   gap: 0.35rem;
   align-items: center;
 }
@@ -221,8 +117,8 @@
   margin: 0;
 }
 #postal-prefix {
-  width: 100%;
-  max-width: 20rem;
+  width: 13rem;
+  max-width: 100%;
   height: 2rem;
   padding: 0.15rem 0.3rem;
   font-size: 0.8rem;
@@ -231,137 +127,136 @@
   margin: 0;
   font-size: 0.75rem;
   white-space: nowrap;
-  color: #333;
+  color: var(--bs-fg-body);
 }
 #map-status[data-state="error"] {
   grid-column: 1 / -1;
   white-space: normal;
-  color: #a83f3f;
-}
-.help-toggle {
-  flex: none;
-  appearance: none;
-  grid-column: 4;
-  grid-row: 1;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  border: 1px solid #999;
-  background: #fff;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0;
-  line-height: 1;
-  color: #333;
-}
-.help-toggle:hover,
-.help-toggle[aria-expanded="true"] {
-  background: #f0f0f0;
-  border-color: #666;
+  color: var(--bs-danger-fg-emphasis);
 }
 .help-text {
   font-size: 0.75rem;
-  margin: 0.3rem 0 0;
-  color: #333;
+  margin: 0;
+  color: var(--bs-fg-2);
   overflow-wrap: anywhere;
 }
-.search-tabs {
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  border-bottom: 1px solid #ccc;
-  margin-bottom: 0.35rem;
+/* In the desktop row the hint gives way first, on one line. */
+.postal-map-actions .help-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.tab {
-  appearance: none;
+.prefix-row {
+  flex: none;
+}
+.postal-address-control {
+  position: relative;
+  border: 0;
   background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.8rem;
-  cursor: pointer;
-  color: #444;
-  margin-bottom: -1px;
 }
-.tab:hover {
-  color: #222;
-  background: #f2f2f2;
+/* On desktop the search field is the map's first control, always visible. */
+#postal-map .leaflet-top.leaflet-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
-.tab.active {
-  color: #156d12;
-  border-bottom-color: #1a8917;
-  font-weight: 600;
+#postal-map .postal-address-control {
+  order: -1;
 }
-.tab-panel {
-  display: none;
+.address-panel {
+  width: min(340px, calc(100vw - 5rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-radius-4);
+  background: var(--bs-bg-body);
+  color: var(--bs-fg-body);
+  box-shadow: var(--bs-box-shadow);
 }
-.tab-panel.active {
-  display: block;
-}
-#postal-search,
-#address-search {
+.address-field {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+  min-height: 36px;
 }
-#postal-code {
-  width: 7.5rem;
-  padding: 0.25rem 0.4rem;
+.address-field:has(#address-query:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--bs-focus-ring-color);
+}
+.address-field .btn-icon {
+  flex: none;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--bs-fg-2);
+}
+.address-field .btn-icon:hover {
+  color: var(--bs-fg-body);
+}
+.postal-map-app .address-field .btn-icon:focus-visible {
+  outline-offset: -4px;
+}
+.address-field[aria-busy="true"] button[type="submit"] {
+  opacity: .6;
 }
 #address-query {
   flex: 1;
   min-width: 0;
-  max-width: 32rem;
-  padding: 0.25rem 0.4rem;
-}
-#postal-code-status,
-#address-status {
-  margin: 0.25rem 0 0;
-  font-size: 0.8rem;
-}
-#postal-code-status:empty,
-#address-status:empty {
-  margin: 0;
-}
-#postal-search button,
-#address-search button[type="submit"],
-.postal-map-actions button {
-  appearance: none;
-  padding: 5px 12px;
-  border: 2px solid rgba(0, 0, 0, 0.2);
-  border-radius: 4px;
-  background: #fff;
-  color: #333;
-  cursor: pointer;
-  text-transform: none;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
+  outline: 0;
 }
-#postal-search button:hover,
-#address-search button[type="submit"]:hover,
-.postal-map-actions button:hover {
-  background: #f4f4f4;
+#address-query::-webkit-search-cancel-button {
+  display: none;
+}
+#address-status {
+  margin: 0;
+  padding: .375rem .625rem;
+  border-top: 1px solid var(--bs-border-color);
+  font-size: .75rem;
+}
+#address-status:empty,
+#address-results[hidden] + .address-source {
+  display: none;
 }
 #address-results {
   list-style: none;
+  margin: 0;
   padding: 0;
-  margin: 0.3rem 0 0;
-  max-height: 9rem;
-  overflow-y: auto;
+  max-height: min(210px, 24dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 #address-results button {
-  display: block;
+  justify-content: flex-start;
   width: 100%;
+  min-height: 36px;
+  padding: .375rem .625rem;
+  border-top: 1px solid var(--bs-border-color);
+  border-radius: 0;
   text-align: left;
-  border: 1px solid #ddd;
-  padding: 0.4rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
-#address-results button:hover,
-#address-results button:focus-visible {
-  background: #f2f2f2;
+.address-source {
+  margin: 0;
+  padding: .25rem .625rem .375rem;
+  font-size: .75rem;
+  color: var(--bs-fg-2);
+}
+#postal-map .address-source a {
+  display: inline;
+  width: auto;
+  height: auto;
+  line-height: inherit;
+  background: transparent;
+  border: 0;
+  color: var(--bs-link-color);
+  text-decoration: underline;
 }
 .postal-map-actions {
   position: relative;
@@ -372,16 +267,6 @@
   padding: 0.35rem 0.7rem;
   font-size: 0.8rem;
   flex: none;
-}
-.postal-map-actions #share-view {
-  background: #fff;
-  color: #156d12;
-  border-color: #bbb;
-  font-weight: 600;
-}
-.postal-map-actions #share-view:hover {
-  background: #f2f2f2;
-  border-color: #1a8917;
 }
 #share-url {
   width: 100%;
@@ -397,19 +282,16 @@
   min-width: 0;
 }
 .postal-map-app #share-close {
-  flex: none;
   width: 32px;
-  padding: 0;
-  font-size: 1.25rem;
-  color: #242424;
-  border-color: #555555;
-  background: #fff;
+  height: 32px;
+  font-size: .875rem;
 }
-@media (max-width: 600px) {
-  .postal-map-app #share-close {
-    width: 44px;
-    min-height: 44px;
-  }
+#share-panel #share-url {
+  height: 32px;
+  padding-block: .125rem;
+}
+#share-status {
+  font-size: .75rem;
 }
 #share-status:empty {
   display: none;
@@ -420,20 +302,23 @@
 .postal-code-browser-content {
   position: absolute;
   top: 100%;
-  left: 0.7rem;
+  left: 0;
   z-index: 1300;
-  width: min(320px, calc(100% - 1.4rem));
+  width: min(320px, calc(100vw - 1.4rem));
   max-height: min(55dvh, var(--code-list-height, 55dvh));
   box-sizing: border-box;
   overflow-y: auto;
   padding: 0.75rem;
-  background: #fff;
-  border: 1px solid #bbb;
+  background: var(--bs-bg-body);
+  border: 1px solid var(--bs-border-color);
   border-radius: 4px;
 }
+.postal-code-browser {
+  position: relative;
+}
 .postal-code-browser-content input {
-  min-height: 44px;
-  font-size: 16px;
+  min-height: 2rem;
+  font-size: .875rem;
 }
 .postal-code-browser summary {
   cursor: pointer;
@@ -446,24 +331,14 @@
   width: 100%;
   margin-bottom: 0.4rem;
 }
-#postal-search button,
-#address-search button[type="submit"] {
-  color: #fff;
-  background: #242424;
-  border-color: #242424;
-}
-#postal-search button:hover,
-#address-search button[type="submit"]:hover {
-  background: #000;
-}
 .postal-legend summary {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  border: 1px solid #999;
+  border: 1px solid var(--bs-border-color);
   border-radius: 4px;
-  background: #fff;
-  color: #333;
+  background: var(--bs-bg-body);
+  color: var(--bs-fg-body);
   cursor: pointer;
   padding: 0.4rem 0.5rem;
   list-style: none;
@@ -471,17 +346,8 @@
 }
 .postal-legend summary:hover,
 .postal-legend[open] > summary {
-  background: #f2f2f2;
-  border-color: #555;
-}
-.legend-key {
-  width: 0.7rem;
-  height: 0.7rem;
-  border: 2px solid #1a3446;
-  background: rgba(46, 139, 87, 0.3);
-}
-.code-list-label-short {
-  display: none;
+  background: var(--bs-bg-2);
+  border-color: var(--bs-border-color);
 }
 .postal-legend summary::-webkit-details-marker {
   display: none;
@@ -500,8 +366,8 @@
   bottom: var(--legend-bottom, 4rem);
   z-index: 1300;
   width: min(var(--legend-width, 320px), calc(100vw - 5rem));
-  background: #fff;
-  border: 1px solid #bbb;
+  background: var(--bs-bg-body);
+  border: 1px solid var(--bs-border-color);
   border-radius: 6px;
   padding: 1rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
@@ -514,7 +380,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--bs-border-color);
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
 }
@@ -527,7 +393,7 @@
   border: 0;
   font-size: 1.5rem;
   background: transparent;
-  color: #333;
+  color: var(--bs-fg-body);
 }
 .postal-legend-content p {
   margin: 0.75rem 0;
@@ -549,14 +415,102 @@
   flex: 1 1 0;
   min-height: 240px;
 }
+.postal-tool-bar:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: none;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--bs-border-color);
+  background: var(--bs-bg-body);
+}
+.postal-tool-bar button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 52px;
+  gap: .125rem;
+  padding-inline: .125rem;
+  font-size: .6875rem;
+}
+.postal-tool-bar .bi {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+.postal-tool-bar button[aria-expanded="true"] {
+  background: var(--bs-primary-bg-subtle);
+}
+#postal-mobile-tools {
+  position: absolute;
+  inset: auto .5rem max(calc(var(--postal-attribution-height, 1.25rem) + .5rem), var(--postal-keyboard-offset, 0px));
+  z-index: 1200;
+  width: auto;
+  max-width: none;
+  max-height: min(62%, calc(100% - var(--postal-keyboard-offset, 0px) - 1rem));
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 .75rem .75rem;
+  overflow: auto;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-radius-4);
+  background: var(--bs-bg-body);
+  color: var(--bs-fg-body);
+  box-shadow: var(--bs-box-shadow);
+}
+/* The sheet's title with a round close button on its right. */
+#postal-mobile-tools .sheet-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin: 0 -.75rem .625rem;
+  padding: .25rem .25rem .25rem .75rem;
+  border-bottom: 1px solid var(--bs-border-color);
+  background: var(--bs-bg-body);
+}
+#postal-tools-title {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.sheet-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bs-fg-body);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.sheet-close:hover {
+  background: var(--bs-bg-2);
+}
+#postal-mobile-tools .postal-code-browser-content,
+#postal-mobile-tools .postal-legend-content {
+  position: static;
+  width: auto;
+  max-height: none;
+  border: 0;
+  padding: .6rem 0 0;
+  box-shadow: none;
+}
+#postal-mobile-tools #legend-close {
+  display: none;
+}
 #postal-map {
   position: absolute;
   inset: 0;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  background: #f2f2f2;
-  border: 1px solid #e6e6e6;
+  background: var(--bs-bg-2);
+  border: 1px solid var(--bs-border-color);
 }
 #postal-map .leaflet-control-layers {
   max-width: min(260px, 75vw);
@@ -566,28 +520,14 @@
 }
 #postal-map .leaflet-control-attribution {
   max-width: 100%;
-  color: #333;
-  background: rgba(255, 255, 255, 0.96);
+  color: var(--bs-fg-body);
+  background: var(--bs-bg-body);
   font-size: 0.75rem;
   line-height: 1.4;
 }
 #postal-map .leaflet-control-attribution a {
-  color: #242424;
+  color: var(--bs-fg-body);
   text-decoration: underline;
-}
-.layers-close {
-  display: none;
-}
-.leaflet-control-layers-expanded .layers-close {
-  display: block;
-  margin-left: auto;
-  padding: 0.15rem 0.5rem;
-  border: 0;
-  background: #fff;
-  color: #333;
-  font-size: 1.4rem;
-  line-height: 1;
-  cursor: pointer;
 }
 #postal-map :is(.postal-full-window, .postal-locate) {
   border-radius: 5px;
@@ -602,8 +542,8 @@
   border-radius: inherit;
   font-size: 28px;
   line-height: 1;
-  color: #222;
-  background: #fff;
+  color: var(--bs-fg-body);
+  background: var(--bs-bg-body);
   text-decoration: none;
   cursor: pointer;
 }
@@ -624,8 +564,8 @@
   height: 30px;
 }
 #postal-map :is(.postal-full-window a, .postal-locate button):is(:hover, :focus-visible) {
-  color: #156d12;
-  background: #f2f2f2;
+  color: var(--bs-primary-fg-emphasis);
+  background: var(--bs-bg-2);
 }
 #postal-map .postal-locate button:disabled {
   cursor: wait;
@@ -639,13 +579,24 @@
   max-width: min(14rem, 50vw);
   padding: 0.35rem 0.5rem;
   border-radius: 4px;
-  color: #222;
-  background: #fff;
+  color: var(--bs-fg-body);
+  background: var(--bs-bg-body);
   box-shadow: 0 1px 5px #0004;
 }
 .postal-map-app :focus-visible {
-  outline: 2px solid #333;
+  outline: 2px solid var(--bs-focus-ring-color);
   outline-offset: 2px;
+}
+/* Buttons that fill a bar or sit at a panel's edge draw their ring inside,
+   so it is not clipped or pressed against the edge. */
+.postal-map-app :is(.postal-tool-bar button, .sheet-close, .postal-credits-toggle, #share-view):focus-visible {
+  outline-offset: -4px;
+}
+.postal-map-app .postal-tool-bar button:focus-visible {
+  border-radius: .5rem;
+}
+.postal-map-app #postal-mobile-tools :is(input, select):focus-visible {
+  outline-offset: 1px;
 }
 .map-loading,
 .map-background-status {
@@ -659,10 +610,10 @@
   gap: 0.5rem;
   max-width: calc(100% - 7rem);
   padding: 0.5rem 0.75rem;
-  background: rgba(255, 255, 255, 0.97);
-  border: 1px solid #ccc;
+  background: var(--bs-bg-body);
+  border: 1px solid var(--bs-border-color);
   border-radius: 0.3rem;
-  color: #333;
+  color: var(--bs-fg-body);
   font-size: 0.8rem;
   pointer-events: none;
 }
@@ -681,178 +632,253 @@
   display: none;
 }
 .map-spinner {
-  width: 1rem;
-  height: 1rem;
   flex: none;
-  border: 2px solid #ddd;
-  border-top-color: #1a8917;
-  border-radius: 50%;
-  animation: postal-spin 0.8s linear infinite;
+  color: var(--bs-primary-fg-emphasis);
 }
-@keyframes postal-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .map-spinner {
-    animation: none;
-  }
-}
-@media (min-width: 850px) {
-  .viewer-controls-content {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    column-gap: 0.75rem;
-  }
-  .viewer-onboarding {
-    display: none;
-  }
-  .prefix-row {
-    grid-template-columns: auto minmax(9rem, 15rem) auto 1.5rem;
-    min-height: 32px;
-  }
-  .postal-search-panel {
-    border-left: 1px solid #ddd;
-    padding-left: 0.75rem;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 0.5rem;
-  }
-  .search-tabs {
-    width: max-content;
-    height: 32px;
-    box-sizing: border-box;
-    margin-bottom: 0;
-  }
-  .search-tabs .tab {
-    height: 30px;
-    margin-bottom: 0;
-    white-space: nowrap;
-    padding-inline: 0.4rem;
-  }
-  .tab-panel {
-    min-width: 0;
-  }
-  #postal-search,
-  #address-search {
+/* Desktop: one toolbar row of prefix, code list, share and information. */
+@media (min-width: 601px) {
+  .postal-map-actions {
     flex-wrap: nowrap;
   }
-  #postal-prefix,
-  #postal-code,
-  #address-query,
-  #postal-search button,
-  #address-search button[type="submit"] {
-    box-sizing: border-box;
-    height: 32px;
-  }
-  #postal-code,
-  #address-query {
-    width: 100%;
-    min-width: 0;
-    flex: 1;
-  }
-  #postal-search button,
-  #address-search button[type="submit"] {
+  .postal-map-actions > :is(details, #share-view) {
     flex: none;
-    padding-block: 0;
-  }
-  #address-query {
-    max-width: 20rem;
-  }
-  #address-search {
-    max-width: 27rem;
   }
 }
-@media (min-width: 601px) and (max-width: 849px) {
-  .viewer-controls-content {
-    grid-template-columns: 1fr;
-    row-gap: 0.4rem;
-  }
+#share-view {
+  margin-left: auto;
+}
+.postal-legend {
+  margin-left: 0;
+}
+#postal-prefix {
+  box-sizing: border-box;
+}
+/* The code list: a grid of buttons, one tap or click per code. */
+.field-icon {
+  position: relative;
+}
+.field-icon > .bi {
+  position: absolute;
+  inset-block: 0;
+  left: .625rem;
+  display: grid;
+  place-items: center;
+  color: var(--bs-fg-2);
+  font-size: .875em;
+  pointer-events: none;
+}
+.postal-code-browser-content .field-icon input {
+  padding-left: 2rem;
+}
+#code-list-status {
+  margin: 0 0 .375rem;
+  color: var(--bs-fg-2);
+  font-size: .75rem;
+}
+.code-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+  gap: .25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.code-grid button {
+  width: 100%;
+  min-height: 2rem;
+  padding: .25rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .25rem;
+  background: var(--bs-bg-body);
+  color: var(--bs-fg-body);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.code-grid button:hover {
+  background: var(--bs-bg-2);
+}
+.code-grid button[aria-current] {
+  border-color: #242424;
+  background: #ffc01780;
+  font-weight: 600;
+}
+/* Map credits fold into one line on phones; the toggle only shows there. */
+.postal-credits-toggle {
+  display: none;
 }
 @media (max-width: 600px) {
-  .code-list-label {
+  .postal-address-control {
+    height: 0;
+  }
+  #postal-map .postal-address-control {
+    order: 0;
+  }
+  .address-panel {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    top: 0;
+    left: 0;
+    width: calc(100vw - 20px);
   }
-  .code-list-label-short {
-    display: inline;
-  }
-  .search-tabs {
-    width: 100%;
-  }
-  #postal-prefix,
-  #postal-code,
-  #address-query,
-  #postal-search button,
-  #address-search button[type="submit"] {
+  .address-field .btn-icon {
+    min-width: 44px;
     min-height: 44px;
   }
-  .help-toggle {
-    width: 44px;
-    height: 44px;
+  #address-results button {
+    min-height: 44px;
   }
   .share-label-detail {
     display: none;
   }
-  /* Compact ribbon: 32px buttons, as on desktop, still above the
-     WCAG 2.2 AA 24px target minimum. */
-  .postal-map-actions > button,
-  .postal-map-actions > details > summary {
-    box-sizing: border-box;
-    min-height: 32px;
-    padding-block: 0.2rem;
-    font-size: 0.75rem;
-    padding-inline: 0.4rem;
-  }
-  /* The CP list summary keeps its native marker (display: list-item), so
-     centre its 18px line in the 32px row with padding instead of flexbox. */
-  .postal-map-actions > .postal-code-browser > summary {
-    padding-block: 7px;
-  }
-  .prefix-row {
-    grid-template-columns: auto minmax(0, 1fr) auto 44px;
-  }
-  .viewer-controls > summary {
-    display: list-item;
-    min-height: 44px;
-  }
-  .viewer-controls-content {
-    display: block;
-    max-height: 40dvh;
-    overflow-y: auto;
-  }
-  .viewer-onboarding {
-    font-size: 0.8rem;
-  }
-  .postal-search-panel {
-    margin-top: 0.5rem;
-  }
-  .tab {
-    flex: 1;
-    text-align: center;
-    min-height: 40px;
-  }
-  .postal-map-stage {
-    min-height: 65dvh;
-  }
-  .viewer-controls[open] ~ .postal-map-stage {
-    min-height: 40dvh;
+  .postal-map-app:has(.postal-tool-bar:not([hidden])) .postal-map-actions > details {
+    display: none;
   }
   .postal-map-actions {
     padding-block: 0.25rem;
   }
-  .postal-legend-content {
-    top: var(--legend-top, 12rem);
-    width: min(var(--legend-width, 320px), calc(100vw - 1.4rem));
-  }
-  #postal-code,
+  #postal-prefix,
   #address-query {
     font-size: 16px;
+  }
+  /* Compact phone controls: 36 px tall with 16 px text, so iOS does not zoom. */
+  #postal-mobile-tools :is(.form-control, .btn-solid, .btn-outline),
+  #postal-prefix,
+  .postal-code-browser-content input {
+    min-height: 2.25rem;
+    height: 2.25rem;
+    padding-block: .25rem;
+  }
+  #postal-mobile-tools #postal-prefix {
+    flex: 1;
+    width: auto;
+  }
+  #postal-mobile-tools .postal-map-controls {
+    display: block;
+  }
+  #postal-mobile-tools .help-text {
+    margin-top: .25rem;
+    white-space: normal;
+  }
+  .code-grid button {
+    min-height: 2.75rem;
+  }
+  #postal-mobile-tools .postal-code-browser-content {
+    padding-top: .5rem;
+  }
+  #postal-mobile-tools .postal-code-browser-content label {
+    margin-bottom: .25rem;
+    color: var(--bs-fg-2);
+    font-size: .8125rem;
+  }
+  #postal-mobile-tools .field-icon {
+    margin-bottom: .375rem;
+  }
+  /* The sheet's title already names the legend. */
+  #postal-mobile-tools .legend-heading-row {
+    display: none;
+  }
+  #postal-mobile-tools .postal-legend-content p {
+    margin: .5rem 0;
+  }
+  #postal-map .leaflet-control-attribution {
+    box-sizing: border-box;
+    max-width: calc(100vw - 2.75rem);
+    margin-right: 2.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #postal-map .leaflet-control-attribution.is-open {
+    white-space: normal;
+  }
+  .postal-credits-toggle {
+    position: absolute;
+    z-index: 800;
+    pointer-events: auto;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    background: var(--bs-bg-body);
+    color: var(--bs-fg-body);
+    font-size: .875rem;
+    cursor: pointer;
+  }
+  /* Keep the scale bar above the folded credits line. */
+  #postal-map .leaflet-control-scale {
+    margin-bottom: 1.75rem;
+  }
+  .postal-credits-toggle[aria-expanded="true"] .bi {
+    transform: rotate(180deg);
+  }
+  /* Sharing becomes a map button under the layer control, so the map gains a row. */
+  .postal-map-app {
+    position: relative;
+  }
+  .postal-map-actions {
+    position: absolute;
+    top: var(--share-top, 66px);
+    right: 10px;
+    z-index: 1000;
+    flex-direction: column;
+    align-items: flex-end;
+    width: calc(100% - 20px);
+    padding: 0;
+    pointer-events: none;
+  }
+  .postal-map-actions > * {
+    pointer-events: auto;
+  }
+  #share-view {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid rgb(0 0 0 / .2);
+    border-radius: 5px;
+    background: var(--bs-bg-body);
+    background-clip: padding-box;
+    color: var(--bs-fg-body);
+    font-size: 1.125rem;
+  }
+  .share-label {
+    display: none;
+  }
+  /* The message and the link field read as one compact card. */
+  #share-panel:not([hidden]),
+  #share-status:not(:empty) {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .25rem .25rem .25rem .5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 6px;
+    background: var(--bs-bg-body);
+  }
+  #share-status:not(:empty) {
+    padding-block: .375rem 0;
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+  }
+  #share-status:not(:empty) + #share-panel:not([hidden]) {
+    margin-top: -.4rem;
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+  }
+  #share-panel:not([hidden]) {
+    box-shadow: 0 4px 8px #0002;
+  }
+  #share-panel #share-url {
+    height: 2.25rem;
+    min-height: 0;
+  }
+  .postal-map-app #share-close {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-height: 0;
   }
 }

@@ -2,7 +2,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const root = path.resolve(__dirname, '../../docs/_site');
+const root = path.resolve(process.env.SITE_ROOT ?? path.join(__dirname, '../../docs/_site'));
 const base = process.env.SITE_BASEURL ?? '/codigospostales';
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/geo+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 http.createServer((req, res) => {

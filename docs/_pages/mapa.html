@@ -7,93 +7,39 @@ permalink: /visor/mapa/
 leaflet: true
 show_author: false
 ---
-<details id="viewer-controls" class="viewer-controls" open>
-<summary>Buscar o cambiar prefijo</summary>
-<div class="viewer-controls-content">
-<p class="viewer-onboarding">Selecciona un prefijo o busca un código postal concreto.</p>
-<section class="postal-map-controls" aria-label="Filtro de códigos postales">
-  <div class="prefix-row">
-    <label for="postal-prefix">Prefijo</label>
-    <select id="postal-prefix" class="form-control form-control-sm" disabled aria-label="Prefijo postal"
-      aria-describedby="postal-prefix-help map-status">
-      <option value="08">08 · Barcelona</option>
-    </select>
-    <p id="map-status" role="status" aria-live="polite">Cargando…</p>
-    <button type="button" class="help-toggle" aria-expanded="false" aria-controls="postal-prefix-help" title="Más información">
-      <span aria-hidden="true">?</span>
-      <span class="sr-only">Información sobre el prefijo</span>
-    </button>
-  </div>
-  <p id="postal-prefix-help" class="help-text" hidden>
-    Los nombres son orientativos: se filtra por los dos primeros dígitos del CP, sin recortar por límites provinciales.
-  </p>
-</section>
-
-<section class="postal-search-panel" aria-label="Búsqueda">
-  <div class="search-tabs" role="tablist" aria-label="Tipo de búsqueda">
-    <button type="button" role="tab" id="tab-cp" aria-selected="true" aria-controls="panel-cp" tabindex="0" class="tab active">
-      Código postal
-    </button>
-    <button type="button" role="tab" id="tab-address" aria-selected="false" aria-controls="panel-address" tabindex="-1" class="tab">
-      Dirección
-    </button>
-  </div>
-
-  <div id="panel-cp" role="tabpanel" aria-labelledby="tab-cp" class="tab-panel active">
-    <form id="postal-search" role="search" aria-label="Buscar código postal">
-      <label for="postal-code" class="sr-only">Código postal</label>
-      <input id="postal-code" class="form-control form-control-sm" type="search" inputmode="numeric" pattern="[0-9]{5}"
-        maxlength="5" placeholder="08001" required aria-describedby="postal-code-status">
-      <button type="submit" class="btn btn-primary btn-sm">Ver código postal</button>
-    </form>
-    <p id="postal-code-status" role="status" aria-live="polite"></p>
-  </div>
-
-  <div id="panel-address" role="tabpanel" aria-labelledby="tab-address" class="tab-panel" hidden>
-    <form id="address-search" role="search">
-      <label for="address-query" class="sr-only">Dirección</label>
-      <input id="address-query" class="form-control form-control-sm" name="address" type="search"
-        minlength="3" maxlength="200"
-        placeholder="Calle Mayor 1, Madrid"
-        required aria-describedby="address-help">
-      <button type="submit" class="btn btn-primary btn-sm">Buscar</button>
-      <button type="button" class="help-toggle" aria-expanded="false" aria-controls="address-help" title="Ayuda de búsqueda por dirección">
-        <span aria-hidden="true">?</span>
-        <span class="sr-only">Información sobre la búsqueda por dirección</span>
-      </button>
-    </form>
-    <p id="address-help" class="help-text" hidden>
-      Busca una dirección en España con <a href="https://www.cartociudad.es/web/portal/directorio-de-servicios/geoprocesamiento">CartoCiudad (IGN/CNIG)</a>.
-    </p>
-    <p id="address-status" role="status" aria-live="polite"></p>
-    <ul id="address-results" aria-label="Direcciones encontradas" hidden></ul>
-  </div>
-</section>
-
-</div>
-</details>
-
 <div class="postal-map-actions">
-  <button class="btn btn-outline-secondary btn-sm" id="share-view" type="button" aria-label="Compartir vista">Compartir<span class="share-label-detail"> vista</span></button>
+  <section class="postal-map-controls" aria-label="Prefijo postal">
+    <div class="prefix-row">
+      <label for="postal-prefix">Prefijo</label>
+      <select id="postal-prefix" class="form-control form-control-sm" disabled aria-label="Prefijo postal"
+        aria-describedby="postal-prefix-help map-status">
+        <option value="08">08 · Barcelona</option>
+      </select>
+      <p id="map-status" role="status" aria-live="polite">Cargando…</p>
+    </div>
+    <p id="postal-prefix-help" class="help-text">Primeros dos dígitos del CP, no la provincia.</p>
+  </section>
+  <details class="postal-code-browser">
+    <summary>Lista de códigos postales</summary>
+    <form id="browse-codes" class="postal-code-browser-content" aria-label="Explorar códigos del prefijo">
+      <label for="code-filter">Filtrar códigos del prefijo</label>
+      <div class="field-icon">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="code-filter" class="form-control form-control-sm" type="search" inputmode="numeric" maxlength="5"
+          placeholder="Dígitos del CP" autocomplete="off" enterkeyhint="go" aria-describedby="code-list-status">
+      </div>
+      <p id="code-list-status" role="status" aria-live="polite"></p>
+      <ul id="code-list" class="code-grid" aria-label="Códigos disponibles"></ul>
+    </form>
+  </details>
+  <button class="btn-outline theme-secondary btn-sm" id="share-view" type="button" aria-label="Compartir vista" title="Compartir vista"><i class="bi bi-share" aria-hidden="true"></i><span class="share-label"> Compartir<span class="share-label-detail"> vista</span></span></button>
   <span id="share-status" role="status" aria-live="polite"></span>
   <div id="share-panel" hidden>
     <input id="share-url" class="form-control form-control-sm" type="text" readonly hidden aria-label="Enlace a esta vista">
-    <button id="share-close" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Cerrar enlace compartido"><span aria-hidden="true">×</span></button>
+    <button id="share-close" class="sheet-close" type="button" aria-label="Cerrar enlace compartido" title="Cerrar enlace compartido"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </div>
-  <details class="postal-code-browser">
-    <summary>Lista de <span class="code-list-label">códigos postales</span><span class="code-list-label-short" aria-hidden="true">CP</span></summary>
-    <form id="browse-codes" class="postal-code-browser-content" aria-label="Explorar códigos del prefijo">
-      <label for="code-filter">Filtrar códigos del prefijo</label>
-      <input id="code-filter" class="form-control form-control-sm" type="search" inputmode="numeric" maxlength="5" placeholder="Ej.: 080">
-      <label for="code-list">Códigos disponibles</label>
-      <select id="code-list" class="form-control form-control-sm" size="6" aria-describedby="code-list-status"></select>
-      <p id="code-list-status" role="status" aria-live="polite"></p>
-      <button type="submit" class="btn btn-primary btn-sm">Ver área</button>
-    </form>
-  </details>
-
   <details class="postal-legend">
-    <summary><span class="legend-key" aria-hidden="true"></span>Leyenda</summary>
+    <summary><i class="bi bi-info-circle" aria-hidden="true"></i> Información</summary>
     <div class="postal-legend-content" role="region" aria-labelledby="legend-heading">
       <div class="legend-heading-row">
         <h2 id="legend-heading">Leyenda del mapa</h2>
@@ -102,7 +48,7 @@ show_author: false
       <p><span class="legend-estimated" aria-hidden="true"></span> Áreas estimadas del proyecto</p>
       <p><span class="legend-selected" aria-hidden="true"></span> CP seleccionado</p>
       <p>CartoCiudad: capa de referencia de CP, visible desde el zoom 11 si está activada en Capas.</p>
-      <p>Los recintos pendientes no se muestran. Comparar capas no valida la estimación como límite oficial.</p>
+      <p>Las áreas son estimadas y no representan límites postales oficiales. El visor no muestra los recintos pendientes.</p>
       <p>Método: <a href="https://www.uv.es/goerlich/Ivie/CodPost.html">Goerlich (2022)</a>.</p>
     </div>
   </details>
@@ -112,14 +58,50 @@ show_author: false
   aria-label="Mapa de códigos postales" tabindex="0" aria-busy="true"
   data-source="{{ '/assets/data/' | relative_url }}"></div>
 <div id="map-loading" class="map-loading" role="status" aria-live="polite">
-  <span class="map-spinner" aria-hidden="true"></span>
+  <span class="spinner-border map-spinner" aria-hidden="true"></span>
   <span id="map-loading-text">Preparando mapa…</span>
 </div>
 <div id="map-background-status" class="map-background-status" role="status" aria-live="polite" hidden>
-  <span class="map-spinner" aria-hidden="true"></span>
+  <span class="spinner-border map-spinner" aria-hidden="true"></span>
   <span id="map-background-text"></span>
 </div>
+<dialog id="postal-mobile-tools" aria-labelledby="postal-tools-title">
+  <header class="sheet-header">
+    <h2 id="postal-tools-title"></h2>
+    <button class="sheet-close" type="button" aria-label="Cerrar panel" title="Cerrar panel" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  </header>
+  <div data-postal-panel="explore" hidden></div>
+  <div data-postal-panel="info" hidden></div>
+</dialog>
+<p id="postal-code-status" class="visually-hidden" role="status" aria-live="polite"></p>
 </section>
+
+<nav class="postal-tool-bar" aria-label="Herramientas del visor" hidden>
+  <button id="address-open" class="btn-text theme-primary" type="button" aria-controls="address-panel" aria-expanded="false">
+    <i class="bi bi-search" aria-hidden="true"></i> Buscar
+  </button>
+  <button class="btn-text theme-primary" type="button" data-postal-tool="explore" aria-controls="postal-mobile-tools" aria-expanded="false">
+    <i class="bi bi-list-ul" aria-hidden="true"></i> Explorar
+  </button>
+  <button class="btn-text theme-primary" type="button" data-postal-tool="info" aria-controls="postal-mobile-tools" aria-expanded="false">
+    <i class="bi bi-info-circle" aria-hidden="true"></i> Información
+  </button>
+</nav>
+
+<template id="postal-address-control">
+  <section id="address-panel" class="address-panel" aria-label="Buscar código postal o dirección">
+    <form id="address-search" class="address-field" role="search" aria-label="Buscar código postal o dirección">
+      <button class="btn-icon theme-primary" type="submit" aria-label="Buscar" title="Buscar"><i class="bi bi-search" aria-hidden="true"></i></button>
+      <label for="address-query" class="visually-hidden">Código postal o dirección</label>
+      <input id="address-query" class="form-control form-control-sm" type="search" placeholder="CP o dirección"
+        minlength="3" maxlength="200" autocomplete="off" enterkeyhint="search" required>
+      <button class="btn-icon theme-secondary" id="address-close" type="button" aria-label="Cerrar búsqueda" title="Cerrar búsqueda"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </form>
+    <p id="address-status" role="status" aria-live="polite"></p>
+    <ul id="address-results" aria-label="Direcciones encontradas" hidden></ul>
+    <p class="address-source">Geocodificación: <a href="https://www.cartociudad.es/">CartoCiudad (IGN/CNIG)</a></p>
+  </section>
+</template>
 
 <noscript>
   <p>Activa JavaScript para utilizar el visor.</p>
