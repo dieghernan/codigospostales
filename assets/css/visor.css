@@ -634,8 +634,9 @@ body:has(> .postal-map-app) > #site-header {
 .postal-map-app .postal-tool-bar button:focus-visible {
   border-radius: .5rem;
 }
+/* The sheet's list scrolls and clips anything outside it, so its fields draw their ring inside too. */
 .postal-map-app #postal-mobile-tools :is(input, select):focus-visible {
-  outline-offset: 1px;
+  outline-offset: -2px;
 }
 .map-loading,
 .map-background-status {

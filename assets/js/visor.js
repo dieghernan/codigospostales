@@ -625,6 +625,8 @@
     resetAddressSearch();
     ++codeSearch;
     document.getElementById('postal-code-status').textContent = '';
+    // On phones the sheet would cover the new prefix's areas, so it closes, as it does after picking a code.
+    if (mobileTools.open && activeTool?.dataset.postalTool === 'explore') mobileTools.close();
     loadPrefix();
   });
 
