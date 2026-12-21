@@ -29,8 +29,10 @@
       mobileTools.style.setProperty('--postal-keyboard-offset', `${offset}px`);
       return;
     }
-    legendPanel.style.setProperty('--legend-top', `${Math.max(10, bounds.top + 10)}px`);
-    legendPanel.style.setProperty('--legend-bottom', `${Math.max(10, window.innerHeight - bounds.bottom + footerHeight + 10)}px`);
+    const top = Math.max(10, bounds.top + 10);
+    legendPanel.style.setProperty('--legend-top', `${top}px`);
+    // The panel is as tall as its content, and never runs past the map's bottom edge.
+    legendPanel.style.setProperty('--legend-max-height', `${Math.max(120, bounds.bottom - footerHeight - 10 - top)}px`);
     legendPanel.style.setProperty('--legend-right', `${Math.max(10, window.innerWidth - bounds.right + 64)}px`);
     legendPanel.style.setProperty('--legend-width', `${Math.min(320, Math.max(0, bounds.width - 74))}px`);
   }
@@ -95,11 +97,12 @@
     }
   });
 
+  // Highlights fill at 5/3 of the areas' opacity, as the opacity slider keeps them.
   const selectedStyle = {
-    color: '#242424', weight: 4, dashArray: null, fillColor: '#ffc017', fillOpacity: 0.5
+    color: '#242424', weight: 4, dashArray: null, fillColor: '#ffc017', fillOpacity: 0.2 * 5 / 3
   };
   const hoverStyle = {
-    color: '#142c3d', weight: 3, fillColor: '#58a879', fillOpacity: 0.5
+    color: '#142c3d', weight: 3, fillColor: '#58a879', fillOpacity: 0.2 * 5 / 3
   };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const styleAnimations = new WeakMap();
@@ -206,7 +209,8 @@
       weight: 1,
       dashArray: '3, 3',
       fillColor: '#2e8b57',
-      fillOpacity: 0.3
+      // A light fill keeps streets and labels readable at city scale.
+      fillOpacity: 0.2
     },
 
     onEachFeature(feature, layer) {
@@ -218,6 +222,9 @@
       layer.on({
         click() {
           selectCode(feature.properties.COD_POSTAL, false);
+          // A tap on the map names the area it hit. Codes chosen from the list or
+          // typed in the search are already known, so they open no popup.
+          layer.openPopup();
         },
         mouseover(event) {
           const polygon = event.target;
@@ -661,7 +668,6 @@
     selectedCode = code;
     match.setStyle(selectedStyle).bringToFront();
     if (fit) map.fitBounds(match.getBounds(), { padding: [24, 24], maxZoom: 16 });
-    match.openPopup();
     if (announce) {
       document.getElementById('postal-code-status').textContent =
         `CP ${code}: área estimada seleccionada.`;
