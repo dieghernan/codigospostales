@@ -291,13 +291,21 @@
   L.DomEvent.off(layersPanel, 'mouseenter mouseleave');
   map.off('click', layersControl.collapse, layersControl);
 
+  // Title and close button, as in Leaflet-providersESP's layer control.
+  const layersHeader = document.createElement('div');
+  layersHeader.className = 'layers-header';
+  const layersTitle = document.createElement('h2');
+  layersTitle.id = 'postal-layer-title';
+  layersTitle.textContent = 'Capas del mapa';
   const foldLayers = document.createElement('button');
   foldLayers.type = 'button';
-  foldLayers.className = 'btn-icon theme-secondary postal-fold-layers';
-  foldLayers.setAttribute('aria-label', 'Plegar capas');
-  foldLayers.title = 'Plegar capas';
-  foldLayers.innerHTML = '<i class="bi bi-dash-lg" aria-hidden="true"></i>';
-  layerOptions.prepend(foldLayers);
+  foldLayers.className = 'layers-close';
+  foldLayers.setAttribute('aria-label', 'Cerrar capas');
+  foldLayers.title = 'Cerrar capas';
+  foldLayers.textContent = '×';
+  layersHeader.append(layersTitle, foldLayers);
+  layersPanel.prepend(layersHeader);
+  layerOptions.setAttribute('aria-labelledby', layersTitle.id);
   function closeLayers() {
     layersControl.collapse();
     layersLink.focus();
