@@ -94,6 +94,19 @@ show_author: false
   </button>
 </nav>
 
+<template id="postal-opacity-control">
+  <div class="postal-opacity-control ms-5">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+      <label for="postal-fill-opacity">Opacidad del relleno</label>
+      <output for="postal-fill-opacity" aria-hidden="true">30 %</output>
+    </div>
+    <div class="form-range" style="--bs-range-track-height:.25rem;--bs-range-thumb-width:.75rem;">
+      <input id="postal-fill-opacity" class="form-range-input" type="range"
+        min="0" max="100" step="5" value="30" aria-valuetext="30 %">
+    </div>
+  </div>
+</template>
+
 <template id="postal-address-control">
   <section id="address-panel" class="address-panel" aria-label="Buscar código postal o dirección">
     <form id="address-search" class="address-field" role="search" aria-label="Buscar código postal o dirección">

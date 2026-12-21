@@ -10,7 +10,7 @@ async function searchCode(page, code) {
   await searchField(page).press('Enter');
 }
 
-test('transitions hover fill and restores it without losing selection', async ({ page }) => {
+test('transitions hover fill and adjusts its opacity without losing selection', async ({ page }) => {
   await page.route('**/assets/js/visor.js*', async route => {
     const response = await route.fetch();
     await route.fulfill({ response, body: `
@@ -38,6 +38,22 @@ test('transitions hover fill and restores it without losing selection', async ({
   });
   await expect.poll(() => page.evaluate(() => window.testArea.options.fillColor)).toBe('#ffc017');
   await expect(page.locator('.leaflet-popup-content')).toContainText('Código postal');
+  const opacity = page.getByRole('slider', { name: 'Opacidad del relleno' });
+  await expect(opacity).toHaveValue('30');
+  await opacity.press('Home');
+  await expect(opacity).toHaveAttribute('aria-valuetext', '0 %');
+  expect(await page.evaluate(() => {
+    const { fillOpacity, color, weight } = window.testArea.options;
+    return { fillOpacity, color, weight };
+  })).toEqual({ fillOpacity: 0, color: '#242424', weight: 4 });
+  await opacity.press('ArrowRight');
+  await expect(opacity).toHaveValue('5');
+  const layer = page.getByRole('checkbox', { name: 'Códigos postales estimados' });
+  await layer.uncheck();
+  await expect(opacity).toBeDisabled();
+  await layer.check();
+  await expect(opacity).toBeEnabled();
+  await expect(opacity).toHaveValue('5');
 });
 
 for (const width of [390, 1280]) {

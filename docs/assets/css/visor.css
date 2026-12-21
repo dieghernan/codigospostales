@@ -494,6 +494,17 @@ body:has(> .postal-map-app) > #site-header {
 #postal-map .leaflet-control-layers label {
   margin-bottom: 0.35rem;
 }
+#postal-map .postal-opacity-control {
+  color: var(--bs-fg-2);
+  font-size: .65rem;
+}
+#postal-map .postal-opacity-control label {
+  font-weight: 500;
+}
+.postal-opacity-control output {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Title and close button, as in Leaflet-providersESP's layer control. */
 #postal-map .layers-header {
   display: none;
