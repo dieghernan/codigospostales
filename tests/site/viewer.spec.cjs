@@ -456,6 +456,22 @@ test('mobile information is separate from the native layer control and preserves
   await expect(layers.getByRole('radio', { name: 'PNOA' })).toBeChecked();
 });
 
+test('closes the mobile Explore sheet when a prefix is chosen and keeps field rings unclipped', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(mapPath);
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
+  const explore = page.getByRole('navigation', { name: 'Herramientas del visor' }).getByRole('button', { name: 'Explorar' });
+  await explore.click();
+  const dialog = page.getByRole('dialog', { name: 'Explorar' });
+  const filter = dialog.getByRole('searchbox');
+  await filter.focus();
+  // The ring sits inside the field, so the sheet's scrolling list cannot clip it.
+  await expect(filter).toHaveCSS('outline-offset', '-2px');
+  await page.locator('#postal-prefix').selectOption('28');
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
+});
+
 test('folds the map credits into one line on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(mapPath);
