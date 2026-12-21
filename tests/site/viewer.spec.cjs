@@ -548,6 +548,14 @@ test('the native navbar in the embed opens site pages in the parent window', asy
   await expect(page).toHaveURL(`${base}/ejemplos/`);
 });
 
+test('the skip link in the embed keeps keyboard focus inside the map', async ({ page }) => {
+  await page.goto(`${base}/visor/`);
+  const frame = page.frameLocator('iframe.postal-map-frame');
+  await frame.getByRole('link', { name: 'Saltar al contenido' }).press('Enter');
+  await expect(frame.locator('#viewer-content')).toBeFocused();
+  await expect(page).toHaveURL(`${base}/visor/`);
+});
+
 test('returns keyboard focus to the address field after choosing a result', async ({ page }) => {
   await page.route('**/geocoder/candidates?*', route => route.fulfill({
     json: [{ address: 'CALLE MAYOR 1, Madrid', postalCode: '28013', lat: 40.415, lng: -3.707 }]

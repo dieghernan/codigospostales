@@ -2,6 +2,12 @@
   const container = document.getElementById('postal-map');
   if (!container) return;
 
+  if (window.self !== window.top) {
+    document.querySelectorAll('#site-header a[href]:not([target])').forEach(link => {
+      link.target = '_top';
+    });
+  }
+
   const status = document.getElementById('map-status');
   const select = document.getElementById('postal-prefix');
   const loading = document.getElementById('map-loading');

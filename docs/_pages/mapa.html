@@ -1,12 +1,18 @@
 ---
-layout: map
+layout: minimal
 title: Mapa interactivo de códigos postales
 subtitle: Visor a pantalla completa con filtro por prefijo y búsqueda de direcciones
 excerpt: Visor de áreas postales estimadas, no oficiales, de España. Permite buscar por CP o dirección, filtrar por prefijo y comparar con CartoCiudad. Utiliza el consolidado simplificado y no muestra recintos pendientes de asignación.
 permalink: /visor/mapa/
 leaflet: true
+show_header: false
+show_footer: false
 show_author: false
 ---
+<main id="viewer-content" class="postal-map-app h-entry">
+  {% include snippets/microformats-url.html %}
+  {% include snippets/author-microformats.html author=page.author %}
+  <h1 class="visually-hidden p-name">{{ page.title | escape }}</h1>
 <div class="postal-map-actions lg:container">
   <section class="postal-map-controls" aria-label="Prefijo postal">
     <div class="prefix-row">
@@ -106,3 +112,4 @@ show_author: false
 <noscript>
   <p>Activa JavaScript para utilizar el visor.</p>
 </noscript>
+</main>
