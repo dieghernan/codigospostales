@@ -1,5 +1,5 @@
 /* Full-window viewer and its embedded version. */
-@media (max-width: 600px) {
+@media (width < 768px) {
   body:has(.postal-map-frame) .chulapa-header h1 {
     font-size: 1.8rem;
     margin-bottom: 0.3rem;
@@ -85,7 +85,7 @@
   outline: 2px solid var(--bs-focus-ring-color);
   outline-offset: 2px;
 }
-@media (max-width: 600px) {
+@media (width < 768px) {
   #postal-map .leaflet-popup-content {
     margin-right: 2.125rem;
   }
@@ -375,26 +375,6 @@
   line-height: 1.5;
   overflow-y: auto;
 }
-.legend-heading-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  border-bottom: 1px solid var(--bs-border-color);
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-}
-.legend-heading-row h2 {
-  margin: 0;
-  font-size: 1.2rem;
-}
-.postal-map-actions #legend-close {
-  padding: 0.1rem 0.5rem;
-  border: 0;
-  font-size: 1.5rem;
-  background: transparent;
-  color: var(--bs-fg-body);
-}
 .postal-legend-content p {
   margin: 0.75rem 0;
 }
@@ -461,35 +441,16 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
   margin: 0 -.75rem .625rem;
   padding: .25rem .25rem .25rem .75rem;
   border-bottom: 1px solid var(--bs-border-color);
   background: var(--bs-bg-body);
 }
-#postal-tools-title {
-  margin: 0;
-  font-size: 1.125rem;
-}
 .sheet-close {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--bs-fg-body);
-  font-size: 1.125rem;
-  cursor: pointer;
-}
-.sheet-close:hover {
-  background: var(--bs-bg-2);
 }
 #postal-mobile-tools .postal-code-browser-content,
 #postal-mobile-tools .postal-legend-content {
@@ -526,7 +487,7 @@
   margin-inline-start: auto;
   padding: 0;
 }
-@media (max-width: 600px) {
+@media (width < 768px) {
   #postal-map .postal-fold-layers {
     width: 44px;
     height: 44px;
@@ -650,7 +611,7 @@
   color: var(--bs-primary-fg-emphasis);
 }
 /* Desktop: one toolbar row of prefix, code list, share and information. */
-@media (min-width: 601px) {
+@media (width >= 768px) {
   .postal-map-actions {
     flex-wrap: nowrap;
   }
@@ -698,19 +659,9 @@
   list-style: none;
 }
 .code-grid button {
-  width: 100%;
   min-height: 2rem;
   padding: .25rem;
-  border: 1px solid var(--bs-border-color);
-  border-radius: .25rem;
-  background: var(--bs-bg-body);
-  color: var(--bs-fg-body);
-  font: inherit;
   font-variant-numeric: tabular-nums;
-  cursor: pointer;
-}
-.code-grid button:hover {
-  background: var(--bs-bg-2);
 }
 .code-grid button[aria-current] {
   border-color: #242424;
@@ -721,7 +672,7 @@
 .postal-credits-toggle {
   display: none;
 }
-@media (max-width: 600px) {
+@media (width < 768px) {
   .postal-address-control {
     height: 0;
   }
@@ -788,9 +739,6 @@
     margin-bottom: .375rem;
   }
   /* The sheet's title already names the legend. */
-  #postal-mobile-tools .legend-heading-row {
-    display: none;
-  }
   #postal-mobile-tools .postal-legend-content p {
     margin: .5rem 0;
   }

@@ -287,7 +287,7 @@ test('shows a loading state until a new prefix has finished downloading', async 
   await expect(page.locator('#postal-map')).toHaveAttribute('aria-busy', 'false');
 });
 
-for (const width of [390, 1280]) {
+for (const width of [390, 767, 768, 1280]) {
   test(`sets the initial Leaflet layer state and allows folding at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(mapPath);
@@ -295,10 +295,15 @@ for (const width of [390, 1280]) {
     const fold = page.getByRole('button', { name: 'Plegar capas', exact: true });
     const control = page.locator('#postal-map .leaflet-control-layers');
     const pnoa = control.getByRole('radio', { name: 'PNOA' });
-    if (width < 601) {
+    const toolbar = page.getByRole('navigation', { name: 'Herramientas del visor' });
+    if (width < 768) {
+      await expect(toolbar).toBeVisible();
       await expect(pnoa).toBeHidden();
       await layers.click();
+    } else {
+      await expect(toolbar).toBeHidden();
     }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await expect(pnoa).toBeVisible();
     await pnoa.check();
     await page.locator('#postal-map').click({ position: { x: 120, y: 460 } });

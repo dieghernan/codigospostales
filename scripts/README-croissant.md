@@ -1,8 +1,9 @@
 # Croissant and GeoCroissant publication
 
 The landing page and both viewers embed the same Dataset descriptor as
-`https://dieghernan.github.io/codigospostales/croissant.json`. The **Chulapa** JSON-LD,
-visible content and microformats remain unchanged.
+`https://dieghernan.github.io/codigospostales/croissant.json`. The descriptor
+provides the dataset metadata. **chulapa2** supplies the site's general JSON-LD
+and authorship microformats.
 
 The descriptor declares Croissant 1.1 and GeoCroissant 1.0. The CRS is
 **EPSG:25830**, matching the original GeoPackages. The existing Schema.org
@@ -52,10 +53,11 @@ geometry = shapely.from_wkt(record["full-codigos_postales/geometry_wkt"])
 
 ## Generate and validate
 
-Use **Python** 3.12 and the pinned dependencies.
+Use **Python** 3.12, **Ruby** 3.4 and **Bundler**. Install the pinned Croissant
+dependencies and the microformats test dependency before running the checks.
 
 ```sh
-pip install -r scripts/requirements-croissant.txt
+pip install -r scripts/requirements-croissant.txt -r scripts/requirements-microformats.txt
 git lfs pull --include="data/codigos_postales.gpkg,data/codigos_postales_simplificado.gpkg" --exclude=""
 python scripts/build_croissant.py
 mlcroissant validate --jsonld docs/croissant.json

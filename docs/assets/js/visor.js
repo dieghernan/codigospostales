@@ -8,7 +8,7 @@
   const pendingLoads = new Map();
   const legend = document.querySelector('.postal-legend');
   const legendPanel = legend.querySelector('.postal-legend-content');
-  const mobile = window.matchMedia('(max-width: 600px)');
+  const mobile = window.matchMedia('(width < 768px)');
   const mobileTools = document.getElementById('postal-mobile-tools');
   let activeTool;
 
@@ -661,6 +661,7 @@
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
+      button.className = 'btn-outline theme-secondary btn-sm w-100';
       button.textContent = code;
       if (code === selectedCode) button.setAttribute('aria-current', 'true');
       item.append(button);

@@ -3,7 +3,8 @@
 El producto final es `data/codigos_postales.gpkg`, con la capa
 `codigos_postales`: una fila por código postal (CP) y sus superficies disueltas,
 incluidas las que pertenecen a distintas provincias. Un código puede tener
-varias superficies separadas. La capa postal no incluye el municipio. Los recintos sin asignar se conservan en la capa `pendientes`.
+varias superficies separadas. La capa postal no incluye el municipio. Los
+recintos sin asignar se conservan en la capa `pendientes`.
 
 Son delimitaciones estimadas a partir de direcciones de CartoCiudad y recintos
 administrativos, no límites postales oficiales. El consolidado cubre únicamente
@@ -215,8 +216,9 @@ existan otros CP entre los puntos consultados o en componentes no muestreados.
 
 ## Sitio web y visor
 
-La web del proyecto se encuentra en `docs/` y utiliza **Jekyll** con **Chulapa** y la
-skin **Media**. Para previsualizarla con **Ruby** y **Bundler** instalados:
+La web del proyecto se encuentra en `docs/` y usa **Jekyll**, **chulapa2** y la
+skin **Media**. El tema carga **Bootstrap 6**. Para previsualizarla, instala
+**Ruby** 3.4 y **Bundler** y ejecuta:
 
 ```sh
 cd docs
@@ -227,23 +229,29 @@ bundle exec jekyll serve
 Abre `http://localhost:4000/codigospostales/`. Para compilar sin iniciar un
 servidor, ejecuta `bundle exec jekyll build` desde `docs/`.
 
-El visor utiliza **Leaflet** y **Leaflet-providersESP**, con IGNBase Gris, IGNBase y PNOA como fondos
-alternativos y capas activables de CartoCiudad y de las delimitaciones
-estimadas. Inicialmente muestra IGNBase Gris con ambas capas activadas. El control
-de capas está plegado. El zoom con la rueda funciona en la vista a toda
-ventana. En el mapa incrustado, la rueda desplaza la página. La vista inicial
-muestra el prefijo postal `08`. El visor carga los códigos por sus dos primeros
-dígitos y conserva los ceros iniciales. Este
-filtro selecciona códigos completos y no recorta las geometrías a una
-provincia. Prefijo postal y provincia son criterios distintos: un mismo código
-postal puede abarcar varias provincias. Para seleccionar datos por provincia
-se necesita un criterio espacial sobre sus límites administrativos.
-El WMS de CartoCiudad se muestra a partir del zoom 11.
+El visor usa **Leaflet** y **Leaflet-providersESP**. La vista inicial muestra
+IGNBase Gris y los códigos del prefijo `08`, con las áreas estimadas y la capa
+de referencia de CartoCiudad activadas. El WMS de CartoCiudad se ve a partir
+del nivel de zoom 11. El control **Capas** empieza plegado en móvil y
+desplegado en escritorio. Desde ahí puedes cambiar el fondo a IGNBase o PNOA
+y activar los límites administrativos del IGN.
+
+El buscador acepta un CP de cinco dígitos o una dirección. Al buscar un CP,
+el visor destaca su área. Al buscar una dirección, muestra hasta cinco
+resultados de CartoCiudad para elegir. Por debajo de 768 px, la barra
+inferior reúne **Buscar**, **Explorar** e **Información**. Si incrustas el
+visor, el punto de corte se aplica al ancho del `iframe`.
+
+El filtro por prefijo carga los códigos que empiezan por los dos dígitos
+indicados y conserva sus geometrías completas. Un código puede abarcar
+varias provincias. Para seleccionar datos por provincia, aplica un filtro
+espacial con sus límites administrativos.
+
+La rueda del ratón acerca o aleja el mapa en la vista a toda ventana y
+desplaza la página en el visor incrustado.
 El botón **Localizarme**, debajo del zoom, marca tu posición y consulta
 CartoCiudad para cargar el prefijo postal correspondiente. Por ejemplo, si
 CartoCiudad devuelve el CP 19044, el mapa muestra las áreas 19xxx.
-La capa de límites administrativos del IGN está desactivada inicialmente
-y se puede activar desde el control de capas para comparar ambos criterios.
 
 El mapa se integra mediante un `iframe`. La
 [vista a toda ventana](https://dieghernan.github.io/codigospostales/visor/mapa/)
@@ -284,12 +292,12 @@ fechas y cifras de la ficha de producto y las huellas SHA-256 de los archivos.
 La fecha se lee del GeoPackage y no
 representa la antigüedad de las fuentes. El script no modifica los datos.
 
-La web utiliza `assets/css/custom.scss`, el mecanismo de estilos propios de
-**Chulapa**, y `header_type: base` para una cabecera compacta. El visor conserva
-su estilo y permite buscar un CP completo o una dirección en un único campo, y compartir prefijo, posición, zoom
-y CP seleccionado sin incluir direcciones buscadas.
+Los estilos propios del sitio están en `docs/assets/css/custom.scss`. La
+cabecera usa `header_type: base`. Un enlace compartido del visor incluye el
+prefijo, el centro del mapa, el zoom y el CP seleccionado. La dirección
+introducida y su marcador quedan fuera del enlace.
 
-Tras compilar desde `docs/`, ejecuta desde la raíz:
+Tras compilar desde `docs/`, instala **Node.js** 24 y ejecuta desde la raíz:
 
 ```sh
 py scripts/check_site.py

@@ -27,18 +27,22 @@ la inclusión de todos los códigos postales de las fuentes.
 
 {% assign full = site.data.products.full %}
 {% assign simple = site.data.products.simplified %}
-<div class="product-downloads">
-  <section class="product-download" aria-labelledby="download-full">
-    <h3 id="download-full">Consolidado completo</h3>
-    <p>Geometría completa para análisis y mediciones sobre la estimación.</p>
-    <a class="btn-solid theme-primary" href="{{ full.url }}">Descargar completo · {{ full.size_mb | replace: '.', ',' }} MB</a>
-    <p class="mt-3 mb-0">Generado: <time datetime="{{ full.generated }}">{{ full.generated }}</time><br>Versión (SHA-256): <code title="{{ full.revision }}">{{ full.revision | slice: 0, 12 }}</code></p>
+<div class="grid gap-5 my-7">
+  <section class="card g-col-12 sm:g-col-6" aria-labelledby="download-full">
+    <div class="card-body">
+      <h3 class="fs-xl" id="download-full">Consolidado completo</h3>
+      <p>Geometría completa para análisis y mediciones sobre la estimación.</p>
+      <a class="btn-solid theme-primary text-wrap" href="{{ full.url }}">Descargar completo · {{ full.size_mb | replace: '.', ',' }} MB</a>
+      <p class="mt-3 mb-0">Generado: <time datetime="{{ full.generated }}">{{ full.generated }}</time><br>Versión (SHA-256): <code title="{{ full.revision }}">{{ full.revision | slice: 0, 12 }}</code></p>
+    </div>
   </section>
-  <section class="product-download" aria-labelledby="download-simple">
-    <h3 id="download-simple">Consolidado simplificado</h3>
-    <p>Archivo más ligero para mapas y visualización. Evita mediciones precisas.</p>
-    <a class="btn-solid theme-primary" href="{{ simple.url }}">Descargar simplificado · {{ simple.size_mb | replace: '.', ',' }} MB</a>
-    <p class="mt-3 mb-0">Generado: <time datetime="{{ simple.generated }}">{{ simple.generated }}</time><br>Versión (SHA-256): <code title="{{ simple.revision }}">{{ simple.revision | slice: 0, 12 }}</code></p>
+  <section class="card g-col-12 sm:g-col-6" aria-labelledby="download-simple">
+    <div class="card-body">
+      <h3 class="fs-xl" id="download-simple">Consolidado simplificado</h3>
+      <p>Archivo más ligero para mapas y visualización. Evita mediciones precisas.</p>
+      <a class="btn-solid theme-primary text-wrap" href="{{ simple.url }}">Descargar simplificado · {{ simple.size_mb | replace: '.', ',' }} MB</a>
+      <p class="mt-3 mb-0">Generado: <time datetime="{{ simple.generated }}">{{ simple.generated }}</time><br>Versión (SHA-256): <code title="{{ simple.revision }}">{{ simple.revision | slice: 0, 12 }}</code></p>
+    </div>
   </section>
 </div>
 
@@ -72,7 +76,7 @@ leer solo ese dominio postal y generar el mapa con **R** o **Python**.
 
 ## Características y cobertura
 
-<div class="product-facts" markdown="1">
+<div class="bg-2 py-5 px-6" markdown="1">
 
 - **{{ full.postal_codes }} códigos postales** en el consolidado completo, con prefijos del {{ full.prefixes | first }} al {{ full.prefixes | last }} ({{ full.prefixes | size }} prefijos).
 - **{{ full.pending }} recintos pendientes**, con {{ full.pending_km2 | replace: '.', ',' }} km² sin asignar en la versión completa.

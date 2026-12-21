@@ -44,7 +44,7 @@ author:
 
 navbar:
   brand:
-    title: '<i class="fas fa-home me-1" aria-hidden="true"></i> Códigos postales'
+    title: '<i class="bi bi-house-fill me-1" aria-hidden="true"></i> Códigos postales'
 
   nav:
     - title: Descargas
@@ -53,7 +53,7 @@ navbar:
       url: /visor/
     - title: Ejemplos
       url: /ejemplos/
-    - title: <i class="fab fa-github me-1" aria-hidden="true"></i><span class="md:d-none">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span>
+    - title: <i class="bi bi-github me-1" aria-hidden="true"></i><span class="md:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span>
       url: https://github.com/dieghernan/codigospostales
 
 footer:
@@ -78,7 +78,7 @@ chulapa-skin:
   skin: media
   highlight: github
 
-# Font Awesome proporciona el icono de ORCID y los iconos de la barra de navegación.
+# Font Awesome proporciona el icono de ORCID.
 fa_version: 7
 
 # =============================================================================

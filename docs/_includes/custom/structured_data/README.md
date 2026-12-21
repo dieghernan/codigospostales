@@ -1,7 +1,7 @@
 # Project structured data
 
 These includes generate only the project's Dataset and WebApplication JSON-LD.
-They do not replace Chulapa's markup or modify the existing author plugin.
+**chulapa2** generates the site's general JSON-LD and authorship microformats.
 
 `docs/_data/structured_data.json` holds the shared creator, dataset description,
 provenance, reuse terms, application settings and distribution definitions.
