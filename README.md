@@ -242,7 +242,7 @@ El WMS de CartoCiudad se muestra a partir del zoom 11.
 El botón **Localizarme**, debajo del zoom, marca tu posición y consulta
 CartoCiudad para cargar el prefijo postal correspondiente. Por ejemplo, si
 CartoCiudad devuelve el CP 19044, el mapa muestra las áreas 19xxx.
-La capa de límites administrativos del IGN está desactivado inicialmente
+La capa de límites administrativos del IGN está desactivada inicialmente
 y se puede activar desde el control de capas para comparar ambos criterios.
 
 El mapa se integra mediante un `iframe`. La
@@ -286,7 +286,7 @@ representa la antigüedad de las fuentes. El script no modifica los datos.
 
 La web utiliza `assets/css/custom.scss`, el mecanismo de estilos propios de
 **Chulapa**, y `header_type: base` para una cabecera compacta. El visor conserva
-su estilo y permite buscar un CP completo y compartir prefijo, posición, zoom
+su estilo y permite buscar un CP completo o una dirección en un único campo, y compartir prefijo, posición, zoom
 y CP seleccionado sin incluir direcciones buscadas.
 
 Tras compilar desde `docs/`, ejecuta desde la raíz:

@@ -8,16 +8,25 @@
   const pendingLoads = new Map();
   const legend = document.querySelector('.postal-legend');
   const legendPanel = legend.querySelector('.postal-legend-content');
+  const mobile = window.matchMedia('(max-width: 600px)');
+  const mobileTools = document.getElementById('postal-mobile-tools');
+  let activeTool;
 
-  function positionLegend() {
+  function positionMapPanels() {
     const bounds = container.getBoundingClientRect();
-    const mobile = window.matchMedia('(max-width: 600px)').matches;
     const attribution = container.querySelector('.leaflet-control-attribution');
     const footerHeight = attribution?.getBoundingClientRect().height || 0;
-    legendPanel.style.setProperty('--legend-top', `${Math.max(10, bounds.top + (mobile ? 82 : 10))}px`);
+    if (mobile.matches) {
+      mobileTools.style.setProperty('--postal-attribution-height', `${footerHeight}px`);
+      const viewport = window.visualViewport;
+      const offset = viewport ? Math.max(0, bounds.bottom - viewport.offsetTop - viewport.height) : 0;
+      mobileTools.style.setProperty('--postal-keyboard-offset', `${offset}px`);
+      return;
+    }
+    legendPanel.style.setProperty('--legend-top', `${Math.max(10, bounds.top + 10)}px`);
     legendPanel.style.setProperty('--legend-bottom', `${Math.max(10, window.innerHeight - bounds.bottom + footerHeight + 10)}px`);
-    legendPanel.style.setProperty('--legend-right', `${Math.max(10, window.innerWidth - bounds.right + (mobile ? 10 : 64))}px`);
-    legendPanel.style.setProperty('--legend-width', `${Math.min(320, Math.max(0, bounds.width - (mobile ? 20 : 74)))}px`);
+    legendPanel.style.setProperty('--legend-right', `${Math.max(10, window.innerWidth - bounds.right + 64)}px`);
+    legendPanel.style.setProperty('--legend-width', `${Math.min(320, Math.max(0, bounds.width - 74))}px`);
   }
 
   function beginLoading(message) {
@@ -274,8 +283,6 @@
   layersLink.title = 'Capas';
   layersLink.setAttribute('aria-label', 'Capas');
   const layersPanel = layersControl.getContainer();
-  // Keep the panel stable until the user dismisses it explicitly or clicks outside.
-  L.DomEvent.off(layersPanel, 'mouseenter mouseleave');
   layersPanel.querySelector('.leaflet-control-layers-list').id = 'postal-layer-options';
   layersLink.setAttribute('aria-controls', 'postal-layer-options');
   layersLink.setAttribute('aria-expanded', 'false');
@@ -288,36 +295,54 @@
     if (event.key === ' ') {
       event.preventDefault();
       layersControl.expand();
+      layersPanel.querySelector('input:checked')?.focus();
     }
-  });
-  const layersClose = document.createElement('button');
-  layersClose.type = 'button';
-  layersClose.className = 'layers-close';
-  layersClose.setAttribute('aria-label', 'Cerrar capas');
-  layersClose.textContent = '×';
-  layersPanel.prepend(layersClose);
-  layersClose.addEventListener('click', () => {
-    layersControl.collapse();
-    layersLink.focus();
   });
   document.addEventListener('click', event => {
     if (!layersPanel.contains(event.target)) layersControl.collapse();
   }, true);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && layersPanel.classList.contains('leaflet-control-layers-expanded')) {
+      event.preventDefault();
       layersControl.collapse();
       layersLink.focus();
     }
   });
   if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(() => {
+    const observer = new ResizeObserver(() => {
       map.invalidateSize({ pan: false, debounceMoveend: true });
-      positionLegend();
-    }).observe(container);
+      positionMapPanels();
+    });
+    observer.observe(container);
+    const attribution = container.querySelector('.leaflet-control-attribution');
+    if (attribution) observer.observe(attribution);
   }
-  window.addEventListener('resize', positionLegend);
+  window.addEventListener('resize', positionMapPanels);
+  window.visualViewport?.addEventListener('resize', positionMapPanels);
+  window.visualViewport?.addEventListener('scroll', positionMapPanels);
 
   L.control.scale({ imperial: false }).addTo(map);
+
+  // On phones the credits fold into one line, and a button unfolds them.
+  const credits = map.attributionControl.getContainer();
+  credits.id = 'postal-credits';
+  const creditsToggle = document.createElement('button');
+  creditsToggle.type = 'button';
+  creditsToggle.className = 'postal-credits-toggle';
+  creditsToggle.setAttribute('aria-controls', credits.id);
+  creditsToggle.innerHTML = '<i class="bi bi-chevron-up" aria-hidden="true"></i>';
+  function setCredits(open) {
+    credits.classList.toggle('is-open', open);
+    creditsToggle.setAttribute('aria-expanded', String(open));
+    const label = open ? 'Ocultar créditos del mapa' : 'Mostrar créditos del mapa';
+    creditsToggle.setAttribute('aria-label', label);
+    creditsToggle.title = label;
+    positionMapPanels();
+  }
+  creditsToggle.addEventListener('click', () => setCredits(!credits.classList.contains('is-open')));
+  L.DomEvent.disableClickPropagation(creditsToggle);
+  credits.after(creditsToggle);
+  setCredits(false);
 
   let request;
   let loadedPrefix;
@@ -567,7 +592,7 @@
 
   map.on('moveend', saveView);
 
-  function selectCode(code, fit = true) {
+  function selectCode(code, fit = true, announce = true) {
     map.closePopup();
     let match;
     postal.eachLayer(layer => {
@@ -584,9 +609,14 @@
     match.setStyle(selectedStyle).bringToFront();
     if (fit) map.fitBounds(match.getBounds(), { padding: [24, 24], maxZoom: 16 });
     match.openPopup();
-    document.getElementById('postal-code').value = code;
-    document.getElementById('postal-code-status').textContent =
-      `CP ${code}: área estimada seleccionada.`;
+    if (announce) {
+      document.getElementById('postal-code-status').textContent =
+        `CP ${code}: área estimada seleccionada.`;
+    }
+    for (const button of codeList.querySelectorAll('button')) {
+      if (button.textContent === code) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    }
     saveView();
     return true;
   }
@@ -596,6 +626,7 @@
   const codeFilter = document.getElementById('code-filter');
   const codeList = document.getElementById('code-list');
   function positionCodeBrowser() {
+    if (mobile.matches) return;
     const top = document.querySelector('.postal-map-actions').getBoundingClientRect().bottom;
     const bottom = container.querySelector('.leaflet-control-attribution').getBoundingClientRect().top;
     codeBrowser.style.setProperty('--code-list-height', `${Math.max(80, bottom - top - 10)}px`);
@@ -608,24 +639,44 @@
       positionCodeBrowser();
     }
   });
+  // Each code is a button: one tap selects it, with no separate confirm step.
   function renderCodeList() {
     const codes = [...new Set(postal.getLayers().map(layer => layer.feature.properties.COD_POSTAL))]
       .sort().filter(code => code.startsWith(codeFilter.value.trim()));
-    codeList.replaceChildren(...codes.map(code => new Option(code, code)));
-    codeList.selectedIndex = codes.length ? 0 : -1;
-    document.getElementById('code-list-status').textContent = `${codes.length} CP disponibles.`;
-    document.querySelector('#browse-codes button').disabled = !codes.length;
+    codeList.replaceChildren(...codes.map(code => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = code;
+      if (code === selectedCode) button.setAttribute('aria-current', 'true');
+      item.append(button);
+      return item;
+    }));
+    document.getElementById('code-list-status').textContent = codes.length === 1
+      ? '1 CP disponible.'
+      : `${codes.length} CP disponibles.`;
   }
-  codeFilter.addEventListener('input', renderCodeList);
-  document.getElementById('browse-codes').addEventListener('submit', event => {
-    event.preventDefault();
-    if (!codeList.value) return;
+  function chooseCode(code) {
     resetAddressSearch();
     ++codeSearch;
-    document.getElementById('tab-cp').click();
-    selectCode(codeList.value);
-    codeBrowser.open = false;
-    codeBrowser.querySelector('summary').focus();
+    selectCode(code);
+    if (activeTool?.dataset.postalTool === 'explore') {
+      mobileTools.close();
+    } else {
+      codeBrowser.open = false;
+      codeBrowser.querySelector('summary').focus();
+    }
+  }
+  codeFilter.addEventListener('input', renderCodeList);
+  codeList.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) chooseCode(button.textContent);
+  });
+  // Enter in the filter selects the first code that matches.
+  document.getElementById('browse-codes').addEventListener('submit', event => {
+    event.preventDefault();
+    const first = codeList.querySelector('button');
+    if (first) chooseCode(first.textContent);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && codeBrowser.open) {
@@ -636,44 +687,27 @@
   document.addEventListener('click', event => {
     if (!codeBrowser.contains(event.target)) codeBrowser.open = false;
   }, true);
-  document.getElementById('postal-search').addEventListener('submit', async event => {
-    event.preventDefault();
-    resetAddressSearch();
+
+  // A five-digit query in the search field: load its prefix and select it.
+  async function findCode(code, signal) {
+    cancelGeolocation();
     const search = ++codeSearch;
-    const code = document.getElementById('postal-code').value.trim();
-    const codeStatus = document.getElementById('postal-code-status');
-    if (!/^\d{5}$/.test(code)) {
-      codeStatus.textContent = 'Introduce un código postal de cinco dígitos.';
-      return;
-    }
-    if (select.disabled) {
-      codeStatus.textContent = 'Espera a que cargue el catálogo de prefijos.';
-      return;
-    }
+    if (select.disabled) return 'Espera a que cargue el catálogo de prefijos.';
     const prefix = code.slice(0, 2);
     if (![...select.options].some(option => option.value === prefix)) {
-      codeStatus.textContent = `El prefijo ${prefix} no está disponible en el visor.`;
-      return;
+      return `El prefijo ${prefix} no está disponible en el visor.`;
     }
-    codeStatus.textContent = `Buscando CP ${code}…`;
-    const finishLoading = beginLoading(`Buscando CP ${code}…`);
-    try {
-      if (loadedPrefix !== prefix) {
-        select.value = prefix;
-        const loaded = await loadPrefix();
-        if (search !== codeSearch) return;
-        if (!loaded) {
-          codeStatus.textContent = 'No se ha completado la búsqueda. Vuelve a intentarlo.';
-          return;
-        }
-      }
-      if (!selectCode(code)) {
-        codeStatus.textContent = `El CP ${code} no está en las áreas publicadas. Esto no implica que no exista.`;
-      }
-    } finally {
-      finishLoading();
+    if (loadedPrefix !== prefix) {
+      select.value = prefix;
+      // The code's own area is fitted below, so skip fitting the whole prefix.
+      const loaded = await loadPrefix({ fit: false, signal });
+      if (search !== codeSearch || signal.aborted) return '';
+      if (!loaded) return 'No se ha completado la búsqueda. Vuelve a intentarlo.';
     }
-  });
+    return selectCode(code, true, false)
+      ? `CP ${code}: área estimada seleccionada.`
+      : `El CP ${code} no está en las áreas publicadas. Esto no implica que no exista.`;
+  }
 
   const sharePanel = document.getElementById('share-panel');
   function closeShare() {
@@ -707,270 +741,61 @@
     }
   });
 
-  const addressForm = document.getElementById('address-search');
-  const addressQuery = document.getElementById('address-query');
-  const addressStatus = document.getElementById('address-status');
-  const addressResults = document.getElementById('address-results');
-
-  let addressRequest;
-  let locationRequest;
-  let addressMarker;
-  let addressSelection = 0;
-
-  function removeAddressMarker() {
-    addressMarker?.remove();
-    addressMarker = undefined;
-  }
-
   function removeUserMarker() {
     userMarker?.remove();
     userMarker = undefined;
     userCenter = undefined;
   }
 
-  // Every new search or prefix change starts from a clean map: drop the
-  // previous address marker and location dot. Geolocation and address
-  // search add their own marker after calling this.
-  function resetAddressSearch() {
+  function cancelGeolocation() {
     geolocationRequest?.abort();
     removeUserMarker();
-    ++addressSelection;
-    addressRequest?.abort();
-    locationRequest?.abort();
-    addressRequest = undefined;
-    locationRequest = undefined;
-    removeAddressMarker();
-    addressResults.replaceChildren();
-    addressResults.hidden = true;
-    addressStatus.textContent = '';
-    addressForm.removeAttribute('aria-busy');
   }
 
-  function hasCoordinates(value) {
-    return value != null
-      && Number.isFinite(value.lat)
-      && Number.isFinite(value.lng)
-      && Math.abs(value.lat) <= 90
-      && Math.abs(value.lng) <= 180
-      && !(value.lat === 0 && value.lng === 0);
+  function resetAddressSearch() {
+    cancelGeolocation();
+    addressSearch.reset();
   }
 
-  async function showAddress(candidate) {
-    const selection = ++addressSelection;
-    removeAddressMarker();
-
-    locationRequest?.abort();
-
-    const current = new AbortController();
-    locationRequest = current;
-
-    const timeout = setTimeout(() => current.abort(), 15000);
-    addressStatus.textContent = 'Localizando dirección…';
-    const finishLoading = beginLoading('Localizando dirección…');
-
-    try {
-      let location = candidate;
-
-      // Algunas calles llegan con coordenadas provisionales 0,0.
-      // En ese caso se consulta su ubicación real mediante /find.
-      if (!hasCoordinates(location)) {
-        if (candidate.id == null || !candidate.type) {
-          throw new Error('Falta el identificador de la dirección');
-        }
-
-        const url = new URL(
-          'https://www.cartociudad.es/geocoder/api/geocoder/find'
-        );
-
-        url.searchParams.set('id', candidate.id);
-        url.searchParams.set('type', candidate.type);
-
-        const response = await fetch(url, {
-          signal: current.signal
-        });
-
-        if (!response.ok) {
-          throw new Error('No se ha podido localizar');
-        }
-
-        location = await response.json();
-      }
-
-      if (selection !== addressSelection || current.signal.aborted) {
-        return;
-      }
-
-      if (!hasCoordinates(location)) {
-        throw new Error('Coordenadas no disponibles');
-      }
-
-      clearTimeout(timeout);
-
-      const code = String(
-        location.postalCode || candidate.postalCode || ''
-      );
-
-      const province = String(
-        location.provinceCode || candidate.provinceCode || ''
-      );
-
-      const prefix = /^\d{5}$/.test(code)
-        ? code.slice(0, 2)
+  const addressSearch = window.addAddressSearch(map, {
+    launcher: document.getElementById('address-open'),
+    beginLoading,
+    onOpen() {
+      activeTool = undefined;
+      if (mobileTools.open) mobileTools.close();
+      codeBrowser.open = false;
+      legend.open = false;
+      layersControl.collapse();
+    },
+    beforeSearch() {
+      cancelGeolocation();
+      ++codeSearch;
+    },
+    onCode: findCode,
+    async onLocate(candidate, location, signal) {
+      const code = String(location.postalCode || candidate.postalCode || '');
+      const province = String(location.provinceCode || candidate.provinceCode || '');
+      const prefix = /^\d{5}$/.test(code) ? code.slice(0, 2)
         : (/^\d{2}$/.test(province) ? province : null);
 
       let loaded = true;
-
-      if (prefix && loadedPrefix !== prefix) {
-        const available = [...select.options].some(
-          option => option.value === prefix
-        );
-
-        if (available && !select.disabled) {
+      if (prefix && (loadedPrefix !== prefix || status.dataset.state === 'loading')) {
+        const available = !select.disabled && [...select.options].some(option => option.value === prefix);
+        if (available) {
           select.value = prefix;
-          loaded = await loadPrefix({ fit: false, signal: current.signal });
+          loaded = await loadPrefix({ fit: false, signal });
         } else {
           loaded = false;
         }
       }
 
-      if (selection !== addressSelection) return;
-
-      const label = document.createElement('div');
-      label.textContent =
-        candidate.address +
-        (code ? ` · CP ${code} (CartoCiudad)` : '');
-
-      addressMarker = L.marker([location.lat, location.lng], {
-        alt: 'Dirección localizada', title: 'Dirección localizada'
-      })
-        .addTo(map)
-        .bindPopup(label);
-
-      map.setView([location.lat, location.lng], 16);
-      addressMarker.openPopup();
-
-      const returnFocus = addressResults.contains(document.activeElement);
-      addressResults.hidden = true;
-      if (returnFocus) document.getElementById('address-query').focus();
-
-      addressStatus.textContent = 'Dirección localizada.';
-      addressStatus.textContent += ` ${candidate.address}${code ? ` · CP ${code} (CartoCiudad)` : ''}.`;
-
+      let note = '';
       if (!prefix || !loaded) {
-        addressStatus.textContent +=
-          ' No se han cargado las áreas postales de esta dirección; comprueba el selector de prefijo.';
+        note = ' No se han cargado las áreas postales de esta dirección; comprueba el selector de prefijo.';
       } else if (!/^\d{5}$/.test(code)) {
-        addressStatus.textContent +=
-          ` CartoCiudad no devuelve un código postal; se muestran como referencia los polígonos del prefijo ${prefix}, a partir de la provincia.`;
+        note = ` CartoCiudad no devuelve un código postal; se muestran como referencia los polígonos del prefijo ${prefix}, a partir de la provincia.`;
       }
-    } catch {
-      if (selection === addressSelection) {
-        addressStatus.textContent =
-          'No se ha podido localizar esta dirección. Elige otro resultado o vuelve a intentarlo.';
-      }
-    } finally {
-      clearTimeout(timeout);
-      finishLoading();
-    }
-  }
-
-  addressForm.addEventListener('submit', async event => {
-    event.preventDefault();
-
-    const query = addressQuery.value.trim();
-
-    if (query.length < 3) {
-      addressStatus.textContent =
-        'Introduce al menos tres caracteres.';
-      return;
-    }
-
-    resetAddressSearch();
-
-    const current = new AbortController();
-    addressRequest = current;
-
-    const timeout = setTimeout(() => current.abort(), 15000);
-
-    addressResults.replaceChildren();
-    addressResults.hidden = true;
-    addressStatus.textContent = 'Buscando direcciones…';
-    addressForm.setAttribute('aria-busy', 'true');
-    const finishLoading = beginLoading('Buscando direcciones…');
-
-    try {
-      const url = new URL(
-        'https://www.cartociudad.es/geocoder/api/geocoder/candidates'
-      );
-
-      url.searchParams.set('q', query);
-      url.searchParams.set('limit', '5');
-
-      const response = await fetch(url, {
-        signal: current.signal
-      });
-
-      if (!response.ok) {
-        throw new Error('Servicio no disponible');
-      }
-
-      const data = await response.json();
-
-      if (addressRequest !== current || current.signal.aborted) {
-        return;
-      }
-
-      if (!Array.isArray(data)) {
-        throw new Error('Respuesta no válida');
-      }
-
-      const candidates = data.filter(item =>
-        item &&
-        typeof item.address === 'string' &&
-        (
-          hasCoordinates(item) ||
-          (item.id != null && item.type)
-        )
-      ).slice(0, 5);
-
-      if (!candidates.length) {
-        addressStatus.textContent =
-          'No se han encontrado direcciones. Prueba con calle, número y municipio.';
-        return;
-      }
-
-      for (const candidate of candidates) {
-        const item = document.createElement('li');
-        const button = document.createElement('button');
-
-        button.type = 'button';
-        button.textContent =
-          candidate.address +
-          (candidate.postalCode ? ` · ${candidate.postalCode}` : '');
-
-        button.addEventListener('click', () => {
-          showAddress(candidate);
-        });
-
-        item.append(button);
-        addressResults.append(item);
-      }
-
-      addressResults.hidden = false;
-      addressStatus.textContent =
-        `${candidates.length} resultados. Elige una dirección para situarla en el mapa.`;
-    } catch {
-      if (addressRequest === current) {
-        addressStatus.textContent =
-          'No se ha podido completar la búsqueda. Vuelve a intentarlo.';
-      }
-    } finally {
-      clearTimeout(timeout);
-      finishLoading();
-
-      if (addressRequest === current) {
-        addressForm.removeAttribute('aria-busy');
-      }
+      return { label: candidate.address + (code ? ` · CP ${code} (CartoCiudad)` : ''), note };
     }
   });
 
@@ -1041,25 +866,79 @@
       finishStartup();
     }
   })();
-  // Tabs, ayuda del prefijo y cierre de leyenda.
   (function initUI() {
-    const tabCp = document.getElementById('tab-cp');
-    const tabAddress = document.getElementById('tab-address');
-    const panelCp = document.getElementById('panel-cp');
-    const panelAddress = document.getElementById('panel-address');
-    const controls = document.getElementById('viewer-controls');
-    const mobile = window.matchMedia('(max-width: 600px)');
-    const syncControls = () => { controls.open = !mobile.matches; };
-    syncControls();
-    mobile.addEventListener('change', syncControls);
-    controls.addEventListener('toggle', () => map.invalidateSize({ pan: false }));
+    const toolbar = document.querySelector('.postal-tool-bar');
+    const toolButtons = [...toolbar.querySelectorAll('[data-postal-tool]')];
+    const closeTool = mobileTools.querySelector('.sheet-close');
+    const panels = Object.fromEntries([...mobileTools.querySelectorAll('[data-postal-panel]')]
+      .map(panel => [panel.dataset.postalPanel, panel]));
+    const movable = [
+      [panels.explore, document.querySelector('.postal-map-controls')],
+      [panels.explore, document.getElementById('browse-codes')],
+      [panels.info, legendPanel]
+    ].map(([panel, element]) => {
+      const position = document.createComment('');
+      element.before(position);
+      return { panel, element, position };
+    });
+
+    function syncTools() {
+      addressSearch.collapse();
+      if (mobileTools.open) mobileTools.close();
+      activeTool = undefined;
+      toolbar.hidden = !mobile.matches;
+      addressSearch.sync();
+      legend.open = false;
+      codeBrowser.open = false;
+      layersControl.collapse();
+      for (const { panel, element, position } of movable) {
+        if (mobile.matches) panel.append(element);
+        else position.after(element);
+      }
+      map.invalidateSize({ pan: false });
+      positionMapPanels();
+    }
+
+    toolbar.addEventListener('click', event => {
+      const button = event.target.closest('[data-postal-tool]');
+      if (!button) return;
+      if (mobileTools.open && activeTool === button) {
+        mobileTools.close();
+        return;
+      }
+      activeTool = button;
+      for (const tool of toolButtons) {
+        tool.setAttribute('aria-expanded', String(tool === button));
+      }
+      for (const [tool, panel] of Object.entries(panels)) {
+        panel.hidden = tool !== button.dataset.postalTool;
+      }
+      document.getElementById('postal-tools-title').textContent = button.textContent.trim();
+      if (!mobileTools.open) mobileTools.show();
+      mobileTools.scrollTop = 0;
+      closeTool.focus();
+    });
+    closeTool.addEventListener('click', () => mobileTools.close());
+    mobileTools.addEventListener('close', () => {
+      if (mobileTools.open) return;
+      for (const button of toolButtons) button.setAttribute('aria-expanded', 'false');
+      if (mobile.matches) activeTool?.focus();
+      activeTool = undefined;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !event.defaultPrevented && mobileTools.open) {
+        event.preventDefault();
+        mobileTools.close();
+      }
+    });
+    mobile.addEventListener('change', syncTools);
+    syncTools();
     const legendTrigger = legend.querySelector('summary');
     legend.addEventListener('toggle', () => {
       if (legend.open) {
         codeBrowser.open = false;
-        if (mobile.matches) controls.open = false;
         layersControl.collapse();
-        positionLegend();
+        positionMapPanels();
       }
     });
     document.getElementById('legend-close').addEventListener('click', () => {
@@ -1071,52 +950,6 @@
         legend.open = false;
         legendTrigger.focus();
       }
-    });
-
-    function switchTab(target) {
-      const isCp = target === 'cp';
-      tabCp.classList.toggle('active', isCp);
-      tabAddress.classList.toggle('active', !isCp);
-      tabCp.setAttribute('aria-selected', isCp);
-      tabAddress.setAttribute('aria-selected', !isCp);
-      tabCp.tabIndex = isCp ? 0 : -1;
-      tabAddress.tabIndex = isCp ? -1 : 0;
-      panelCp.classList.toggle('active', isCp);
-      panelAddress.classList.toggle('active', !isCp);
-      panelCp.hidden = !isCp;
-      panelAddress.hidden = isCp;
-    }
-
-    tabCp?.addEventListener('click', () => switchTab('cp'));
-    tabAddress?.addEventListener('click', () => switchTab('address'));
-
-    // Teclado en tabs
-    [tabCp, tabAddress].forEach(tab => {
-      tab?.addEventListener('keydown', e => {
-        let target;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          target = tab === tabCp ? tabAddress : tabCp;
-        } else if (e.key === 'Home') {
-          target = tabCp;
-        } else if (e.key === 'End') {
-          target = tabAddress;
-        } else {
-          return;
-        }
-        e.preventDefault();
-        switchTab(target === tabCp ? 'cp' : 'address');
-        target.focus();
-      });
-    });
-
-    // Botones de ayuda del prefijo y de la búsqueda por dirección.
-    document.querySelectorAll('.help-toggle').forEach(button => {
-      const text = document.getElementById(button.getAttribute('aria-controls'));
-      button.addEventListener('click', () => {
-        const open = text.hidden;
-        text.hidden = !open;
-        button.setAttribute('aria-expanded', open);
-      });
     });
 
     // Cerrar leyenda al hacer clic fuera

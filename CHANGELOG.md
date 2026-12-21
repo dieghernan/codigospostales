@@ -2,6 +2,7 @@
 
 ## En desarrollo
 
+- El visor reúne la búsqueda de CP y de dirección en un único campo, muestra la lista de códigos como botones, agrupa los controles de escritorio en una fila y, en móvil, pliega los créditos del mapa y deja tres accesos en la barra inferior.
 - La web migra de la skin Focal a Media: tipografías Mona Sans y Source Serif 4, nuevos banners e iconos, y visor retematizado con la paleta de Media (selección en amarillo, acentos en verde).
 - La web adopta la skin Focal, con nuevos banners, iconos y colores de selección en el visor.
 - El visor unifica sus formularios con Focal, permite cerrar el enlace compartido y conserva los márgenes del tema en la página de presentación.

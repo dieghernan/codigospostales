@@ -1,19 +1,19 @@
+{%- include snippets/ui.html -%}
+{%- include snippets/theme-options.html -%}
 <!doctype html>
-<html lang="es">
-{% include head.html theme_script=true %}
+<html lang="{{ page_language | escape }}" data-bs-theme="{{ main_mode }}">
+{% include head.html %}
 <body class="postal-map-page">
 {% include custom/software_app.html %}
-<main class="postal-map-app h-entry">
+<a class="visually-hidden-focusable" href="#viewer-content" target="_self">{{ ui.skip_to_content | escape }}</a>
+{% include navbar.html %}
+<main id="viewer-content" class="postal-map-app h-entry" tabindex="-1">
   {% include snippets/microformats-url.html %}
   {% include snippets/author-microformats.html author=page.author %}
-  <h1 class="sr-only p-name">{{ page.title | escape }}</h1>
-  <nav class="postal-map-toolbar" aria-label="Navegación del visor">
-    <a href="{{ '/visor/' | relative_url }}" target="_top">Documentación</a>
-    <a href="{{ '/' | relative_url }}#archivos-disponibles" target="_top">Descargas</a>
-    <span>Límites estimados · no oficiales</span>
-  </nav>
+  <h1 class="visually-hidden p-name">{{ page.title | escape }}</h1>
   {{ content }}
 </main>
 {% include custom/custom_bottomscripts.html %}
+{% include components/scripts.html theme=true %}
 </body>
 </html>

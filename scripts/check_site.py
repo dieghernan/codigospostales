@@ -85,7 +85,7 @@ def check(root, baseurl, origin):
             failures.append(f"{name}: missing title/description")
         if page.canonicals != [expected]:
             failures.append(f"{name}: invalid canonical {page.canonicals}")
-        for key in ("og:title", "og:description", "og:image", "twitter:title", "twitter:image", "viewport"):
+        for key in ("og:title", "og:description", "og:image", "og:image:alt", "twitter:card", "viewport"):
             if not page.meta.get(key):
                 failures.append(f"{name}: missing {key}")
         if "noindex" in page.meta.get("robots", ""):
