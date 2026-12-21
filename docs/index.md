@@ -18,9 +18,10 @@ Explora y descarga **áreas estimadas de los códigos postales de España**.
 Los productos son dos archivos GeoPackage consolidados: uno completo para
 análisis y otro simplificado para visualización, compatibles con **R**, **Python** y **QGIS**.
 
-<p class="product-note"><strong>No son límites postales oficiales.</strong>
+**No son límites postales oficiales.**
 Se estiman a partir de CartoCiudad y límites administrativos. No se garantiza
-la inclusión de todos los códigos postales de las fuentes.</p>
+la inclusión de todos los códigos postales de las fuentes.
+{: .callout-warning}
 
 ## Archivos disponibles
 

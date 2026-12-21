@@ -10,6 +10,7 @@ map_embed: true
 
 **Áreas estimadas, no oficiales.** El mapa utiliza el consolidado simplificado
 y no muestra los recintos pendientes de asignación.
+{: .callout-warning}
 
 <p><a class="btn-solid theme-primary" href="{{ '/visor/mapa/' | relative_url }}">Abrir el mapa a toda ventana</a></p>
 <iframe class="postal-map-frame" src="{{ '/visor/mapa/' | relative_url }}"
