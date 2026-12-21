@@ -518,6 +518,20 @@
 #postal-map .leaflet-control-layers label {
   margin-bottom: 0.35rem;
 }
+#postal-map .postal-fold-layers {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-inline-start: auto;
+  padding: 0;
+}
+@media (max-width: 600px) {
+  #postal-map .postal-fold-layers {
+    width: 44px;
+    height: 44px;
+  }
+}
 #postal-map .leaflet-control-attribution {
   max-width: 100%;
   color: var(--bs-fg-body);
