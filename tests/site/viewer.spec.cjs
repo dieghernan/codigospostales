@@ -490,6 +490,15 @@ for (const width of [850, 1280]) {
   });
 }
 
+test('aligns the desktop toolbar with the navbar container', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto(mapPath);
+  const navbar = await page.locator('.chulapa-navbar > div').boundingBox();
+  const toolbar = await page.locator('.postal-map-actions').boundingBox();
+  expect(Math.abs(toolbar.x - navbar.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(toolbar.width - navbar.width)).toBeLessThanOrEqual(1);
+});
+
 test('resolves a CartoCiudad candidate without coordinates through find', async ({ page }) => {
   await page.route('**/geocoder/candidates?*', route => route.fulfill({
     json: [{ address: 'Calle Mayor 1, Madrid', id: 12, type: 'portal' }]
