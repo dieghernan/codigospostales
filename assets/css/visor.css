@@ -264,9 +264,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.7rem;
+  padding-block: 0.35rem;
   font-size: 0.8rem;
   flex: none;
+}
+/* Below lg the strip spans the window; from lg it shares the navbar's
+   container, whose own padding then applies (this rule has no specificity). */
+:where(.postal-map-actions) {
+  padding-inline: 0.7rem;
 }
 #share-url {
   width: 100%;
@@ -491,7 +496,8 @@
 }
 #postal-map .layers-header h2 {
   margin: 0;
-  font-family: inherit;
+  color: var(--bs-heading-color, inherit);
+  font-family: var(--bs-heading-font-family, inherit);
   font-size: 13px;
   font-weight: 700;
   line-height: 1.3;
