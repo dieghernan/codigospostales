@@ -38,14 +38,14 @@ test('transitions hover fill and adjusts its opacity without losing selection', 
   });
   await expect.poll(() => page.evaluate(() => window.testArea.options.fillColor)).toBe('#ffc017');
   await expect(page.locator('.leaflet-popup-content')).toContainText('Código postal');
-  const opacity = page.getByRole('slider', { name: 'Opacidad del relleno' });
+  const opacity = page.getByRole('slider', { name: 'Opacidad de las áreas' });
   await expect(opacity).toHaveValue('30');
   await opacity.press('Home');
   await expect(opacity).toHaveAttribute('aria-valuetext', '0 %');
   expect(await page.evaluate(() => {
-    const { fillOpacity, color, weight } = window.testArea.options;
-    return { fillOpacity, color, weight };
-  })).toEqual({ fillOpacity: 0, color: '#242424', weight: 4 });
+    const { fillOpacity, color, weight, dashArray } = window.testArea.options;
+    return { fillOpacity, color, weight, dashArray };
+  })).toEqual({ fillOpacity: 0, color: '#242424', weight: 4, dashArray: null });
   await opacity.press('ArrowRight');
   await expect(opacity).toHaveValue('5');
   const layer = page.getByRole('checkbox', { name: 'Códigos postales estimados' });

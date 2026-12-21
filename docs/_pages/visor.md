@@ -41,8 +41,8 @@ y no muestra los recintos pendientes de asignación.
   escritorio. Permite cambiar el fondo o activar capas como los límites
   administrativos del IGN. Ciérralo con su botón **×** para despejar el mapa
   y vuelve a abrirlo con el icono de capas.
-- Ajusta **Opacidad del relleno** bajo **Códigos postales estimados** para ver
-  mejor el fondo u otras capas. Los contornos de las áreas siguen visibles.
+- Ajusta **Opacidad de las áreas** para ver mejor el fondo u otras
+  capas. El ajuste solo afecta al relleno de **Códigos postales estimados**.
 - En escritorio, el prefijo, la lista de códigos, **Compartir vista** e
   **Información** están en una fila sobre el mapa.
 - En móvil, la barra inferior ofrece **Buscar**, **Explorar** para el prefijo

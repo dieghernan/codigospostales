@@ -398,7 +398,7 @@ body:has(> .postal-map-app) > #site-header {
   display: inline-block;
   width: 1.5rem;
   height: 0.9rem;
-  border: 2px solid #1a3446;
+  border: 2px dashed #1a3446;
   background: rgba(46, 139, 87, 0.3);
 }
 .legend-selected {
@@ -493,6 +493,10 @@ body:has(> .postal-map-app) > #site-header {
 }
 #postal-map .leaflet-control-layers label {
   margin-bottom: 0.35rem;
+}
+#postal-map .leaflet-control-layers-overlays:has(+ .postal-opacity-control) > label:last-child {
+  margin-block-start: .5rem;
+  margin-block-end: .125rem;
 }
 #postal-map .postal-opacity-control {
   color: var(--bs-fg-2);
