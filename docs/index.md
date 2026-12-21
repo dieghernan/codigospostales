@@ -12,6 +12,7 @@ dataset: true
 excerpt: >-
   Explora el mapa y descarga polígonos postales estimados de España en GeoPackage.
   Dos consolidados para análisis y visualización con R, Python o QGIS.
+show_sidetoc: true
 ---
 
 Explora y descarga **áreas estimadas de los códigos postales de España**.

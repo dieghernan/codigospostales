@@ -4,6 +4,7 @@ title: Ejemplos con R, Python y QGIS
 subtitle: Inicio rápido y ejemplos con los GeoPackage consolidados
 excerpt: Descarga un consolidado GeoPackage de áreas postales estimadas y empieza a trabajar con R, Python o QGIS. Incluye consultas por prefijo y mapas.
 permalink: /ejemplos/
+show_sidetoc: true
 ---
 
 Los datos se distribuyen como archivos GeoPackage y se pueden utilizar desde **R**,
@@ -32,7 +33,7 @@ Los archivos provinciales son intermedios de generación. Los ejemplos utilizan
 los consolidados. Para analizar la geometría completa, cambia la ruta a
 `data/codigos_postales.gpkg`. Las áreas son estimadas, no oficiales.
 
-## **QGIS**
+## QGIS
 
 1. Arrastra el GeoPackage descargado a **QGIS** y selecciona la capa `codigos_postales`.
 2. Abre el filtro de la capa e introduce `"COD_POSTAL" LIKE '28%'` para ver los códigos con prefijo 28. Para un CP concreto, usa `"COD_POSTAL" = '08001'`.
@@ -42,7 +43,7 @@ El filtro por prefijo selecciona códigos completos, sin recortar por provincia.
 La versión simplificada sirve para visualizar. El campo `AREA_M2` de sus
 pendientes conserva la superficie del consolidado completo.
 
-## **R**
+## R
 
 Instala **sf** y **ggplot2** con `install.packages(c("sf", "ggplot2"))`.
 
@@ -86,7 +87,7 @@ ggsave(
 )
 ```
 
-## **Python**
+## Python
 
 Instala **GeoPandas**, **Pyogrio**, **Matplotlib** y sus dependencias con
 `pip install -r scripts/requirements-ejemplos.txt`. Este archivo fija las

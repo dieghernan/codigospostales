@@ -16,8 +16,8 @@ y no muestra los recintos pendientes de asignación.
 <iframe class="postal-map-frame" src="{{ '/visor/mapa/' | relative_url }}"
   title="Mapa interactivo de códigos postales de España" allow="geolocation" allowfullscreen></iframe>
 
-<div class="accordion my-5" markdown="1">
-<details class="accordion-item" markdown="1">
+<div class="accordion accordion-gap theme-accent my-5" markdown="1">
+<details class="accordion-item" markdown="1" name="accordionVisor">
 <summary class="accordion-header">Cómo utilizar el mapa y sus capas <i class="bi bi-chevron-down accordion-icon" aria-hidden="true"></i></summary>
 <div class="accordion-body" markdown="1">
 
@@ -65,14 +65,7 @@ con seis decimales. No están destinados a mediciones precisas.
 
 </div>
 </details>
-</div>
-
-[Descargar los consolidados]({{ '/' | relative_url }}#archivos-disponibles) ·
-[Inicio rápido y ejemplos]({{ '/ejemplos/' | relative_url }}) ·
-[Fuentes y metodología]({{ '/' | relative_url }}#metodología-y-fuentes)
-
-<div class="accordion my-5" markdown="1">
-<details class="accordion-item" markdown="1">
+<details class="accordion-item" markdown="1" name="accordionVisor">
 <summary class="accordion-header">Incrustar el visor en otra página <i class="bi bi-chevron-down accordion-icon" aria-hidden="true"></i></summary>
 <div class="accordion-body" markdown="1">
 
