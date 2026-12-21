@@ -722,6 +722,9 @@ test('reserves the map area and shows preparation feedback before Leaflet arrive
   await expect(page.locator('#map-loading-text')).toHaveText('Preparando mapa…');
   await expect(page.locator('#map-loading')).toBeVisible();
   await expect(page.locator('#postal-map')).toHaveCSS('position', 'absolute');
+  // The theme's web fonts can swap in while Leaflet is held and move the toolbar by a pixel or two.
+  // Measure after they settle, so only Leaflet's arrival is under test.
+  await page.evaluate(() => document.fonts.ready);
   const initial = await page.locator('#postal-map').boundingBox();
   release();
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
