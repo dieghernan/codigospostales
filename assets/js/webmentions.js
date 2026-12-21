@@ -33,7 +33,7 @@
         const group = document.createElement('div');
         group.className = 'webmentions-reaction';
         const summary = document.createElement('h3');
-        summary.className = 'h6';
+        summary.className = 'fs-base';
         const list = document.createElement('ul');
         group.append(summary, list);
         reactionResults.append(group);

@@ -1,224 +1,91 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-ES" data-bs-theme="light">
 <head>
-    <meta charset="utf-8">
-    <!-- Chulapa Jekyll Theme - v2.3.1.dev -->
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
     <!-- MIT License -->
-    <!-- Docs: https://dieghernan.github.io/chulapa -->
-    <!-- Repo: https://github.com/dieghernan/chulapa -->
-    <!-- Page build 2026-12-11 -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-21 -->
     <!-- Jekyll Version 4.4.1 -->
-    <!-- Google structured data -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mapa interactivo de códigos postales · Códigos postales de España</title>
+    <link rel="canonical" href="https://dieghernan.github.io/codigospostales/visor/mapa/">
+    <meta property="og:url" content="https://dieghernan.github.io/codigospostales/visor/mapa/">
+    <meta name="description" content="Visor de áreas postales estimadas, no oficiales, de España. Permite buscar por CP o dirección, filtrar por prefijo y comparar con CartoCiudad. Utiliza el consolidado simplificado y no muestra recintos pendientes de asignación.">
+    <meta property="og:description" content="Visor de áreas postales estimadas, no oficiales, de España. Permite buscar por CP o dirección, filtrar por prefijo y comparar con CartoCiudad. Utiliza el consolidado simplificado y no muestra recintos pendientes de asignación.">
+    <meta property="og:title" content="Mapa interactivo de códigos postales · Códigos postales de España">
+    <meta property="og:site_name" content="Códigos postales de España">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:image" content="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg">
+    <meta property="og:image:alt" content="Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dhernangomez">
+    <meta name="twitter:creator" content="@dhernangomez">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/codigospostales/atom.xml" title="Feed Atom">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/codigospostales/rss.xml" title="Feed RSS">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/codigospostales/feed.json" title="Feed JSON">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://dieghernan.github.io/codigospostales/visor/mapa/",
-        "isPartOf": {"@id": "https://dieghernan.github.io/codigospostales/#website"},
-        "breadcrumb": {"@id": "https://dieghernan.github.io/codigospostales/visor/mapa/#breadcrumb"},
-        "name": "Mapa interactivo de códigos postales",
-        "description": "Visor a pantalla completa con filtro por prefijo y búsqueda de direcciones - Visor de áreas postales estimadas, no oficiales, de España. Permite buscar por CP o dirección, filtrar por prefijo y comparar con CartoCiudad. Utiliza el consolidado simplificado y no muestra recintos pendientes de asignación.",
-        "inLanguage": "es-ES",
-        "headline": "Mapa interactivo de códigos postales",
-        "image": "https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg",
-        "author": {"@id": "https://dieghernan.github.io/codigospostales/#author"},
-        "publisher": {
-          "@type": "Person",
-          "@id": "https://dieghernan.github.io/codigospostales/#publisher",
-          "name": "dieghernan",
-          "url": "https://dieghernan.github.io/",
-          "image": "https://dieghernan.github.io/assets/img/site/avatar.png"
-        }
-
-      }
-    </script>
-    
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "@id": "https://dieghernan.github.io/codigospostales/visor/mapa/#breadcrumb",
-        "itemListElement": [{
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/codigospostales/visor/mapa/#breadcrumb-1",
-            "position": 1,
-            "name": "Códigos postales",
-            "item": "https://dieghernan.github.io/codigospostales/"
-          },{
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/codigospostales/visor/mapa/#breadcrumb-2",
-            "position": 2,
-            "item": "https://dieghernan.github.io/codigospostales/visor/mapa/",
-            "name": "Mapa interactivo de códigos postales"
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/codigospostales/visor/mapa/",
+            "url": "https://dieghernan.github.io/codigospostales/visor/mapa/",
+            "isPartOf": { "@id": "https://dieghernan.github.io/codigospostales/#website" },
+            "inLanguage": "es-ES",
+            "name": "Mapa interactivo de códigos postales",
+            "description": "Visor de áreas postales estimadas, no oficiales, de España. Permite buscar por CP o dirección, filtrar por prefijo y comparar con CartoCiudad. Utiliza el consolidado simplificado y no muestra recintos pendientes de asignación.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/codigospostales/visor/mapa/#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/codigospostales/visor/mapa/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/codigospostales/visor/mapa/#breadcrumb-1",
+                "position": 1,
+                "name": "Códigos postales",
+                "item": "https://dieghernan.github.io/codigospostales/"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/codigospostales/visor/mapa/#breadcrumb-2",
+                "position": 2,
+                "name": "Mapa interactivo de códigos postales"
+              }
+            ]
           }
         ]
       }
     </script>
-    
-
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://dieghernan.github.io/codigospostales/#author",
-  "name": "dieghernan",
-  "url": "https://dieghernan.github.io/",
-  "image": "https://dieghernan.github.io/assets/img/site/avatar.png",
-  "homeLocation": {
-    "@type": "Place",
-    "name": "Madrid, Spain"
-  },
-  "sameAs": [
-    "https://dieghernan.github.io/",
-    "https://github.com/dieghernan",
-    "https://orcid.org/0000-0001-8457-4658",
-    "https://fosstodon.org/@dhernangomez",
-    "https://bsky.app/profile/dieghernan.bsky.social",
-    "https://x.com/dhernangomez",
-    "https://stackoverflow.com/users/7877917/dieghernan"
-  ]
-}
-</script>
-
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://dieghernan.github.io/codigospostales/#website",
-        "url": "https://dieghernan.github.io/codigospostales/",
-        "name": "Códigos postales de España",
-        "publisher": {"@id": "https://dieghernan.github.io/codigospostales/#publisher"}
-      }
-    </script>
-
-
-    <title>Mapa interactivo de códigos postales | Códigos postales de España</title>
-    <link rel="canonical" href="https://dieghernan.github.io/codigospostales/visor/mapa/">
-    <!-- Atom feed -->
-    <link href="https://dieghernan.github.io/codigospostales/atom.xml" type="application/atom+xml" rel="alternate" title="Atom feed Códigos postales de España" >
-    <!-- RSS 2.0 feed -->
-    <link href="https://dieghernan.github.io/codigospostales/rss.xml" type="application/rss+xml" rel="alternate" title="RSS 2.0 feed Códigos postales de España" >
-    <link href="https://dieghernan.github.io/codigospostales/feed.json" type="application/feed+json" rel="alternate" title="JSON Feed Códigos postales de España">
-    <!-- Meta tags -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="author" content="dieghernan" >
-    <meta name="copyright" content="dieghernan" >
-    <meta name="description" content="Visor a pantalla completa con filtro por prefijo y búsqueda de direcciones - Visor de áreas postales estimadas, no oficiales, de España. Permite buscar por CP o dirección, filtrar por prefijo y comparar con CartoCiudad. Utiliza el consolidado simplificado y no muestra recintos pendientes de asignación.">
-    <meta name="thumbnail" content="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg" >
-    <meta name="robots" content="index, follow">
-    
-    <!-- OpenGraph -->
-    <meta property="og:title" content="Mapa interactivo de códigos postales | Códigos postales de España" >
-    <meta property="og:site_name" content="Códigos postales de España" >
-    <meta property="og:url" content="https://dieghernan.github.io/codigospostales/visor/mapa/" >
-    
-    
-    <meta property="og:type" content="website" >
-    
-    <meta property="og:description" content="Visor a pantalla completa con filtro por prefijo y búsqueda de direcciones - Visor de áreas postales estimadas, no oficiales, de España. Permite buscar por CP o dirección, filtrar por prefijo y comparar con CartoCiudad. Utiliza el consolidado simplificado y no muestra recintos pendientes de asignación." >
-    
-    
-    
-    
-    
-    
-    
-    
-    <meta property="og:locale" content="es_ES">
-    
-    
-    
-    
-    
-    <meta property="og:image" content="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg" >
-    
-    
-      
-      
-      
-      
-    <meta property="og:image:alt" content="Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto." >
-      
-    
-      
-      
-      
-      
-    <meta property="og:image:width" content="1200" >
-      
-    
-      
-      
-      
-      
-    <meta property="og:image:height" content="630" >
-      
-    
-      
-      
-      
-      
-    <meta property="og:image:type" content="image/jpeg" >
-      
-    
-    
-    <!-- Twitter/X Cards -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:description" content="Visor a pantalla completa con filtro por prefijo y búsqueda de direcciones - Visor de áreas postales estimadas, no oficiales, de España. Permite buscar por CP o dirección, filtrar por prefijo y comparar con CartoCiudad. Utiliza el consolidado simplificado y no muestra recintos pendientes de asignación.">
-    
-    <meta name="twitter:site" content="@dhernangomez" >
-    
-    
-    <meta name="twitter:creator" content="@dhernangomez" >
-    
-
-    <!-- start custom head snippets -->
-
-    <!-- this script is inserted before the css stylesheet -->
-
-    <!-- end custom head snippets -->
-
-
-    <!-- CSS -->
-  
-    <!-- Preconnect with Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <!-- Font Awesome -->
-    
-    
-    
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/css/all.min.css">
-    
-    
-    
-    <link rel="preload" href="/codigospostales/assets/js/chulapa_script.min.js" as="script" >
-    
-    <link rel="preload" href="/codigospostales/assets/fonts/Chulapa/Chulapa-Bold_vmod.otf" as="font" type="font/otf" crossorigin>
-    <!-- Theme css (Bootstrap included) -->
-    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/codigospostales/assets/css/main.css" >
-    <!-- Highlighter -->
-    <link id="csshigh" rel="stylesheet" href="https://dieghernan.github.io/codigospostales/assets/css/highlighter.css" >
-    
-    <!-- Custom css -->
-    <link rel="stylesheet" href="https://dieghernan.github.io/codigospostales/assets/css/custom.css" >
-      
-
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <link rel="preload" href="https://dieghernan.github.io/codigospostales/assets/fonts/chulapa/Chulapa-Bold.woff2" as="font" type="font/woff2"
+          crossorigin>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YJD3C3D1M1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-YJD3C3D1M1');
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-YJD3C3D1M1");
     </script>
-
-
-<script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+          integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&amp;family=Mona+Sans:ital,wght@0,200..900;1,200..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap">
+    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/codigospostales/assets/css/main.css">
+    <link rel="stylesheet" href="https://dieghernan.github.io/codigospostales/assets/css/custom.css">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
 
 <link rel="icon" type="image/svg+xml" href="/codigospostales/assets/img/favicon.svg">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/codigospostales/assets/img/favicon.ico">
@@ -226,7 +93,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/codigospostales/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/codigospostales/manifest.webmanifest">
 
-<meta name="theme-color" content="#ffffff">
 
 
 
@@ -236,6 +102,7 @@
 <link rel="describedby" type="text/plain" title="Información para asistentes de IA" href="https://dieghernan.github.io/codigospostales/llms.txt">
 
 
+<base target="_top">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="/codigospostales/assets/css/visor.css">
 
@@ -244,24 +111,7 @@
 
 <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
 <link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
-
-<!-- Completar Twitter Card con los metadatos resueltos por Chulapa. -->
-<meta name="twitter:title" content="Mapa interactivo de códigos postales | Códigos postales de España">
-
-
-<meta name="twitter:image" content="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg">
-
-
-
-
-
-<meta name="twitter:image:alt" content="Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto.">
-
-
-
-
-</head>
-
+  </head>
 <body class="postal-map-page">
 <script type="application/ld+json">
 {
@@ -310,103 +160,88 @@
 </script>
 
 
-<main class="postal-map-app h-entry">
-  <a class="u-url d-none" href="https://dieghernan.github.io/codigospostales/visor/mapa/">Invisible link to canonical for Microformats</a>
+<a class="visually-hidden-focusable" href="#viewer-content" target="_self">Saltar al contenido</a>
 
-  <span class="p-author h-card d-none" hidden><span class="p-name">dieghernan</span><a class="u-url" href="https://dieghernan.github.io/">dieghernan</a><img class="u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt=""></span>
-  <h1 class="sr-only p-name">Mapa interactivo de códigos postales</h1>
-  <nav class="postal-map-toolbar" aria-label="Navegación del visor">
-    <a href="/codigospostales/visor/" target="_top">Documentación</a>
-    <a href="/codigospostales/#archivos-disponibles" target="_top">Descargas</a>
-    <span>Límites estimados · no oficiales</span>
-  </nav>
-  <details id="viewer-controls" class="viewer-controls" open>
-<summary>Buscar o cambiar prefijo</summary>
-<div class="viewer-controls-content">
-<p class="viewer-onboarding">Selecciona un prefijo o busca un código postal concreto.</p>
-<section class="postal-map-controls" aria-label="Filtro de códigos postales">
-  <div class="prefix-row">
-    <label for="postal-prefix">Prefijo</label>
-    <select id="postal-prefix" class="form-control form-control-sm" disabled aria-label="Prefijo postal"
-      aria-describedby="postal-prefix-help map-status">
-      <option value="08">08 · Barcelona</option>
-    </select>
-    <p id="map-status" role="status" aria-live="polite">Cargando…</p>
-    <button type="button" class="help-toggle" aria-expanded="false" aria-controls="postal-prefix-help" title="Más información">
-      <span aria-hidden="true">?</span>
-      <span class="sr-only">Información sobre el prefijo</span>
-    </button>
-  </div>
-  <p id="postal-prefix-help" class="help-text" hidden>
-    Los nombres son orientativos: se filtra por los dos primeros dígitos del CP, sin recortar por límites provinciales.
-  </p>
-</section>
-
-<section class="postal-search-panel" aria-label="Búsqueda">
-  <div class="search-tabs" role="tablist" aria-label="Tipo de búsqueda">
-    <button type="button" role="tab" id="tab-cp" aria-selected="true" aria-controls="panel-cp" tabindex="0" class="tab active">
-      Código postal
-    </button>
-    <button type="button" role="tab" id="tab-address" aria-selected="false" aria-controls="panel-address" tabindex="-1" class="tab">
-      Dirección
-    </button>
-  </div>
-
-  <div id="panel-cp" role="tabpanel" aria-labelledby="tab-cp" class="tab-panel active">
-    <form id="postal-search" role="search" aria-label="Buscar código postal">
-      <label for="postal-code" class="sr-only">Código postal</label>
-      <input id="postal-code" class="form-control form-control-sm" type="search" inputmode="numeric" pattern="[0-9]{5}"
-        maxlength="5" placeholder="08001" required aria-describedby="postal-code-status">
-      <button type="submit" class="btn btn-primary btn-sm">Ver código postal</button>
-    </form>
-    <p id="postal-code-status" role="status" aria-live="polite"></p>
-  </div>
-
-  <div id="panel-address" role="tabpanel" aria-labelledby="tab-address" class="tab-panel" hidden>
-    <form id="address-search" role="search">
-      <label for="address-query" class="sr-only">Dirección</label>
-      <input id="address-query" class="form-control form-control-sm" name="address" type="search"
-        minlength="3" maxlength="200"
-        placeholder="Calle Mayor 1, Madrid"
-        required aria-describedby="address-help">
-      <button type="submit" class="btn btn-primary btn-sm">Buscar</button>
-      <button type="button" class="help-toggle" aria-expanded="false" aria-controls="address-help" title="Ayuda de búsqueda por dirección">
-        <span aria-hidden="true">?</span>
-        <span class="sr-only">Información sobre la búsqueda por dirección</span>
+<nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Principal">
+  <div class="lg:container">
+    <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/codigospostales/">
+      <span><i class="fas fa-home me-1" aria-hidden="true"></i> Códigos postales</span>
+    </a>
+    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+            data-more-label="Más">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="primary-menu-title"><span><i class="fas fa-home me-1" aria-hidden="true"></i> Códigos postales</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el menú"></button>
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav text-start">
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/codigospostales/#archivos-disponibles"><span>Descargas</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/codigospostales/visor/"><span>Visor</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/codigospostales/ejemplos/"><span>Ejemplos</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://github.com/dieghernan/codigospostales"><span><i class="fab fa-github me-1" aria-hidden="true"></i><span class="md:d-none">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span></span></a>
+          </li>
+        </ul>
+      </div>
+    </dialog>
+    <div class="d-flex align-items-center gap-1 ms-auto">
+      <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Mostrar u ocultar la navegación">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
       </button>
-    </form>
-    <p id="address-help" class="help-text" hidden>
-      Busca una dirección en España con <a href="https://www.cartociudad.es/web/portal/directorio-de-servicios/geoprocesamiento">CartoCiudad (IGN/CNIG)</a>.
-    </p>
-    <p id="address-status" role="status" aria-live="polite"></p>
-    <ul id="address-results" aria-label="Direcciones encontradas" hidden></ul>
+    </div>
   </div>
-</section>
+</nav>
 
-</div>
-</details>
 
-<div class="postal-map-actions">
-  <button class="btn btn-outline-secondary btn-sm" id="share-view" type="button" aria-label="Compartir vista">Compartir<span class="share-label-detail"> vista</span></button>
+<main id="viewer-content" class="postal-map-app h-entry" tabindex="-1">
+  <a class="u-url" href="https://dieghernan.github.io/codigospostales/visor/mapa/" hidden>https://dieghernan.github.io/codigospostales/visor/mapa/</a>
+  
+<span class="p-author h-card" hidden>
+  <span class="p-name">dieghernan</span>
+  <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
+  <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
+  <span class="p-region">Madrid, Spain</span>
+</span>
+  <h1 class="visually-hidden p-name">Mapa interactivo de códigos postales</h1>
+  <div class="postal-map-actions">
+  <section class="postal-map-controls" aria-label="Prefijo postal">
+    <div class="prefix-row">
+      <label for="postal-prefix">Prefijo</label>
+      <select id="postal-prefix" class="form-control form-control-sm" disabled aria-label="Prefijo postal"
+        aria-describedby="postal-prefix-help map-status">
+        <option value="08">08 · Barcelona</option>
+      </select>
+      <p id="map-status" role="status" aria-live="polite">Cargando…</p>
+    </div>
+    <p id="postal-prefix-help" class="help-text">Primeros dos dígitos del CP, no la provincia.</p>
+  </section>
+  <details class="postal-code-browser">
+    <summary>Lista de códigos postales</summary>
+    <form id="browse-codes" class="postal-code-browser-content" aria-label="Explorar códigos del prefijo">
+      <label for="code-filter">Filtrar códigos del prefijo</label>
+      <div class="field-icon">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="code-filter" class="form-control form-control-sm" type="search" inputmode="numeric" maxlength="5"
+          placeholder="Dígitos del CP" autocomplete="off" enterkeyhint="go" aria-describedby="code-list-status">
+      </div>
+      <p id="code-list-status" role="status" aria-live="polite"></p>
+      <ul id="code-list" class="code-grid" aria-label="Códigos disponibles"></ul>
+    </form>
+  </details>
+  <button class="btn-outline theme-secondary btn-sm" id="share-view" type="button" aria-label="Compartir vista" title="Compartir vista"><i class="bi bi-share" aria-hidden="true"></i><span class="share-label"> Compartir<span class="share-label-detail"> vista</span></span></button>
   <span id="share-status" role="status" aria-live="polite"></span>
   <div id="share-panel" hidden>
     <input id="share-url" class="form-control form-control-sm" type="text" readonly hidden aria-label="Enlace a esta vista">
-    <button id="share-close" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Cerrar enlace compartido"><span aria-hidden="true">×</span></button>
+    <button id="share-close" class="sheet-close" type="button" aria-label="Cerrar enlace compartido" title="Cerrar enlace compartido"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </div>
-  <details class="postal-code-browser">
-    <summary>Lista de <span class="code-list-label">códigos postales</span><span class="code-list-label-short" aria-hidden="true">CP</span></summary>
-    <form id="browse-codes" class="postal-code-browser-content" aria-label="Explorar códigos del prefijo">
-      <label for="code-filter">Filtrar códigos del prefijo</label>
-      <input id="code-filter" class="form-control form-control-sm" type="search" inputmode="numeric" maxlength="5" placeholder="Ej.: 080">
-      <label for="code-list">Códigos disponibles</label>
-      <select id="code-list" class="form-control form-control-sm" size="6" aria-describedby="code-list-status"></select>
-      <p id="code-list-status" role="status" aria-live="polite"></p>
-      <button type="submit" class="btn btn-primary btn-sm">Ver área</button>
-    </form>
-  </details>
-
   <details class="postal-legend">
-    <summary><span class="legend-key" aria-hidden="true"></span>Leyenda</summary>
+    <summary><i class="bi bi-info-circle" aria-hidden="true"></i> Información</summary>
     <div class="postal-legend-content" role="region" aria-labelledby="legend-heading">
       <div class="legend-heading-row">
         <h2 id="legend-heading">Leyenda del mapa</h2>
@@ -415,7 +250,7 @@
       <p><span class="legend-estimated" aria-hidden="true"></span> Áreas estimadas del proyecto</p>
       <p><span class="legend-selected" aria-hidden="true"></span> CP seleccionado</p>
       <p>CartoCiudad: capa de referencia de CP, visible desde el zoom 11 si está activada en Capas.</p>
-      <p>Los recintos pendientes no se muestran. Comparar capas no valida la estimación como límite oficial.</p>
+      <p>Las áreas son estimadas y no representan límites postales oficiales. El visor no muestra los recintos pendientes.</p>
       <p>Método: <a href="https://www.uv.es/goerlich/Ivie/CodPost.html">Goerlich (2022)</a>.</p>
     </div>
   </details>
@@ -425,14 +260,50 @@
   aria-label="Mapa de códigos postales" tabindex="0" aria-busy="true"
   data-source="/codigospostales/assets/data/"></div>
 <div id="map-loading" class="map-loading" role="status" aria-live="polite">
-  <span class="map-spinner" aria-hidden="true"></span>
+  <span class="spinner-border map-spinner" aria-hidden="true"></span>
   <span id="map-loading-text">Preparando mapa…</span>
 </div>
 <div id="map-background-status" class="map-background-status" role="status" aria-live="polite" hidden>
-  <span class="map-spinner" aria-hidden="true"></span>
+  <span class="spinner-border map-spinner" aria-hidden="true"></span>
   <span id="map-background-text"></span>
 </div>
+<dialog id="postal-mobile-tools" aria-labelledby="postal-tools-title">
+  <header class="sheet-header">
+    <h2 id="postal-tools-title"></h2>
+    <button class="sheet-close" type="button" aria-label="Cerrar panel" title="Cerrar panel" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  </header>
+  <div data-postal-panel="explore" hidden></div>
+  <div data-postal-panel="info" hidden></div>
+</dialog>
+<p id="postal-code-status" class="visually-hidden" role="status" aria-live="polite"></p>
 </section>
+
+<nav class="postal-tool-bar" aria-label="Herramientas del visor" hidden>
+  <button id="address-open" class="btn-text theme-primary" type="button" aria-controls="address-panel" aria-expanded="false">
+    <i class="bi bi-search" aria-hidden="true"></i> Buscar
+  </button>
+  <button class="btn-text theme-primary" type="button" data-postal-tool="explore" aria-controls="postal-mobile-tools" aria-expanded="false">
+    <i class="bi bi-list-ul" aria-hidden="true"></i> Explorar
+  </button>
+  <button class="btn-text theme-primary" type="button" data-postal-tool="info" aria-controls="postal-mobile-tools" aria-expanded="false">
+    <i class="bi bi-info-circle" aria-hidden="true"></i> Información
+  </button>
+</nav>
+
+<template id="postal-address-control">
+  <section id="address-panel" class="address-panel" aria-label="Buscar código postal o dirección">
+    <form id="address-search" class="address-field" role="search" aria-label="Buscar código postal o dirección">
+      <button class="btn-icon theme-primary" type="submit" aria-label="Buscar" title="Buscar"><i class="bi bi-search" aria-hidden="true"></i></button>
+      <label for="address-query" class="visually-hidden">Código postal o dirección</label>
+      <input id="address-query" class="form-control form-control-sm" type="search" placeholder="CP o dirección"
+        minlength="3" maxlength="200" autocomplete="off" enterkeyhint="search" required>
+      <button class="btn-icon theme-secondary" id="address-close" type="button" aria-label="Cerrar búsqueda" title="Cerrar búsqueda"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </form>
+    <p id="address-status" role="status" aria-live="polite"></p>
+    <ul id="address-results" aria-label="Direcciones encontradas" hidden></ul>
+    <p class="address-source">Geocodificación: <a href="https://www.cartociudad.es/">CartoCiudad (IGN/CNIG)</a></p>
+  </section>
+</template>
 
 <noscript>
   <p>Activa JavaScript para utilizar el visor.</p>
@@ -442,8 +313,12 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@v1.4.0/dist/leaflet-providersESP.min.js"></script>
+<script src="/codigospostales/assets/js/address-search.js"></script>
 <script src="/codigospostales/assets/js/visor.js"></script>
 
 
+<script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/navbar.js"></script>
 </body>
 </html>

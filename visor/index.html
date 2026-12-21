@@ -1,153 +1,99 @@
 <!doctype html>
-<html lang="es-ES">
-<head>
-    <meta charset="utf-8">
-    <!-- Chulapa Jekyll Theme - v2.3.1.dev -->
+<html lang="es-ES" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
     <!-- MIT License -->
-    <!-- Docs: https://dieghernan.github.io/chulapa -->
-    <!-- Repo: https://github.com/dieghernan/chulapa -->
-    <!-- Page build 2026-12-11 -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-21 -->
     <!-- Jekyll Version 4.4.1 -->
-    <!-- Google structured data -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mapa de códigos postales de España · Códigos postales de España</title>
+    <link rel="canonical" href="https://dieghernan.github.io/codigospostales/visor/">
+    <meta property="og:url" content="https://dieghernan.github.io/codigospostales/visor/">
+    <meta name="description" content="Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.">
+    <meta property="og:description" content="Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.">
+    <meta property="og:title" content="Mapa de códigos postales de España · Códigos postales de España">
+    <meta property="og:site_name" content="Códigos postales de España">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:image" content="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg">
+    <meta property="og:image:alt" content="Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dhernangomez">
+    <meta name="twitter:creator" content="@dhernangomez">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/codigospostales/atom.xml" title="Feed Atom">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/codigospostales/rss.xml" title="Feed RSS">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/codigospostales/feed.json" title="Feed JSON">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://dieghernan.github.io/codigospostales/visor/",
-        "isPartOf": {"@id": "https://dieghernan.github.io/codigospostales/#website"},
-        "breadcrumb": {"@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb"},
-        "name": "Mapa de códigos postales de España",
-        "description": "Busca un código postal o una dirección y explora las áreas estimadas - Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.",
-        "inLanguage": "es-ES",
-        "headline": "Mapa de códigos postales de España",
-        "image": "https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg",
-        "author": {"@id": "https://dieghernan.github.io/codigospostales/#author"},
-        "publisher": {
-          "@type": "Person",
-          "@id": "https://dieghernan.github.io/codigospostales/#publisher",
-          "name": "dieghernan",
-          "url": "https://dieghernan.github.io/",
-          "image": "https://dieghernan.github.io/assets/img/site/avatar.png"
-        }
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb",
-        "itemListElement": [{
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb-1",
-            "position": 1,
-            "name": "Códigos postales",
-            "item": "https://dieghernan.github.io/codigospostales/"
-          },{
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb-2",
-            "position": 2,
-            "item": "https://dieghernan.github.io/codigospostales/visor/",
-            "name": "Mapa de códigos postales de España"
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/codigospostales/visor/",
+            "url": "https://dieghernan.github.io/codigospostales/visor/",
+            "isPartOf": { "@id": "https://dieghernan.github.io/codigospostales/#website" },
+            "inLanguage": "es-ES",
+            "name": "Mapa de códigos postales de España",
+            "description": "Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb-1",
+                "position": 1,
+                "name": "Códigos postales",
+                "item": "https://dieghernan.github.io/codigospostales/"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb-2",
+                "position": 2,
+                "name": "Mapa de códigos postales de España"
+              }
+            ]
           }
         ]
       }
     </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://dieghernan.github.io/codigospostales/#author",
-  "name": "dieghernan",
-  "url": "https://dieghernan.github.io/",
-  "image": "https://dieghernan.github.io/assets/img/site/avatar.png",
-  "homeLocation": {
-    "@type": "Place",
-    "name": "Madrid, Spain"
-  },
-  "sameAs": [
-    "https://dieghernan.github.io/",
-    "https://github.com/dieghernan",
-    "https://orcid.org/0000-0001-8457-4658",
-    "https://fosstodon.org/@dhernangomez",
-    "https://bsky.app/profile/dieghernan.bsky.social",
-    "https://x.com/dhernangomez",
-    "https://stackoverflow.com/users/7877917/dieghernan"
-  ]
-}
-</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://dieghernan.github.io/codigospostales/#website",
-        "url": "https://dieghernan.github.io/codigospostales/",
-        "name": "Códigos postales de España",
-        "publisher": {"@id": "https://dieghernan.github.io/codigospostales/#publisher"}
-      }
-    </script>
-    <title>Mapa de códigos postales de España | Códigos postales de España</title>
-    <link rel="canonical" href="https://dieghernan.github.io/codigospostales/visor/">
-    <!-- Atom feed -->
-    <link href="https://dieghernan.github.io/codigospostales/atom.xml" type="application/atom+xml" rel="alternate" title="Atom feed Códigos postales de España" >
-    <!-- RSS 2.0 feed -->
-    <link href="https://dieghernan.github.io/codigospostales/rss.xml" type="application/rss+xml" rel="alternate" title="RSS 2.0 feed Códigos postales de España" >
-    <link href="https://dieghernan.github.io/codigospostales/feed.json" type="application/feed+json" rel="alternate" title="JSON Feed Códigos postales de España">
-    <!-- Meta tags -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="author" content="dieghernan" >
-    <meta name="copyright" content="dieghernan" >
-    <meta name="description" content="Busca un código postal o una dirección y explora las áreas estimadas - Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.">
-    <meta name="thumbnail" content="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg" >
-    <meta name="robots" content="index, follow">
-    <!-- OpenGraph -->
-    <meta property="og:title" content="Mapa de códigos postales de España | Códigos postales de España" >
-    <meta property="og:site_name" content="Códigos postales de España" >
-    <meta property="og:url" content="https://dieghernan.github.io/codigospostales/visor/" >
-    <meta property="og:type" content="website" >
-    <meta property="og:description" content="Busca un código postal o una dirección y explora las áreas estimadas - Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad." >
-    <meta property="og:locale" content="es_ES">
-    <meta property="og:image" content="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg" >
-    <meta property="og:image:alt" content="Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto." >
-    <meta property="og:image:width" content="1200" >
-    <meta property="og:image:height" content="630" >
-    <meta property="og:image:type" content="image/jpeg" >
-    <!-- Twitter/X Cards -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:description" content="Busca un código postal o una dirección y explora las áreas estimadas - Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.">
-    <meta name="twitter:site" content="@dhernangomez" >
-    <meta name="twitter:creator" content="@dhernangomez" >
-    <!-- start custom head snippets -->
-    <!-- this script is inserted before the css stylesheet -->
-    <!-- end custom head snippets -->
-    <!-- CSS -->
-    <!-- Preconnect with Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/css/all.min.css">
-    <link rel="preload" href="/codigospostales/assets/js/chulapa_script.min.js" as="script" >
-    <link rel="preload" href="/codigospostales/assets/fonts/Chulapa/Chulapa-Bold_vmod.otf" as="font" type="font/otf" crossorigin>
-    <!-- Theme css (Bootstrap included) -->
-    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/codigospostales/assets/css/main.css" >
-    <!-- Highlighter -->
-    <link id="csshigh" rel="stylesheet" href="https://dieghernan.github.io/codigospostales/assets/css/highlighter.css" >
-    <!-- Custom css -->
-    <link rel="stylesheet" href="https://dieghernan.github.io/codigospostales/assets/css/custom.css" >
-    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <link rel="preload" href="https://dieghernan.github.io/codigospostales/assets/fonts/chulapa/Chulapa-Bold.woff2" as="font" type="font/woff2"
+          crossorigin>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YJD3C3D1M1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-YJD3C3D1M1');
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-YJD3C3D1M1");
     </script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+          integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&amp;family=Mona+Sans:ital,wght@0,200..900;1,200..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap">
+    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/codigospostales/assets/css/main.css">
+    <link rel="stylesheet" href="https://dieghernan.github.io/codigospostales/assets/css/custom.css">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
+
 <link rel="icon" type="image/svg+xml" href="/codigospostales/assets/img/favicon.svg">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/codigospostales/assets/img/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/codigospostales/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/codigospostales/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/codigospostales/manifest.webmanifest">
-<meta name="theme-color" content="#ffffff">
+
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -159,184 +105,210 @@
   "url": "https://dieghernan.github.io/codigospostales/visor/",
   "about": {"@id": "https://dieghernan.github.io/codigospostales/#dataset"},
   "softwareHelp": "https://dieghernan.github.io/codigospostales/visor/",
+  
   "isBasedOn": {"@type":"SoftwareSourceCode","codeRepository":"https://github.com/dieghernan/codigospostales","programmingLanguage":"JavaScript"},
+  
   "applicationCategory": "ReferenceApplication",
+  
   "operatingSystem": "Any",
+  
   "browserRequirements": "Requiere JavaScript y un navegador web compatible con Leaflet.",
+  
   "inLanguage": "es",
+  
   "isAccessibleForFree": true,
+  
   "offers": {"@type":"Offer","price":0,"priceCurrency":"EUR"},
+  
   "author": {
     "@id": "https://dieghernan.github.io/codigospostales/#author",
+    
     "@type": "Person",
+    
     "name": "Diego Hernangómez",
+    
     "url": "https://dieghernan.github.io/",
+    
     "sameAs": "https://orcid.org/0000-0001-8457-4658"
+    
   }
 }
+
 </script>
 <script type="application/ld+json">
 {"name":"Áreas postales estimadas de España","description":"Áreas estimadas de códigos postales de España, obtenidas de direcciones abiertas de CartoCiudad y recintos administrativos mediante teselación de Voronoi, recorte y disolución por código postal. Se distribuyen dos GeoPackage en EPSG:25830: uno completo para análisis y otro simplificado para visualización, con las capas codigos_postales y pendientes. No son límites postales oficiales ni garantizan incluir todos los códigos de las fuentes; conservan recintos sin asignación. Las fechas de generación corresponden a los archivos, no a la actualización de las direcciones originales.","sameAs":"https://doi.org/10.5281/zenodo.23698418","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.23698418"},"license":"https://creativecommons.org/licenses/by/4.0/","isBasedOn":["https://www.cartociudad.es/web/portal/","https://doi.org/10.5281/zenodo.15345101"],"measurementTechnique":"Teselación de Voronoi de direcciones de CartoCiudad, recorte a recintos administrativos y disolución por código postal.","citation":[{"@type":"CreativeWork","name":"Elaboración de un mapa de códigos postales de España con recursos libres","author":{"@type":"Person","name":"Francisco José Goerlich","sameAs":"https://orcid.org/0000-0003-1626-525X"},"datePublished":"2022","identifier":"https://doi.org/10.12842/WPIVIE_0322"},{"@type":"CreativeWork","name":"Base de datos histórica de contornos municipales de España –LAU2boundaries4Spain–","author":[{"@type":"Person","name":"Francisco José Goerlich","sameAs":"https://orcid.org/0000-0003-1626-525X"},{"@type":"Person","name":"Pedro Pérez Vázquez","sameAs":"https://orcid.org/0000-0001-9375-6330"}],"datePublished":"2025-05-05","identifier":"https://doi.org/10.5281/zenodo.15345101","url":"https://doi.org/10.5281/zenodo.15345101","license":"https://creativecommons.org/licenses/by/4.0/","description":"Fuente de los recintos administrativos: capas Municipios2024, Condominios y Provincias de LAU2boundaries4Spain.gpkg, utilizadas para recortar las áreas postales estimadas."}],"spatialCoverage":{"@type":"Place","name":"España: cobertura estimada, con recintos pendientes de asignación","geo":{"@type":"GeoShape","box":"-18.16 27.63 4.32 43.8"}},"isAccessibleForFree":true,"keywords":["códigos postales","España","GeoPackage","SIG","CartoCiudad","áreas estimadas"],"@context":{"@language":"es","@vocab":"https://schema.org/","arrayShape":"cr:arrayShape","citeAs":"cr:citeAs","column":"cr:column","conformsTo":"dct:conformsTo","containedIn":"cr:containedIn","cr":"http://mlcommons.org/croissant/","rai":"http://mlcommons.org/croissant/RAI/","data":{"@id":"cr:data","@type":"@json"},"dataType":{"@id":"cr:dataType","@type":"@vocab"},"dct":"http://purl.org/dc/terms/","description":"sc:description","equivalentProperty":"cr:equivalentProperty","examples":{"@id":"cr:examples","@type":"@json"},"extract":"cr:extract","field":"cr:field","fileProperty":"cr:fileProperty","fileObject":"cr:fileObject","fileSet":"cr:fileSet","format":"cr:format","includes":"cr:includes","isArray":"cr:isArray","isLiveDataset":"cr:isLiveDataset","jsonPath":"cr:jsonPath","key":"cr:key","md5":"cr:md5","name":"sc:name","parentField":"cr:parentField","path":"cr:path","recordSet":"cr:recordSet","references":"cr:references","regex":"cr:regex","repeated":"cr:repeated","replace":"cr:replace","samplingRate":"cr:samplingRate","sc":"https://schema.org/","separator":"cr:separator","source":"cr:source","subField":"cr:subField","transform":"cr:transform","geocr":"http://mlcommons.org/croissant/geo/"},"@type":"Dataset","@id":"https://dieghernan.github.io/codigospostales/#dataset","url":"https://dieghernan.github.io/codigospostales/","creator":{"@type":"Person","name":"Diego Hernangómez","url":"https://dieghernan.github.io/","sameAs":"https://orcid.org/0000-0001-8457-4658"},"datePublished":"2026-10-27","dateModified":"2026-10-27","version":"1.0.0","citeAs":"Hernangómez, D. (2026). Códigos postales de España (1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23698418","conformsTo":["http://mlcommons.org/croissant/1.1","http://mlcommons.org/croissant/geo/1.0"],"geocr:coordinateReferenceSystem":"EPSG:25830","distribution":[{"@type":["cr:FileObject","sc:DataDownload"],"@id":"full-gpkg","name":"Consolidado completo","encodingFormat":"application/geopackage+sqlite3","contentUrl":"https://media.githubusercontent.com/media/dieghernan/codigospostales/main/data/codigos_postales.gpkg","contentSize":"86499328 bytes","sha256":"c13c8637bddda996ae3f155dcb66bde2333c7626bb65f0cece5c04abec51812b","dateModified":"2026-10-27","version":"1.0.0"},{"@type":["cr:FileObject","sc:DataDownload"],"@id":"simplified-gpkg","name":"Consolidado simplificado","encodingFormat":"application/geopackage+sqlite3","contentUrl":"https://media.githubusercontent.com/media/dieghernan/codigospostales/main/data/codigos_postales_simplificado.gpkg","contentSize":"31076352 bytes","sha256":"fd7fdc1c8575944508410251f3c90d362c61c09a9bf3425cfebff537d25567fc","dateModified":"2026-10-27","version":"1.0.0"},{"@type":["cr:FileObject","sc:DataDownload"],"@id":"full-codigos_postales-json","name":"Consolidado completo: codigos_postales (JSON/WKT, gzip)","description":"JSON comprimido con gzip; geometrías WKT en EPSG:25830 sin modificar coordenadas.","contentUrl":"https://dieghernan.github.io/codigospostales/assets/croissant/17639b4900aeae8f38d6461dca7c97f9b89a67661ef8d3560485073e952a4c3d/records.json.gz","encodingFormat":"application/json","contentSize":"69707347 bytes","sha256":"17639b4900aeae8f38d6461dca7c97f9b89a67661ef8d3560485073e952a4c3d","dateModified":"2026-10-27","version":"1.0.0"},{"@type":["cr:FileObject","sc:DataDownload"],"@id":"full-pendientes-json","name":"Consolidado completo: pendientes (JSON/WKT, gzip)","description":"JSON comprimido con gzip; geometrías WKT en EPSG:25830 sin modificar coordenadas.","contentUrl":"https://dieghernan.github.io/codigospostales/assets/croissant/24d7ca0f98e1365904e9dc49f8d03fecd161efc1a285dc827a7662c5e8b3688e/records.json.gz","encodingFormat":"application/json","contentSize":"1440218 bytes","sha256":"24d7ca0f98e1365904e9dc49f8d03fecd161efc1a285dc827a7662c5e8b3688e","dateModified":"2026-10-27","version":"1.0.0"},{"@type":["cr:FileObject","sc:DataDownload"],"@id":"simplified-codigos_postales-json","name":"Consolidado simplificado: codigos_postales (JSON/WKT, gzip)","description":"JSON comprimido con gzip; geometrías WKT en EPSG:25830 sin modificar coordenadas.","contentUrl":"https://dieghernan.github.io/codigospostales/assets/croissant/bf31b38c64d50c7d10147e327975568f8722767e2d5ccd461f7fe8085c9f2bfd/records.json.gz","encodingFormat":"application/json","contentSize":"18814712 bytes","sha256":"bf31b38c64d50c7d10147e327975568f8722767e2d5ccd461f7fe8085c9f2bfd","dateModified":"2026-10-27","version":"1.0.0"},{"@type":["cr:FileObject","sc:DataDownload"],"@id":"simplified-pendientes-json","name":"Consolidado simplificado: pendientes (JSON/WKT, gzip)","description":"JSON comprimido con gzip; geometrías WKT en EPSG:25830 sin modificar coordenadas.","contentUrl":"https://dieghernan.github.io/codigospostales/assets/croissant/038ccc98e3360f332ed70a29e21df074843c0145713e154f28b5bae294da291a/records.json.gz","encodingFormat":"application/json","contentSize":"409134 bytes","sha256":"038ccc98e3360f332ed70a29e21df074843c0145713e154f28b5bae294da291a","dateModified":"2026-10-27","version":"1.0.0"}],"recordSet":[{"@type":"cr:RecordSet","@id":"full-codigos_postales","name":"full-codigos_postales","description":"Consolidado completo: áreas con código postal estimado. Las fechas del descriptor corresponden a la publicación o generación del producto, no a la vigencia de las direcciones. Se mantienen todos los valores del GeoPackage; no se completan valores ausentes.","key":{"@id":"full-codigos_postales/fid"},"field":[{"@type":"cr:Field","@id":"full-codigos_postales/fid","name":"fid","description":"Identificador entero de la entidad en esta capa y producto del GeoPackage. Es único dentro del conjunto de registros, no un identificador postal ni una clave persistente entre versiones.","dataType":"sc:Integer","source":{"fileObject":{"@id":"full-codigos_postales-json"},"extract":{"jsonPath":"$[*].fid"}}},{"@type":"cr:Field","@id":"full-codigos_postales/COD_POSTAL","name":"COD_POSTAL","description":"Código postal asignado al área estimada: texto de cinco caracteres, incluidos ceros iniciales. No identifica una delimitación postal oficial; las áreas sin asignación se publican en pendientes.","dataType":"sc:Text","source":{"fileObject":{"@id":"full-codigos_postales-json"},"extract":{"jsonPath":"$[*].COD_POSTAL"}}},{"@type":"cr:Field","@id":"full-codigos_postales/geometry_wkt","name":"geometry_wkt","description":"Geometría MultiPolygon en WKT; coordenadas este/norte en metros, EPSG:25830, sin reproyección ni redondeo. El WKT no incorpora el CRS. La versión simplificada conserva la geometría de su propio GeoPackage, sin simplificación adicional.","dataType":"sc:Text","source":{"fileObject":{"@id":"full-codigos_postales-json"},"extract":{"jsonPath":"$[*].geometry_wkt"}}}]},{"@type":"cr:RecordSet","@id":"full-pendientes","name":"full-pendientes","description":"Consolidado completo: recintos sin código postal asignado; se omite COD_POSTAL, que es nulo en toda esta capa.","key":{"@id":"full-pendientes/fid"},"field":[{"@type":"cr:Field","@id":"full-pendientes/fid","name":"fid","description":"Identificador entero de la entidad en esta capa y producto del GeoPackage. Es único dentro del conjunto de registros, no un identificador postal ni una clave persistente entre versiones.","dataType":"sc:Integer","source":{"fileObject":{"@id":"full-pendientes-json"},"extract":{"jsonPath":"$[*].fid"}}},{"@type":"cr:Field","@id":"full-pendientes/CodProv","name":"CodProv","description":"Código provincial del recinto administrativo, conservado como texto con sus ceros iniciales; no es el prefijo del código postal.","dataType":"sc:Text","source":{"fileObject":{"@id":"full-pendientes-json"},"extract":{"jsonPath":"$[*].CodProv"}}},{"@type":"cr:Field","@id":"full-pendientes/CodMuni","name":"CodMuni","description":"Código municipal del recinto administrativo, conservado como texto con sus ceros iniciales; no es un identificador del fragmento pendiente.","dataType":"sc:Text","source":{"fileObject":{"@id":"full-pendientes-json"},"extract":{"jsonPath":"$[*].CodMuni"}}},{"@type":"cr:Field","@id":"full-pendientes/Municipio","name":"Municipio","description":"Nombre del municipio del recinto pendiente de asignación.","dataType":"sc:Text","source":{"fileObject":{"@id":"full-pendientes-json"},"extract":{"jsonPath":"$[*].Municipio"}}},{"@type":"cr:Field","@id":"full-pendientes/AREA_M2","name":"AREA_M2","description":"Superficie del recinto pendiente en metros cuadrados (m²), tal como figura en AREA_M2 del GeoPackage. No se recalcula a partir de la geometría simplificada.","dataType":"sc:Float","source":{"fileObject":{"@id":"full-pendientes-json"},"extract":{"jsonPath":"$[*].AREA_M2"}}},{"@type":"cr:Field","@id":"full-pendientes/PROVINCIA","name":"PROVINCIA","description":"Código provincial presente en el campo PROVINCIA del GeoPackage.","dataType":"sc:Text","source":{"fileObject":{"@id":"full-pendientes-json"},"extract":{"jsonPath":"$[*].PROVINCIA"}}},{"@type":"cr:Field","@id":"full-pendientes/geometry_wkt","name":"geometry_wkt","description":"Geometría MultiPolygon en WKT; coordenadas este/norte en metros, EPSG:25830, sin reproyección ni redondeo. El WKT no incorpora el CRS. La versión simplificada conserva la geometría de su propio GeoPackage, sin simplificación adicional.","dataType":"sc:Text","source":{"fileObject":{"@id":"full-pendientes-json"},"extract":{"jsonPath":"$[*].geometry_wkt"}}}]},{"@type":"cr:RecordSet","@id":"simplified-codigos_postales","name":"simplified-codigos_postales","description":"Consolidado simplificado: áreas con código postal estimado. Las fechas del descriptor corresponden a la publicación o generación del producto, no a la vigencia de las direcciones. Se mantienen todos los valores del GeoPackage; no se completan valores ausentes.","key":{"@id":"simplified-codigos_postales/fid"},"field":[{"@type":"cr:Field","@id":"simplified-codigos_postales/fid","name":"fid","description":"Identificador entero de la entidad en esta capa y producto del GeoPackage. Es único dentro del conjunto de registros, no un identificador postal ni una clave persistente entre versiones.","dataType":"sc:Integer","source":{"fileObject":{"@id":"simplified-codigos_postales-json"},"extract":{"jsonPath":"$[*].fid"}}},{"@type":"cr:Field","@id":"simplified-codigos_postales/COD_POSTAL","name":"COD_POSTAL","description":"Código postal asignado al área estimada: texto de cinco caracteres, incluidos ceros iniciales. No identifica una delimitación postal oficial; las áreas sin asignación se publican en pendientes.","dataType":"sc:Text","source":{"fileObject":{"@id":"simplified-codigos_postales-json"},"extract":{"jsonPath":"$[*].COD_POSTAL"}}},{"@type":"cr:Field","@id":"simplified-codigos_postales/geometry_wkt","name":"geometry_wkt","description":"Geometría MultiPolygon en WKT; coordenadas este/norte en metros, EPSG:25830, sin reproyección ni redondeo. El WKT no incorpora el CRS. La versión simplificada conserva la geometría de su propio GeoPackage, sin simplificación adicional.","dataType":"sc:Text","source":{"fileObject":{"@id":"simplified-codigos_postales-json"},"extract":{"jsonPath":"$[*].geometry_wkt"}}}]},{"@type":"cr:RecordSet","@id":"simplified-pendientes","name":"simplified-pendientes","description":"Consolidado simplificado: recintos sin código postal asignado; se omite COD_POSTAL, que es nulo en toda esta capa.","key":{"@id":"simplified-pendientes/fid"},"field":[{"@type":"cr:Field","@id":"simplified-pendientes/fid","name":"fid","description":"Identificador entero de la entidad en esta capa y producto del GeoPackage. Es único dentro del conjunto de registros, no un identificador postal ni una clave persistente entre versiones.","dataType":"sc:Integer","source":{"fileObject":{"@id":"simplified-pendientes-json"},"extract":{"jsonPath":"$[*].fid"}}},{"@type":"cr:Field","@id":"simplified-pendientes/CodProv","name":"CodProv","description":"Código provincial del recinto administrativo, conservado como texto con sus ceros iniciales; no es el prefijo del código postal.","dataType":"sc:Text","source":{"fileObject":{"@id":"simplified-pendientes-json"},"extract":{"jsonPath":"$[*].CodProv"}}},{"@type":"cr:Field","@id":"simplified-pendientes/CodMuni","name":"CodMuni","description":"Código municipal del recinto administrativo, conservado como texto con sus ceros iniciales; no es un identificador del fragmento pendiente.","dataType":"sc:Text","source":{"fileObject":{"@id":"simplified-pendientes-json"},"extract":{"jsonPath":"$[*].CodMuni"}}},{"@type":"cr:Field","@id":"simplified-pendientes/Municipio","name":"Municipio","description":"Nombre del municipio del recinto pendiente de asignación.","dataType":"sc:Text","source":{"fileObject":{"@id":"simplified-pendientes-json"},"extract":{"jsonPath":"$[*].Municipio"}}},{"@type":"cr:Field","@id":"simplified-pendientes/AREA_M2","name":"AREA_M2","description":"Superficie del recinto pendiente en metros cuadrados (m²), tal como figura en AREA_M2 del GeoPackage. No se recalcula a partir de la geometría simplificada.","dataType":"sc:Float","source":{"fileObject":{"@id":"simplified-pendientes-json"},"extract":{"jsonPath":"$[*].AREA_M2"}}},{"@type":"cr:Field","@id":"simplified-pendientes/PROVINCIA","name":"PROVINCIA","description":"Código provincial presente en el campo PROVINCIA del GeoPackage.","dataType":"sc:Text","source":{"fileObject":{"@id":"simplified-pendientes-json"},"extract":{"jsonPath":"$[*].PROVINCIA"}}},{"@type":"cr:Field","@id":"simplified-pendientes/geometry_wkt","name":"geometry_wkt","description":"Geometría MultiPolygon en WKT; coordenadas este/norte en metros, EPSG:25830, sin reproyección ni redondeo. El WKT no incorpora el CRS. La versión simplificada conserva la geometría de su propio GeoPackage, sin simplificación adicional.","dataType":"sc:Text","source":{"fileObject":{"@id":"simplified-pendientes-json"},"extract":{"jsonPath":"$[*].geometry_wkt"}}}]}]}
+
 </script>
+
+
+
+
 <link rel="alternate" type="application/ld+json" title="Croissant metadata" href="https://dieghernan.github.io/codigospostales/croissant.json">
+
+
 <meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
+
 <link rel="author" href="https://dieghernan.github.io/">
 <link rel="describedby" type="text/plain" title="Información para asistentes de IA" href="https://dieghernan.github.io/codigospostales/llms.txt">
+
+
+
+
 <link rel="stylesheet" href="/codigospostales/assets/css/visor.css">
+
+
 <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
 <link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
-<!-- Completar Twitter Card con los metadatos resueltos por Chulapa. -->
-<meta name="twitter:title" content="Mapa de códigos postales de España | Códigos postales de España">
-<meta name="twitter:image" content="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg">
-<meta name="twitter:image:alt" content="Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto.">
-</head>
-<body class="d-flex flex-column" id="body">
-	<a class="sr-only sr-only-focusable chulapa-skip-link" href="#chulapa-content">Skip to content</a>
-	<nav class="navbar navbar-expand-md sticky-top navbar-chulapa" aria-label="primary-navigation">
-	<div class="container-fluid mx-md-2">
-			<a class="navbar-brand font-weight-bold" href="https://dieghernan.github.io/codigospostales/"><i class="fas fa-home mr-1" aria-hidden="true"></i> Códigos postales</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
-			<div class="collapse navbar-collapse" id="navbarToggler">
-				<ul class="navbar-nav ml-auto"><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/codigospostales/#archivos-disponibles">Descargas</a>
-					</li><li class="nav-item">
-						<a class="nav-link  active font-weight-bold" href="https://dieghernan.github.io/codigospostales/visor/" aria-current="page">Visor<span class="sr-only">(current)</span></a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/codigospostales/ejemplos/">Ejemplos</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://github.com/dieghernan/codigospostales"><i class="fab fa-github mr-1" aria-hidden="true"></i><span class="d-md-none">GitHub</span><span class="sr-only">GitHub repo of this project</span></a>
-					</li>
-			</ul>
-			</div></div>
-</nav>
-			<div id="chulapa-content" tabindex="-1"></div><div class="h-entry d-flex flex-column flex-fill">
-    <a class="u-url d-none" href="https://dieghernan.github.io/codigospostales/visor/">Invisible link to canonical for Microformats</a>
-    <img class="u-photo u-featured d-none" src="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg" alt="Códigos postales de España. Mapa de las áreas postales estimadas con prefijo 28 a partir de los datos del proyecto.">
-	<main class="d-flex flex-column flex-fill">
-	<header class="text-center header-chulapa"><div class="container-lg mt-2">
-       <div class="row">
-           <div class="col-lg-8 offset-lg-2">
-           <h1 class="p-name">Mapa de códigos postales de España</h1><p class="lead chulapa-subtitle p-summary">Busca un código postal o una dirección y explora las áreas estimadas</p>
-           <hr class="mb-0">
-			</div>
-		</div>
-	</div>
-</header>
-	<div class="container-lg pb-3 flex-fill">
-		<div class="row pt-2">
-			<div class="col-lg-2 mt-lg-3 small"><span class="p-author h-card d-none" hidden><span class="p-name">dieghernan</span><a class="u-url" href="https://dieghernan.github.io/">dieghernan</a><img class="u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt=""></span></div>
-			<article id="maincontent" class="col-lg-8 mt-3">
-			<div class="e-content"><p><strong>Áreas estimadas, no oficiales.</strong> El mapa utiliza el consolidado simplificado
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Saltar al contenido</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Principal">
+        <div class="lg:container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/codigospostales/">
+            <span><i class="fas fa-home me-1" aria-hidden="true"></i> Códigos postales</span>
+          </a>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="Más">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><i class="fas fa-home me-1" aria-hidden="true"></i> Códigos postales</span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el menú"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/codigospostales/#archivos-disponibles"><span>Descargas</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active fw-bold" href="https://dieghernan.github.io/codigospostales/visor/" aria-current="page"><span>Visor</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/codigospostales/ejemplos/"><span>Ejemplos</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/dieghernan/codigospostales"><span><i class="fab fa-github me-1" aria-hidden="true"></i><span class="md:d-none">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span></span></a>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+          <div class="d-flex align-items-center gap-1 ms-auto">
+            <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Mostrar u ocultar la navegación">
+              <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="h-entry" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/codigospostales/visor/" hidden>https://dieghernan.github.io/codigospostales/visor/</a>
+      <data class="u-photo u-featured" value="https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg" hidden></data>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
+        <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
+        <span class="p-region">Madrid, Spain</span>
+      </span>
+      <header class="chulapa-header text-center">
+        <div class="lg:container pt-7">
+          <div class="row justify-content-center">
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Mapa de códigos postales de España</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Busca un código postal o una dirección y explora las áreas estimadas</p>
+              <hr class="mb-0">
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="lg:container">
+        <div class="row justify-content-center">
+          <article class="lg:col-8 py-5">
+            <div class="e-content">
+              <p><strong>Áreas estimadas, no oficiales.</strong> El mapa utiliza el consolidado simplificado
 y no muestra los recintos pendientes de asignación.</p>
-<p><a class="btn btn-primary" href="/codigospostales/visor/mapa/">Abrir el mapa a toda ventana</a></p>
+
+<p><a class="btn-solid theme-primary" href="/codigospostales/visor/mapa/">Abrir el mapa a toda ventana</a></p>
 <iframe class="postal-map-frame" src="/codigospostales/visor/mapa/" title="Mapa interactivo de códigos postales de España" allow="geolocation" allowfullscreen=""></iframe>
+
 <details class="viewer-help">
   <summary>Cómo utilizar el mapa y sus capas</summary>
- <ul>
-   <li>Introduce un <strong>CP de cinco dígitos</strong> para destacar su área o busca una dirección.</li>
-   <li>Pulsa <strong>Localizarme</strong>, debajo del zoom, y permite el acceso a tu ubicación. El mapa marca tu posición y consulta tus coordenadas en CartoCiudad para cargar las áreas del prefijo postal correspondiente. Por ejemplo, para el CP 19044 muestra las áreas 19xxx. Si no se encuentra un prefijo disponible, puedes seguir viendo tu posición.</li>
-   <li>El marcador de una dirección se retira al iniciar otra búsqueda de dirección, buscar un CP o cambiar el prefijo.</li>
-   <li>El selector de prefijo carga códigos completos por sus dos primeros dígitos: <strong>no recorta por provincia</strong>.</li>
-   <li>Pulsa un área para consultar su CP. Los colores y líneas se explican en la leyenda.</li>
-   <li><strong>Lista de códigos postales</strong> (Lista de CP en móvil) permite filtrar los códigos del prefijo y seleccionar un área con el teclado, sin pulsar polígonos.</li>
-   <li>Abre <strong>Capas</strong> para cambiar entre IGNBase Gris, IGNBase y PNOA, o activar los límites administrativos del IGN.</li>
-   <li>En móvil, abre <strong>Buscar o cambiar prefijo</strong> para desplegar los controles. La ayuda del botón <strong>?</strong> aparece dentro del panel, sin tapar el mapa con un tooltip flotante.</li>
-   <li><strong>Leyenda</strong> abre un panel lateral. Puedes cerrar la leyenda y las capas con su botón de cierre, con Escape o al pulsar fuera.</li>
-   <li>El WMS de <strong>CartoCiudad aparece desde el zoom 11</strong>. Las áreas estimadas y CartoCiudad están activados inicialmente.</li>
-   <li><strong>Compartir vista</strong> copia un enlace con prefijo, centro del mapa, zoom y CP seleccionado. Si el mapa está centrado en tu ubicación, el enlace incluye sus coordenadas.</li>
-   <li>En el mapa incrustado, la rueda desplaza la página. Usa los botones de zoom o abre el mapa a toda ventana para acercar con la rueda.</li>
- </ul>
- <p>La vista inicial muestra el prefijo <code class="language-plaintext highlighter-rouge">08</code>. Prefijo postal y provincia son
+
+  <ul>
+    <li>Escribe un <strong>CP de cinco dígitos</strong> o una <strong>dirección</strong> en el buscador del mapa. Un CP destaca su área; una dirección muestra hasta cinco resultados de CartoCiudad para elegir. En móvil, el buscador se abre con <strong>Buscar</strong> en la barra inferior.</li>
+    <li>Pulsa <strong>Localizarme</strong>, debajo del zoom, y permite el acceso a tu ubicación. El mapa marca tu posición y consulta tus coordenadas en CartoCiudad para cargar las áreas del prefijo postal correspondiente. Por ejemplo, para el CP 19044 muestra las áreas 19xxx. Si no se encuentra un prefijo disponible, puedes seguir viendo tu posición.</li>
+    <li>El marcador de una dirección se retira al iniciar otra búsqueda o cambiar el prefijo.</li>
+    <li>El <strong>prefijo</strong> son los dos primeros dígitos del CP y carga todos sus códigos: <strong>no recorta por provincia</strong>.</li>
+    <li>Pulsa un área para consultar su CP. Los colores y líneas se explican en <strong>Información</strong>.</li>
+    <li><strong>Lista de códigos postales</strong> muestra los códigos del prefijo como botones. Escribe para filtrarlos y pulsa uno para ver su área; con Intro se elige el primero.</li>
+    <li>Usa el control <strong>Capas</strong> de Leaflet, arriba a la derecha del mapa, para cambiar el fondo o activar capas como los límites administrativos del IGN.</li>
+    <li>En escritorio, el prefijo, la lista de códigos, <strong>Compartir vista</strong> e <strong>Información</strong> están en una fila sobre el mapa. Los paneles se cierran con su botón, con Escape o pulsando fuera.</li>
+    <li>En móvil, la barra inferior abre <strong>Buscar</strong>, <strong>Explorar</strong> (prefijo y lista de códigos) e <strong>Información</strong> (leyenda y alcance de los datos). <strong>Compartir</strong> está bajo el control de capas y los créditos del mapa se despliegan con su flecha.</li>
+    <li>El WMS de <strong>CartoCiudad aparece desde el zoom 11</strong>. Las áreas estimadas y CartoCiudad están activados inicialmente.</li>
+    <li><strong>Compartir vista</strong> copia un enlace con prefijo, centro del mapa, zoom y CP seleccionado. Si el mapa está centrado en tu ubicación, el enlace incluye sus coordenadas.</li>
+    <li>En el mapa incrustado, la rueda desplaza la página. Usa los botones de zoom o abre el mapa a toda ventana para acercar con la rueda.</li>
+  </ul>
+
+  <p>La vista inicial muestra el prefijo <code class="language-plaintext highlighter-rouge">08</code>. Prefijo postal y provincia son
 criterios distintos: un código puede abarcar más de una provincia.
 Los GeoJSON se derivan del consolidado simplificado en WGS84 (EPSG:4326),
 con seis decimales. No están destinados a mediciones precisas.</p>
+
 </details>
+
 <p><a href="/codigospostales/#archivos-disponibles">Descargar los consolidados</a> ·
 <a href="/codigospostales/ejemplos/">Inicio rápido y ejemplos</a> ·
 <a href="/codigospostales/#metodología-y-fuentes">Fuentes y metodología</a></p>
+
 <details class="viewer-help">
   <summary>Incrustar el visor en otra página</summary>
- <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;iframe</span> <span class="na">src=</span><span class="s">"https://dieghernan.github.io/codigospostales/visor/mapa/"</span>
+
+  <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;iframe</span> <span class="na">src=</span><span class="s">"https://dieghernan.github.io/codigospostales/visor/mapa/"</span>
   <span class="na">title=</span><span class="s">"Áreas postales estimadas de España"</span>
   <span class="na">width=</span><span class="s">"100%"</span> <span class="na">height=</span><span class="s">"650"</span> <span class="na">allow=</span><span class="s">"geolocation"</span> <span class="na">allowfullscreen</span><span class="nt">&gt;&lt;/iframe&gt;</span>
-</code></pre></div></div>
- <p>Cartografía de fondo y WMS mediante
+</code></pre></div>  </div>
+
+  <p>Cartografía de fondo y WMS mediante
 <a href="https://dieghernan.github.io/leaflet-providersESP/"><strong>Leaflet-providersESP</strong></a>.</p>
+
 </details>
-</div></article>
-		</div>
-	</div>
-	</main></div>
-  <!-- Footer -->
-  <footer class="footer-chulapa text-center mt-0 pt-3">
-    <div class="container">
-      <div class="row">
-        <div class="col-xl-10 offset-xl-1">
-          <nav aria-label="Footer links" class="d-flex flex-wrap justify-content-center">
-            <a href="https://dieghernan.github.io/" title="footerdieghernan" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fas fa-blog fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">dieghernan</span>
-            </a>
-            <a href="https://github.com/dieghernan/codigospostales" title="footerGitHub" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">GitHub</span>
-            </a>
-            <a href="https://orcid.org/0000-0001-8457-4658" title="footerORCID" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-orcid fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">ORCID</span>
-            </a>
-            <a href="https://fosstodon.org/@dhernangomez" title="footerMastodon" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-mastodon fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Mastodon</span>
-            </a>
-            <a href="https://bsky.app/profile/dieghernan.bsky.social" title="footerBluesky" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-square-bluesky fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Bluesky</span>
-            </a>
-            <a href="https://x.com/dhernangomez" title="footerTwitter/X" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-square-x-twitter fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Twitter/X</span>
-            </a>
-            <a href="https://stackoverflow.com/users/7877917/dieghernan" title="footerStack Overflow" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-stack-overflow fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Stack Overflow</span>
-            </a>
-          </nav>
-          <p class="mt-2 mb-3">&copy; 2026 dieghernan</p>
-          <!-- Do not remove this in order to give attributions -->
-          <p class="chulapa-footer-brand">Powered by <a href="https://dieghernan.github.io/chulapa"> <span class="chulapa">Chulapa</span> Jekyll Theme</a></p>
-          <!-- End attributions -->
+
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </footer>
-  <!-- Footer -->
-<!-- JS, Popper.js, and jQuery -->
-	  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
-  <script src="/codigospostales/assets/js/chulapa_script.min.js"></script>
-	</body>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-6">
+      <div class="lg:container d-flex flex-column gap-5 text-center">
+        <nav aria-label="Enlaces del pie de página">
+          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
+            <li><a class="d-flex" href="https://dieghernan.github.io/" title="dieghernan" aria-label="dieghernan"><i class="fas fa-blog fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://github.com/dieghernan/codigospostales" title="GitHub" aria-label="GitHub"><i class="fab fa-github fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://orcid.org/0000-0001-8457-4658" title="ORCID" aria-label="ORCID"><i class="fa-brands fa-orcid fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://fosstodon.org/@dhernangomez" title="Mastodon" aria-label="Mastodon"><i class="fa-brands fa-mastodon fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://bsky.app/profile/dieghernan.bsky.social" title="Bluesky" aria-label="Bluesky"><i class="fa-brands fa-square-bluesky fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://x.com/dhernangomez" title="Twitter/X" aria-label="Twitter/X"><i class="fab fa-square-x-twitter fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://stackoverflow.com/users/7877917/dieghernan" title="Stack Overflow" aria-label="Stack Overflow"><i class="fab fa-stack-overflow fs-xl" aria-hidden="true"></i></a></li>
+          </ul>
+        </nav>
+        <div class="d-flex flex-column gap-3">
+          <p class="mb-0">
+            &copy; 2026 dieghernan
+          </p>
+          <!-- Theme attribution -->
+          <p class="chulapa-footer-brand mb-0">
+            Creado con <a href="https://dieghernan.github.io/chulapa2/" lang="en"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
+            data-label="Copiar el código"
+            data-copied="¡Copiado!"
+            data-copied-spoken="Código copiado en el portapapeles"
+            data-failed="No se pudo copiar"
+            data-failed-spoken="No se pudo copiar el código"></script>
+  </body>
 </html>
