@@ -230,7 +230,7 @@ geometría completa de cada código, sin recortarla a una provincia.</p>
 
 <div class="col-8 md:col-6 mx-auto my-6">
   <a href="/codigospostales/assets/img/codigos-postales-28.png" data-photoswipe="image">
-    <img src="/codigospostales/assets/img/codigos-postales-28.png" class="img-thumbnail" alt="Delimitaciones estimadas de los códigos postales con prefijo 28, en azul claro con contornos oscuros." />
+    <img loading=lazy data-chulapa-deferred src="/codigospostales/assets/img/codigos-postales-28.png" class="img-thumbnail" alt="Delimitaciones estimadas de los códigos postales con prefijo 28, en azul claro con contornos oscuros." />
   </a>
 </div>
 
@@ -401,7 +401,7 @@ postales de España con SIG y datos abiertos</em>. NoSoloSIG.
               <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">Cómo citar esta publicación</h2>
               <p class="fg-2 mb-2">Para citar este trabajo, usa esta referencia:</p>
               <p class="chulapa-citation-text ps-5 mb-3" lang="en">
-                Hernangómez, D. (2026). <cite><span lang="es-ES">Códigos postales de España</span></cite>. <span lang="es-ES">Zenodo</span>. <a class="text-break" href="https://doi.org/10.5281/zenodo.23698418">https://doi.org/10.5281/zenodo.23698418</a>
+                Hernangómez, D. (2026). <cite><span lang="es-ES">Códigos postales de España</span></cite> (Version 1.0.0) [Data set]. <span lang="es-ES">Zenodo</span>. <a class="text-break" href="https://doi.org/10.5281/zenodo.23698418">https://doi.org/10.5281/zenodo.23698418</a>
               </p>
               <details>
                 <summary>BibTeX</summary>
@@ -412,6 +412,8 @@ postales de España con SIG y datos abiertos</em>. NoSoloSIG.
   <span class="na">title</span> = <span class="s">{Códigos postales de España}</span>,
   <span class="na">year</span> = <span class="s">{2026}</span>,
   <span class="na">howpublished</span> = <span class="s">{Zenodo}</span>,
+  <span class="na">version</span> = <span class="s">{1.0.0}</span>,
+  <span class="na">note</span> = <span class="s">{Data set}</span>,
   <span class="na">doi</span> = <span class="s">{10.5281/zenodo.23698418}</span>,
   <span class="na">url</span> = <span class="s">{https://dieghernan.github.io/codigospostales/}</span>,
 }</code></pre>
@@ -465,8 +467,6 @@ postales de España con SIG y datos abiertos</em>. NoSoloSIG.
         </div>
       </div>
     </footer>
-    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/chulapa_photoswipe.js" data-chulapa-photoswipe
             data-viewer-label="Galería de imágenes"
@@ -477,6 +477,7 @@ postales de España con SIG y datos abiertos</em>. NoSoloSIG.
             data-viewer-previous="Anterior"
             data-viewer-next="Siguiente"
             data-viewer-error="No se puede cargar la imagen."></script>
+    <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copiar el código"
@@ -484,5 +485,7 @@ postales de España con SIG y datos abiertos</em>. NoSoloSIG.
             data-copied-spoken="Código copiado en el portapapeles"
             data-failed="No se pudo copiar"
             data-failed-spoken="No se pudo copiar el código"></script>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
   </body>
 </html>
