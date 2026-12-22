@@ -152,7 +152,9 @@
   const backgroundText = document.getElementById('map-background-text');
   const rasterStates = new Map();
   function renderBackgroundStatus() {
-    const active = [...rasterStates].filter(([layer]) => map.hasLayer(layer));
+    // Below its minimum zoom a layer requests nothing, so it has nothing to report.
+    const active = [...rasterStates].filter(([layer]) =>
+      map.hasLayer(layer) && map.getZoom() >= (layer.options.minZoom || 0));
     const state = active.find(([, value]) => value.pending)?.[1]
       || active.find(([, value]) => value.failed || value.slow)?.[1];
     backgroundStatus.hidden = !state;
@@ -166,6 +168,7 @@
         ? `${label} está tardando en responder. Prueba otra capa en Capas.`
         : `No se ha podido cargar parte ${source}. Prueba otra capa en Capas.`;
   }
+  map.on('zoomend', renderBackgroundStatus);
   function watchRaster(layer, name) {
     const state = { name, pending: false, failed: false, slow: false, timer: undefined };
     rasterStates.set(layer, state);
