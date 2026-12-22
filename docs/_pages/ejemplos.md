@@ -130,7 +130,9 @@ plt.close(ax.figure)
 
 ## Previsualización
 
-![Mapa de las delimitaciones estimadas de los códigos postales con prefijo 28, con relleno azul claro y contornos oscuros.]({{ '/assets/img/codigos-postales-28.png' | relative_url }})
+{% assign preview_map = '/assets/img/codigos-postales-28.png' | relative_url %}
+
+[![Mapa de las delimitaciones estimadas de los códigos postales con prefijo 28, con relleno azul claro y contornos oscuros.]({{ preview_map }})]({{ preview_map }}){: data-photoswipe="image"}
 
 La imagen mostrada se genera con `source("scripts/ejemplo_prefijo.R")` desde
 la raíz del repositorio y se guarda en
