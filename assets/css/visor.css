@@ -17,14 +17,6 @@
   border: 1px solid var(--bs-border-color);
   margin-bottom: 2rem;
 }
-body:has(> .postal-map-app) {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-}
-body:has(> .postal-map-app) > #site-header {
-  flex: none;
-}
 .postal-map-app {
   display: flex;
   flex: 1 1 0;
