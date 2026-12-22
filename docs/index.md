@@ -37,13 +37,15 @@ la inclusión de todos los códigos postales de las fuentes.
 
 {% assign full = site.data.products.full %}
 {% assign simple = site.data.products.simplified %}
+{% assign full_date = full.generated | date: '%-d de %B de %Y' %}
+{% assign simple_date = simple.generated | date: '%-d de %B de %Y' %}
 <div class="grid gap-5 my-7">
   <section class="card g-col-12 sm:g-col-6" aria-labelledby="download-full">
     <div class="card-body">
       <h3 class="fs-xl" id="download-full">Consolidado completo</h3>
       <p>Geometría completa para análisis y mediciones sobre la estimación.</p>
       <a class="btn-solid theme-primary text-wrap" href="{{ full.url }}">Descargar completo · {{ full.size_mb | replace: '.', ',' }} MB</a>
-      <p class="mt-3 mb-0">Generado: <time datetime="{{ full.generated }}">{{ full.generated }}</time><br>Versión (SHA-256): <code title="{{ full.revision }}">{{ full.revision | slice: 0, 12 }}</code></p>
+      <p class="mt-3 mb-0">Generado: <time datetime="{{ full.generated }}">{% include snippets/datetranslate.html date=full_date lang=page.lang %}</time><br>Versión (SHA-256): <code title="{{ full.revision }}">{{ full.revision | slice: 0, 12 }}</code></p>
     </div>
   </section>
   <section class="card g-col-12 sm:g-col-6" aria-labelledby="download-simple">
@@ -51,7 +53,7 @@ la inclusión de todos los códigos postales de las fuentes.
       <h3 class="fs-xl" id="download-simple">Consolidado simplificado</h3>
       <p>Archivo más ligero para mapas y visualización. Evita mediciones precisas.</p>
       <a class="btn-solid theme-primary text-wrap" href="{{ simple.url }}">Descargar simplificado · {{ simple.size_mb | replace: '.', ',' }} MB</a>
-      <p class="mt-3 mb-0">Generado: <time datetime="{{ simple.generated }}">{{ simple.generated }}</time><br>Versión (SHA-256): <code title="{{ simple.revision }}">{{ simple.revision | slice: 0, 12 }}</code></p>
+      <p class="mt-3 mb-0">Generado: <time datetime="{{ simple.generated }}">{% include snippets/datetranslate.html date=simple_date lang=page.lang %}</time><br>Versión (SHA-256): <code title="{{ simple.revision }}">{{ simple.revision | slice: 0, 12 }}</code></p>
     </div>
   </section>
 </div>
@@ -80,16 +82,25 @@ versión simplificada. El filtro utiliza el prefijo postal y conserva la
 geometría completa de cada código, sin recortarla a una provincia.
 
 {% assign map = '/assets/img/codigos-postales-28.png' | relative_url %}
-[![Delimitaciones estimadas de los códigos postales con prefijo 28, en azul claro con contornos oscuros.]({{ map }})]({{ map }}){: data-photoswipe="image"}
+
+<div class="col-8 md:col-6 mx-auto my-6">
+  <a href="{{ map }}" data-photoswipe="image">
+    <img src="{{ map }}" class="img-thumbnail"
+         alt="Delimitaciones estimadas de los códigos postales con prefijo 28, en azul claro con contornos oscuros.">
+  </a>
+</div>
 
 La página de [ejemplos de uso]({{ '/ejemplos/' | relative_url }}) explica cómo
 leer solo ese dominio postal y generar el mapa con **R** o **Python**.
 
 ## Características y cobertura
 
-<div class="bg-2 py-5 px-6" markdown="1">
+{% comment %} Spanish groups digits with a space from five figures. {% endcomment %}
+{% assign codes = full.postal_codes | append: '' %}
+{% assign head = codes.size | minus: 3 %}
+<div class="bg-2 rounded-4 pt-5 pb-1 px-6 my-5" markdown="1">
 
-- **{{ full.postal_codes }} códigos postales** en el consolidado completo, con prefijos del {{ full.prefixes | first }} al {{ full.prefixes | last }} ({{ full.prefixes | size }} prefijos).
+- **{{ codes | slice: 0, head }}&nbsp;{{ codes | slice: head, 3 }} códigos postales** en el consolidado completo, con prefijos del {{ full.prefixes | first }} al {{ full.prefixes | last }} ({{ full.prefixes | size }} prefijos).
 - **{{ full.pending }} recintos pendientes**, con {{ full.pending_km2 | replace: '.', ',' }} km² sin asignar en la versión completa.
 - **Dos capas:** `codigos_postales` y `pendientes`, en GeoPackage y EPSG:25830.
 - **Licencia:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), con atribución.

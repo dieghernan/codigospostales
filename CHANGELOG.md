@@ -2,6 +2,8 @@
 
 ## En desarrollo
 
+- El visor comparte el lenguaje visual de Leaflet-providersESP: el botón **Copiar enlace**, la barra inferior de móvil y los paneles pegados a los bordes de la pantalla.
+- Al incrustar el visor en otra página, su barra de navegación se oculta y deja más espacio al mapa.
 - El visor incorpora el botón **Empezar de nuevo**, como Leaflet-providersESP, que vuelve a la vista inicial.
 - La web migra de la skin Media a Laurel: tipografía Open Sans, nuevos iconos y banners en azul oscuro y lima, y la paleta de código del tema.
 - La portada usa la cita de chulapa2 y permite ampliar el mapa, y la página 404 sugiere la dirección más parecida.

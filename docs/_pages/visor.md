@@ -49,14 +49,14 @@ y no muestra los recintos pendientes de asignación.
 - **Empezar de nuevo** recarga el visor con la vista inicial y borra la
   búsqueda y la selección. En móvil está dentro de **Explorar**.
 - En escritorio, el prefijo, la lista de códigos, **Empezar de nuevo**,
-  **Compartir vista** e **Información** están en una fila sobre el mapa.
+  **Copiar enlace** e **Información** están en una fila sobre el mapa.
 - En móvil, la barra inferior ofrece **Buscar**, **Explorar** para el prefijo
   y la lista de códigos e **Información** para la leyenda y el alcance de
-  los datos. **Compartir** está bajo el control de capas. Usa la flecha
+  los datos. **Copiar enlace** está bajo el control de capas. Usa la flecha
   de la atribución para desplegar los créditos del mapa.
 - Las áreas estimadas y CartoCiudad están activados inicialmente. El WMS de
   **CartoCiudad** se ve a partir del nivel de zoom 11.
-- **Compartir vista** copia un enlace con el prefijo, el centro del mapa, el
+- **Copiar enlace** guarda en el portapapeles un enlace con el prefijo, el centro del mapa, el
   zoom y el CP seleccionado. Si el navegador no puede copiarlo, puedes
   hacerlo desde el campo del enlace. Si el mapa está centrado en tu
   ubicación, el enlace incluye sus coordenadas.

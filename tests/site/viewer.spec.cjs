@@ -61,7 +61,7 @@ for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(mapPath);
     await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
-    const share = page.getByRole('button', { name: 'Compartir vista', exact: true });
+    const share = page.getByRole('button', { name: 'Copiar enlace', exact: true });
     const close = page.getByRole('button', { name: 'Cerrar enlace compartido', exact: true });
     await share.click();
     await expect(close).toBeVisible();
@@ -97,7 +97,7 @@ test('confirms a copied link in a card that leaves the desktop toolbar untouched
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
   const toolbar = page.locator('.postal-map-actions');
   const before = await toolbar.boundingBox();
-  const share = page.getByRole('button', { name: 'Compartir vista', exact: true });
+  const share = page.getByRole('button', { name: 'Copiar enlace', exact: true });
   await share.click();
   await expect(page.locator('#share-status')).toHaveText('Enlace copiado. No incluye direcciones buscadas.');
   await expect(page.locator('#share-url')).toBeHidden();
@@ -111,7 +111,7 @@ test('confirms a copied link in a card that leaves the desktop toolbar untouched
   expect(card.y).toBeGreaterThanOrEqual(button.y + button.height);
   expect(card.x + card.width).toBeLessThanOrEqual(1100);
   await expect(page.locator('#share-panel')).toBeHidden({ timeout: 6000 });
-  await expect(share.locator('.bi')).toHaveClass(/bi-share/);
+  await expect(share.locator('.bi')).toHaveClass(/bi-link-45deg/);
 });
 
 test('loads areas, finds a CP and restores a shared view', async ({ page }) => {
@@ -167,7 +167,7 @@ test('shares the view without the searched address or marker', async ({ page }) 
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await page.getByRole('button', { name: 'CALLE MAYOR 1, Madrid · 28013', exact: true }).click();
   await expect(page.locator('#address-status')).toContainText('Dirección localizada.');
-  await page.getByRole('button', { name: 'Compartir vista', exact: true }).click();
+  await page.getByRole('button', { name: 'Copiar enlace', exact: true }).click();
   await expect(page.locator('#share-url')).toHaveValue(/#prefix=28&lat=[^&]+&lng=[^&]+&zoom=16$/);
   await page.reload();
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
@@ -398,6 +398,8 @@ for (const width of [390, 767, 768, 1280]) {
 test('closes the legend drawer with Escape and returns focus to its trigger', async ({ page }) => {
   await page.goto(mapPath);
   const trigger = page.locator('.postal-legend summary');
+  // Its icon is enough: the theme's disclosure arrow stays out.
+  expect(await trigger.evaluate(node => getComputedStyle(node, '::before').display)).toBe('none');
   await trigger.click();
   await page.getByRole('button', { name: 'Cerrar leyenda', exact: true }).press('Escape');
   await expect(page.locator('.postal-legend-content')).toBeHidden();
@@ -467,8 +469,11 @@ test('mobile information is separate from the native layer control and preserves
   await expect(dialog.getByText('Áreas estimadas del proyecto')).toBeVisible();
   await expect(dialog.getByRole('radio')).toHaveCount(0);
   const panel = await dialog.boundingBox();
-  const attribution = await page.locator('.leaflet-control-attribution').boundingBox();
-  expect(panel.y + panel.height).toBeLessThan(attribution.y);
+  // The sheet runs from edge to edge and rests on the bottom bar.
+  const tools = await bar.boundingBox();
+  expect(panel.x).toBeCloseTo(0, 0);
+  expect(panel.width).toBeCloseTo(390, 0);
+  expect(Math.abs(panel.y + panel.height - tools.y)).toBeLessThanOrEqual(1);
   await dialog.getByRole('button', { name: 'Cerrar panel' }).press('Escape');
   await expect(dialog).toBeHidden();
   await expect(info).toBeFocused();
@@ -610,13 +615,14 @@ test('resolves a CartoCiudad candidate without coordinates through find', async 
   await expect(page.locator('.leaflet-popup-content')).toContainText('CP 28013');
 });
 
-test('the native navbar in the embed opens site pages in the parent window', async ({ page }) => {
+test('the embed leaves out the navbar and opens the full map in the parent window', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${base}/visor/`);
   const frame = page.frameLocator('iframe.postal-map-frame');
-  const navbar = frame.getByRole('navigation', { name: 'Principal' });
-  await navbar.getByRole('link', { name: 'Ejemplos', exact: true }).click();
-  await expect(page).toHaveURL(`${base}/ejemplos/`);
+  await expect(frame.getByRole('navigation', { name: 'Principal' })).toHaveCount(0);
+  await frame.getByRole('link', { name: 'Abrir el mapa a toda ventana' }).click();
+  await expect(page).toHaveURL(new RegExp(`${base}/visor/mapa/`));
+  await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
 });
 
 test('the skip link in the embed keeps keyboard focus inside the map', async ({ page }) => {

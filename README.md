@@ -217,7 +217,7 @@ existan otros CP entre los puntos consultados o en componentes no muestreados.
 ## Sitio web y visor
 
 La web del proyecto se encuentra en `docs/` y usa **Jekyll**, **chulapa2** y la
-skin **Media**. El tema carga **Bootstrap 6**. Para previsualizarla, instala
+skin **Laurel**. El tema carga **Bootstrap 6**. Para previsualizarla, instala
 **Ruby** 3.4 y **Bundler** y ejecuta:
 
 ```sh
@@ -256,7 +256,8 @@ CartoCiudad devuelve el CP 19044, el mapa muestra las áreas 19xxx.
 El mapa se integra mediante un `iframe`. La
 [vista a toda ventana](https://dieghernan.github.io/codigospostales/visor/mapa/)
 conserva el selector de prefijos, los controles de capas y las atribuciones,
-y se puede incrustar en otras páginas.
+y se puede incrustar en otras páginas. Al incrustarlo, el visor oculta la
+barra de navegación del sitio.
 
 Después de actualizar la versión simplificada, regenera los datos del visor
 desde la raíz del repositorio, con **sf** y **jsonlite** instalados:
