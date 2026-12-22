@@ -3,6 +3,7 @@
 ## En desarrollo
 
 - El visor comparte el lenguaje visual de Leaflet-providersESP: el botón **Copiar enlace**, la barra inferior de móvil y los paneles pegados a los bordes de la pantalla.
+- El aviso de carga de CartoCiudad desaparece al alejar el mapa por debajo del zoom 11, donde la capa no pide datos.
 - Al incrustar el visor en otra página, su barra de navegación se oculta y deja más espacio al mapa.
 - El visor incorpora el botón **Empezar de nuevo**, como Leaflet-providersESP, que vuelve a la vista inicial.
 - La web migra de la skin Media a Laurel: tipografía Open Sans, nuevos iconos y banners en azul oscuro y lima, y la paleta de código del tema.

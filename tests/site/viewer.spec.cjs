@@ -750,6 +750,28 @@ for (const failed of [false, true]) {
   });
 }
 
+for (const failed of [false, true]) {
+  test(`drops the CartoCiudad notice below its minimum zoom when tiles ${failed ? 'fail' : 'stall'}`, async ({ page }) => {
+    let requests = 0;
+    await page.route('**/wmts/ign-base?**', route => route.fulfill({ contentType: 'image/png', body: transparentTile }));
+    await page.route('**/direcciones-ccpp?**', async route => {
+      requests++;
+      if (failed) await route.fulfill({ status: 503, body: '' });
+    });
+    await page.goto(`${mapPath}#prefix=08&lat=41.4&lng=2.1&zoom=11`);
+    await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
+    await expect(page.locator('#map-background-text')).toContainText('la capa CartoCiudad');
+    await expect(page.locator('#map-background-status')).toHaveAttribute('data-state', failed ? 'error' : 'loading');
+    const before = requests;
+    await page.locator('.leaflet-control-zoom-out').click();
+    await expect(page).toHaveURL(/zoom=10/);
+    await expect(page.locator('#map-background-status')).toBeHidden();
+    expect(requests).toBe(before);
+    await page.locator('.leaflet-control-zoom-in').click();
+    await expect(page.locator('#map-background-status')).toBeVisible();
+  });
+}
+
 test('reserves the map area and shows preparation feedback before Leaflet arrives', async ({ page }) => {
   let release;
   const held = new Promise(resolve => { release = resolve; });
