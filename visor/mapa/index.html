@@ -196,7 +196,9 @@
         </div>
       </nav>
     </header>
-    <main id="viewer-content" class="postal-map-app h-entry" tabindex="-1">
+    
+<script>if (window.self !== window.top) document.getElementById('site-header').hidden = true;</script>
+<main id="viewer-content" class="postal-map-app h-entry" tabindex="-1">
   <a class="u-url" href="https://dieghernan.github.io/codigospostales/visor/mapa/" hidden>https://dieghernan.github.io/codigospostales/visor/mapa/</a>
   
 <span class="p-author h-card" hidden>
@@ -232,7 +234,7 @@
     </form>
   </details>
   <button class="btn-text theme-primary btn-sm" id="reset-map" type="button" title="Empezar de nuevo"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> <span class="reset-label">Empezar de nuevo</span></button>
-  <button class="btn-outline theme-secondary btn-sm" id="share-view" type="button" aria-label="Compartir vista" title="Compartir vista"><i class="bi bi-share" aria-hidden="true"></i><span class="share-label"> Compartir<span class="share-label-detail"> vista</span></span></button>
+  <button class="btn-solid theme-primary btn-sm" id="share-view" type="button" aria-label="Copiar enlace" title="Copiar enlace"><i class="bi bi-link-45deg" aria-hidden="true"></i> <span class="share-label">Copiar enlace</span></button>
   <div id="share-panel" class="share-card" hidden>
     <p id="share-status" role="status" aria-live="polite"></p>
     <input id="share-url" class="form-control form-control-sm" type="text" readonly hidden aria-label="Enlace a esta vista">

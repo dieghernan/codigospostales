@@ -2,12 +2,6 @@
   const container = document.getElementById('postal-map');
   if (!container) return;
 
-  if (window.self !== window.top) {
-    document.querySelectorAll('#site-header a[href]:not([target])').forEach(link => {
-      link.target = '_top';
-    });
-  }
-
   const status = document.getElementById('map-status');
   const select = document.getElementById('postal-prefix');
   const loading = document.getElementById('map-loading');
@@ -23,7 +17,6 @@
     const attribution = container.querySelector('.leaflet-control-attribution');
     const footerHeight = attribution?.getBoundingClientRect().height || 0;
     if (mobile.matches) {
-      mobileTools.style.setProperty('--postal-attribution-height', `${footerHeight}px`);
       const viewport = window.visualViewport;
       const offset = viewport ? Math.max(0, bounds.bottom - viewport.offsetTop - viewport.height) : 0;
       mobileTools.style.setProperty('--postal-keyboard-offset', `${offset}px`);
@@ -792,7 +785,7 @@
   const shareIcon = shareButton.querySelector('.bi');
   // Like chulapa2's copy buttons, the icon turns into a check while the copy is confirmed.
   function markCopied(copied) {
-    shareIcon.classList.toggle('bi-share', !copied);
+    shareIcon.classList.toggle('bi-link-45deg', !copied);
     shareIcon.classList.toggle('bi-check-lg', copied);
   }
   function closeShare(restoreFocus = true) {

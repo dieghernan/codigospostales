@@ -336,15 +336,10 @@
   background: var(--bs-bg-2);
   border-color: var(--bs-border-color);
 }
-.postal-legend summary::-webkit-details-marker {
+/* The icon is enough: no disclosure arrow, from the browser or the theme. */
+.postal-legend summary::-webkit-details-marker,
+.postal-map-actions .postal-legend > summary::before {
   display: none;
-}
-.postal-legend summary::before {
-  content: "▶ ";
-  font-size: 0.65rem;
-}
-.postal-legend[open] summary::before {
-  content: "▼ ";
 }
 .postal-legend-content {
   position: fixed;
@@ -371,11 +366,11 @@
   width: 1.5rem;
   height: 0.9rem;
   border: 2px dashed #1a3446;
-  background: rgba(46, 139, 87, 0.3);
+  background: rgba(46, 139, 87, 0.2);
 }
 .legend-selected {
   border: 3px solid #242424;
-  background: rgba(255, 192, 23, 0.5);
+  background: rgba(255, 192, 23, 0.33);
 }
 .postal-map-stage {
   position: relative;
@@ -396,15 +391,17 @@
   justify-items: center;
   /* A fixed height and line height keep the bar, and the map above it, from
      moving when the theme's fonts replace the fallback ones. */
-  height: 52px;
+  height: 3.5rem;
   gap: .125rem;
   padding-inline: .125rem;
+  color: var(--bs-fg-2);
   font-size: .6875rem;
+  font-weight: 600;
   line-height: 1.2;
 }
 .postal-tool-bar .bi {
   display: block;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1;
 }
 /* The open section is marked like leaflet-providersESP's viewer: the theme's color and a line along the top. */
@@ -416,20 +413,20 @@
 }
 #postal-mobile-tools {
   position: absolute;
-  inset: auto .5rem max(calc(var(--postal-attribution-height, 1.25rem) + .5rem), var(--postal-keyboard-offset, 0px));
+  inset: auto 0 var(--postal-keyboard-offset, 0px);
   z-index: 1200;
-  width: auto;
+  width: 100%;
   max-width: none;
   max-height: min(62%, calc(100% - var(--postal-keyboard-offset, 0px) - 1rem));
   box-sizing: border-box;
   margin: 0;
   padding: 0 .75rem .75rem;
   overflow: auto;
-  border: 1px solid var(--bs-border-color);
-  border-radius: var(--bs-radius-4);
+  border: 0;
+  border-radius: 1rem 1rem 0 0;
   background: var(--bs-bg-body);
   color: var(--bs-fg-body);
-  box-shadow: var(--bs-box-shadow);
+  box-shadow: 0 -4px 24px #0003;
 }
 /* The sheet's title with a round close button on its right. */
 #postal-mobile-tools .sheet-header {
@@ -437,7 +434,7 @@
   top: 0;
   z-index: 1;
   margin: 0 -.75rem .625rem;
-  padding: .25rem .25rem .25rem .75rem;
+  padding: .25rem .5rem .25rem .75rem;
   border-bottom: 1px solid var(--bs-border-color);
   background: var(--bs-bg-body);
 }
@@ -450,6 +447,7 @@
   border-radius: 50%;
   background: transparent;
   color: var(--bs-fg-2);
+  font-size: 1.125rem;
 }
 .sheet-close:hover,
 .sheet-close:active {
@@ -666,6 +664,13 @@
     margin-left: auto;
   }
 }
+/* In the sheet the button is as tall as a finger needs, and its icon lines up with the text. */
+@media (width < 768px) {
+  #reset-map {
+    min-height: 2.75rem;
+    margin-inline-start: -.625rem;
+  }
+}
 /* From md to lg the row has room for these icons only; their names stay for assistive technology. */
 @media (768px <= width < 1024px) {
   .share-label {
@@ -743,9 +748,6 @@
   }
   #address-results button {
     min-height: 44px;
-  }
-  .share-label-detail {
-    display: none;
   }
   .postal-map-app:has(.postal-tool-bar:not([hidden])) .postal-map-actions > details {
     display: none;
