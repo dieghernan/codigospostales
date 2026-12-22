@@ -130,12 +130,19 @@ plt.close(ax.figure)
 
 ## Previsualización
 
+Haz clic o toca la imagen para ampliar.
+
 {% assign preview_map = '/assets/img/codigos-postales-28.png' | relative_url %}
 
-[![Mapa de las delimitaciones estimadas de los códigos postales con prefijo 28, con relleno azul claro y contornos oscuros.]({{ preview_map }})]({{ preview_map }}){: data-photoswipe="image"}
+<div class="col-8 md:col-6 mx-auto my-6">
+  <a href="{{ preview_map }}" data-photoswipe="image">
+    <img src="{{ preview_map }}" class="img-thumbnail" 
+         alt="Mapa de las delimitaciones estimadas de los códigos postales con prefijo 28, con relleno azul claro y contornos oscuros.">
+  </a>
+</div>
 
-La imagen mostrada se genera con `source("scripts/ejemplo_prefijo.R")` desde
-la raíz del repositorio y se guarda en
+La imagen mostrada se genera con **R** ejecutando 
+`source("scripts/ejemplo_prefijo.R")` desde la raíz del repositorio y se guarda en
 `docs/assets/img/codigos-postales-28.png`. El ejemplo de **Python** guarda su
 resultado en `docs/assets/img/codigos-postales-28-python.png`.
 
