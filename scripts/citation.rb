@@ -64,9 +64,11 @@ site = front_matter.fetch("citation")
 expected = {
   "title" => citation.fetch("title"),
   "issued" => citation.fetch("year").to_s,
+  "version" => citation.fetch("version"),
+  "genre" => "Data set",
   "doi" => citation.fetch("doi"),
   "author" => authors.map { |author| { "given" => author.fetch("given-names"), "family" => author.fetch("family-names") } }
 }
-actual = { "title" => site.fetch("title", front_matter["title"]), "issued" => site["issued"].to_s, "doi" => site["doi"], "author" => site["author"] }
+actual = { "title" => site.fetch("title", front_matter["title"]), "issued" => site["issued"].to_s, "version" => site["version"].to_s, "genre" => site["genre"], "doi" => site["doi"], "author" => site["author"] }
 different = expected.keys.reject { |key| expected[key] == actual[key] }
 abort "The citation in docs/index.md differs from CITATION.cff: #{different.join(', ')}" unless different.empty?

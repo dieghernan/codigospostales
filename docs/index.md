@@ -18,6 +18,8 @@ citation: # Matches CITATION.cff: scripts/citation.rb --check compares them.
   type: dataset
   container-title: Zenodo
   issued: 2026
+  version: 1.0.0
+  genre: Data set
   doi: 10.5281/zenodo.23698418
   author:
     - given: Diego

@@ -1,7 +1,7 @@
 ---
 ---
-/* Keep focus visible on authored content and native disclosures. */
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+/* Keep focus visible on native controls and disclosures. The theme covers links. */
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
   outline: var(--bs-focus-ring);
   outline-offset: 3px;
 }
