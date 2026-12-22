@@ -283,8 +283,9 @@ Actions** como origen en la configuración de Pages del repositorio.
 ### Metadatos y comprobación de la web
 
 Después de modificar `preferred-citation` en `CITATION.cff`, ejecuta
-`ruby scripts/citation.rb` para actualizar la cita y el BibTeX del README y la
-portada. El workflow comprueba que ambas secciones estén actualizadas.
+`ruby scripts/citation.rb` para actualizar la cita y el BibTeX del README.
+La portada usa la cita de chulapa2: actualiza también el bloque `citation` de
+`docs/index.md`. El workflow comprueba que ambas coincidan con el archivo.
 
 Después de actualizar los consolidados, ejecuta `py scripts/product_metadata.py`
 (o `python3 scripts/product_metadata.py` en **Linux**) para actualizar tamaños,
@@ -333,7 +334,7 @@ posteriores. También puede ejecutarse manualmente desde GitHub Actions.
 Se ha utilizado **OpenAI Codex** como apoyo en el desarrollo del código,
 la redacción y revisión de la documentación y la preparación del sitio web.
 Los banners del proyecto se generan con geometrías reales mediante
-`scripts/media_banners.py`, con Mona Sans, Source Serif 4 y la paleta de **Media**. Estas
+`scripts/media_banners.py`, con Open Sans y la paleta de **Laurel**. Estas
 herramientas no son la fuente de los datos geográficos: se utilizan las
 direcciones de CartoCiudad y los límites administrativos de Goerlich y
 Pérez Vázquez, referenciados en este documento.

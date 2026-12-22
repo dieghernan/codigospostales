@@ -35,8 +35,8 @@ author:
       icon: bi bi-stack-overflow
       label: Stack Overflow
     - url: https://orcid.org/0000-0001-8457-4658
-      icon: fa-brands fa-orcid
-      label: ORCID
+      icon: icon-orcid
+      label: ORCID (sin autenticar)
 
 # =============================================================================
 # 2. Navegación y apariencia
@@ -75,11 +75,7 @@ footer:
       url: https://bsky.app/profile/dieghernan.bsky.social
 
 chulapa-skin:
-  skin: media
-  highlight: github
-
-# Font Awesome proporciona el icono de ORCID.
-fa_version: 7
+  skin: laurel
 
 # =============================================================================
 # 3. Configuración avanzada
@@ -138,6 +134,10 @@ include:
 exclude:
   - vendor
   - README.md
+  # Ninguna página usa estas imágenes. La de GitHub se sube en los ajustes del repositorio.
+  - assets/img/codigos-postales-28-python.png
+  - assets/img/favicon-16.png
+  - assets/img/github-preview.jpg
 
 markdown: kramdown
 highlighter: rouge

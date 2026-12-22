@@ -294,6 +294,39 @@ test('the desktop search field stays on the map and its button clears it', async
   await expect(field).toBeVisible();
 });
 
+for (const width of [768, 1023, 1024, 1279, 1280]) {
+  test(`keeps the desktop controls apart at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(mapPath);
+    await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
+    const count = await page.locator('#map-status').boundingBox();
+    const list = await page.locator('.postal-code-browser summary').boundingBox();
+    const legend = await page.locator('.postal-legend summary').boundingBox();
+    expect(count.x + count.width).toBeLessThanOrEqual(list.x);
+    expect(legend.x + legend.width).toBeLessThanOrEqual(width);
+  });
+}
+
+for (const width of [390, 768, 1280]) {
+  test(`starts again from the initial view at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`${mapPath}#prefix=28&lat=40.4&lng=-3.7&zoom=12`);
+    await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
+    await page.locator('#postal-prefix').evaluate(element => {
+      element.value = '46';
+      element.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await expect(page).toHaveURL(/prefix=46/);
+    if (width < 768) await page.getByRole('button', { name: 'Explorar', exact: true }).click();
+    const reset = page.getByRole('button', { name: 'Empezar de nuevo' });
+    await expect(reset).toBeVisible();
+    await Promise.all([page.waitForEvent('load'), reset.click()]);
+    await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
+    await expect(page.locator('#postal-prefix')).toHaveValue('08');
+    expect(page.url()).not.toContain('prefix=46');
+  });
+}
+
 test('shows the prefix explanation next to the selector', async ({ page }) => {
   await page.goto(mapPath);
   await expect(page.locator('#postal-prefix-help')).toBeVisible();
@@ -419,7 +452,7 @@ test('mobile information is separate from the native layer control and preserves
   await page.goto(mapPath);
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready');
   const bar = page.getByRole('navigation', { name: 'Herramientas del visor' });
-  await expect(bar).toHaveCSS('font-family', /Mona Sans/);
+  await expect(bar).toHaveCSS('font-family', /Open Sans/);
   const search = bar.getByRole('button', { name: 'Buscar' });
   const info = bar.getByRole('button', { name: 'Información' });
   await search.click();

@@ -1,7 +1,8 @@
 ---
 layout: default
-title: Mapa de códigos postales de España
-subtitle: Busca un código postal o una dirección y explora las áreas estimadas
+title: Visor de códigos postales
+seo_title: Mapa de códigos postales de España
+subtitle: Busca un código o una dirección
 excerpt: Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.
 permalink: /visor/
 show_author: false
@@ -45,8 +46,10 @@ y no muestra los recintos pendientes de asignación.
   capas. El ajuste solo afecta al relleno de **Códigos postales estimados**.
   Baja la opacidad al 0 % para ver el fondo con solo los contornos de las
   áreas postales.
-- En escritorio, el prefijo, la lista de códigos, **Compartir vista** e
-  **Información** están en una fila sobre el mapa.
+- **Empezar de nuevo** recarga el visor con la vista inicial y borra la
+  búsqueda y la selección. En móvil está dentro de **Explorar**.
+- En escritorio, el prefijo, la lista de códigos, **Empezar de nuevo**,
+  **Compartir vista** e **Información** están en una fila sobre el mapa.
 - En móvil, la barra inferior ofrece **Buscar**, **Explorar** para el prefijo
   y la lista de códigos e **Información** para la leyenda y el alcance de
   los datos. **Compartir** está bajo el control de capas. Usa la flecha

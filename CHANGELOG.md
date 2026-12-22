@@ -2,6 +2,10 @@
 
 ## En desarrollo
 
+- El visor incorpora el botón **Empezar de nuevo**, como Leaflet-providersESP, que vuelve a la vista inicial.
+- La web migra de la skin Media a Laurel: tipografía Open Sans, nuevos iconos y banners en azul oscuro y lima, y la paleta de código del tema.
+- La portada usa la cita de chulapa2 y permite ampliar el mapa, y la página 404 sugiere la dirección más parecida.
+- La ayuda del prefijo del visor solo aparece en la barra de escritorio cuando cabe entera, y el título de la página del visor sigue los tamaños del tema.
 - El visor ocupa la pantalla con la opción `fill_viewport` de chulapa2 en lugar de su propio CSS de altura completa.
 - La barra de controles de escritorio y la barra inferior de móvil tienen altura fija, así que el mapa ya no se mueve cuando terminan de cargar las fuentes del tema.
 - En móvil, elegir un prefijo en Explorar cierra la hoja para dejar ver sus áreas, como al elegir un código, y el anillo de foco de los campos de la hoja ya no queda recortado.

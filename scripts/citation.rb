@@ -1,4 +1,5 @@
-# Generate the citation sections from CITATION.cff: ruby scripts/citation.rb
+# Generate the README citation from CITATION.cff: ruby scripts/citation.rb
+# The website uses chulapa2's citation, checked here against the same file.
 require "yaml"
 require "date"
 
@@ -42,19 +43,30 @@ block = <<~MARKDOWN
   <!-- citation:end -->
 MARKDOWN
 
-targets = { "README.md" => "## Generación", "docs/index.md" => "## Uso de inteligencia artificial" }
-targets.each do |file, heading|
-  path = File.join(root, file)
-  original = File.read(path, encoding: "UTF-8").gsub("\r\n", "\n")
-  updated = if original.include?("<!-- citation:start;")
-    original.sub(/<!-- citation:start;.*?<!-- citation:end -->\n/m, block)
-  else
-    raise "Missing heading in #{file}: #{heading}" unless original.include?(heading)
-    original.sub(heading, "#{block}\n#{heading}")
-  end
-  if ARGV.include?("--check")
-    abort "Citation is outdated in #{file}. Run ruby scripts/citation.rb" unless updated == original
-  else
-    File.write(path, updated, encoding: "UTF-8")
-  end
+path = File.join(root, "README.md")
+heading = "## Generación"
+original = File.read(path, encoding: "UTF-8").gsub("\r\n", "\n")
+updated = if original.include?("<!-- citation:start;")
+  original.sub(/<!-- citation:start;.*?<!-- citation:end -->\n/m, block)
+else
+  raise "Missing heading in README.md: #{heading}" unless original.include?(heading)
+  original.sub(heading, "#{block}\n#{heading}")
 end
+if ARGV.include?("--check")
+  abort "Citation is outdated in README.md. Run ruby scripts/citation.rb" unless updated == original
+else
+  File.write(path, updated, encoding: "UTF-8")
+end
+
+page = File.read(File.join(root, "docs/index.md"), encoding: "UTF-8")
+front_matter = YAML.safe_load(page[/\A---\r?\n(.*?)^---/m, 1], permitted_classes: [Date])
+site = front_matter.fetch("citation")
+expected = {
+  "title" => citation.fetch("title"),
+  "issued" => citation.fetch("year").to_s,
+  "doi" => citation.fetch("doi"),
+  "author" => authors.map { |author| { "given" => author.fetch("given-names"), "family" => author.fetch("family-names") } }
+}
+actual = { "title" => site.fetch("title", front_matter["title"]), "issued" => site["issued"].to_s, "doi" => site["doi"], "author" => site["author"] }
+different = expected.keys.reject { |key| expected[key] == actual[key] }
+abort "The citation in docs/index.md differs from CITATION.cff: #{different.join(', ')}" unless different.empty?

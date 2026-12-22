@@ -56,6 +56,18 @@
     }
   }
 
+  // Like Leaflet-providersESP's viewer: reload the initial page, without the shared view.
+  document.getElementById('reset-map').addEventListener('click', () => {
+    // Prevent browsers from restoring edited form values during reload.
+    for (const input of document.querySelectorAll('input')) {
+      input.value = input.defaultValue;
+      input.checked = input.defaultChecked;
+    }
+    select.selectedIndex = -1;
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    window.location.reload();
+  });
+
   const finishStartup = beginLoading('Cargando catálogo de prefijos…');
   if (!window.L || !L.tileLayer.providerESP) {
     finishStartup();
@@ -967,6 +979,7 @@
       .map(panel => [panel.dataset.postalPanel, panel]));
     const movable = [
       [panels.explore, document.querySelector('.postal-map-controls')],
+      [panels.explore, document.getElementById('reset-map')],
       [panels.explore, document.getElementById('browse-codes')],
       [panels.info, legendPanel]
     ].map(([panel, element]) => {

@@ -1,14 +1,4 @@
 /* Full-window viewer and its embedded version. */
-@media (width < 768px) {
-  body:has(.postal-map-frame) .chulapa-header h1 {
-    font-size: 1.8rem;
-    margin-bottom: 0.3rem;
-  }
-  body:has(.postal-map-frame) .chulapa-subtitle {
-    font-size: 1rem;
-    margin-bottom: 0.5rem;
-  }
-}
 .postal-map-frame {
   display: block;
   width: 100%;
@@ -71,10 +61,6 @@
   outline: 2px solid var(--bs-focus-ring-color);
   outline-offset: -3px;
 }
-.postal-map-app :is(input, select, button):focus-visible {
-  outline: 2px solid var(--bs-focus-ring-color);
-  outline-offset: 2px;
-}
 @media (width < 768px) {
   #postal-map .leaflet-popup-content {
     margin-right: 2.125rem;
@@ -82,9 +68,6 @@
   #postal-map .leaflet-popup-close-button {
     width: 32px;
     height: 32px;
-  }
-  #postal-mobile-tools :is(.form-control, .btn-solid, .btn-outline) {
-    min-height: 44px;
   }
   .postal-map-app :is(#postal-prefix, #address-query, #share-url, #code-filter) {
     font-size: 16px;
@@ -100,6 +83,7 @@
 }
 .prefix-row {
   display: flex;
+  flex: none;
   gap: 0.35rem;
   align-items: center;
 }
@@ -130,15 +114,15 @@
   color: var(--bs-fg-2);
   overflow-wrap: anywhere;
 }
-/* In the desktop row the hint gives way first, on one line. */
+/* The desktop row shows the hint only where it fits whole, from xl. The select
+   keeps it as its description at every width. */
 .postal-map-actions .help-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
-.prefix-row {
-  flex: none;
+@media (768px <= width < 1280px) {
+  .postal-map-actions .help-text {
+    display: none;
+  }
 }
 .postal-address-control {
   position: relative;
@@ -303,9 +287,6 @@
   height: 32px;
   font-size: .875rem;
 }
-.postal-legend {
-  margin-left: auto;
-}
 .postal-code-browser-content {
   position: absolute;
   top: 100%;
@@ -332,8 +313,7 @@
   padding: 0.4rem;
 }
 .postal-code-browser-content label,
-.postal-code-browser-content input,
-.postal-code-browser-content select {
+.postal-code-browser-content input {
   display: block;
   width: 100%;
   margin-bottom: 0.4rem;
@@ -679,18 +659,26 @@
     box-sizing: border-box;
     height: 2.9rem;
   }
-  .postal-map-actions > :is(details, #share-view) {
+  .postal-map-actions > :is(details, #reset-map, #share-view) {
     flex: none;
   }
+  #reset-map {
+    margin-left: auto;
+  }
 }
-#share-view {
-  margin-left: auto;
-}
-.postal-legend {
-  margin-left: 0;
-}
-#postal-prefix {
-  box-sizing: border-box;
+/* From md to lg the row has room for these icons only; their names stay for assistive technology. */
+@media (768px <= width < 1024px) {
+  .share-label {
+    display: none;
+  }
+  .reset-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 /* The code list: a grid of buttons, one tap or click per code. */
 .field-icon {
@@ -764,10 +752,6 @@
   }
   .postal-map-actions {
     padding-block: 0.25rem;
-  }
-  #postal-prefix,
-  #address-query {
-    font-size: 16px;
   }
   /* Compact phone controls: 36 px tall with 16 px text, so iOS does not zoom. */
   #postal-mobile-tools :is(.form-control, .btn-solid, .btn-outline),
