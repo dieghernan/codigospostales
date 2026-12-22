@@ -9,12 +9,12 @@
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mapa de códigos postales de España · Códigos postales de España</title>
+    <title>Mapa de códigos postales de España</title>
     <link rel="canonical" href="https://dieghernan.github.io/codigospostales/visor/">
     <meta property="og:url" content="https://dieghernan.github.io/codigospostales/visor/">
     <meta name="description" content="Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.">
     <meta property="og:description" content="Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.">
-    <meta property="og:title" content="Mapa de códigos postales de España · Códigos postales de España">
+    <meta property="og:title" content="Mapa de códigos postales de España">
     <meta property="og:site_name" content="Códigos postales de España">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
@@ -39,7 +39,7 @@
             "url": "https://dieghernan.github.io/codigospostales/visor/",
             "isPartOf": { "@id": "https://dieghernan.github.io/codigospostales/#website" },
             "inLanguage": "es-ES",
-            "name": "Mapa de códigos postales de España",
+            "name": "Visor de códigos postales",
             "description": "Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.",
             "breadcrumb": { "@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb" }
           },
@@ -58,7 +58,7 @@
                 "@type": "ListItem",
                 "@id": "https://dieghernan.github.io/codigospostales/visor/#breadcrumb-2",
                 "position": 2,
-                "name": "Mapa de códigos postales de España"
+                "name": "Visor de códigos postales"
               }
             ]
           }
@@ -78,11 +78,9 @@
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
           integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
-          integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&amp;family=Mona+Sans:ital,wght@0,200..900;1,200..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap">
     <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/codigospostales/assets/css/main.css">
     <link rel="stylesheet" href="https://dieghernan.github.io/codigospostales/assets/css/custom.css">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
@@ -99,7 +97,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "@id": "https://dieghernan.github.io/codigospostales/visor/#app",
-  "name": "Mapa de códigos postales de España",
+  "name": "Visor de códigos postales",
   "description": "Busca por código postal o dirección en el mapa de España. Consulta áreas estimadas del consolidado simplificado y compáralas con CartoCiudad.",
   "image": "https://dieghernan.github.io/codigospostales/assets/img/social-preview.jpg",
   "url": "https://dieghernan.github.io/codigospostales/visor/",
@@ -212,8 +210,8 @@
         <div class="lg:container pt-7">
           <div class="row justify-content-center">
             <div class="col-12 lg:col-8">
-              <h1 class="p-name fs-4xl">Mapa de códigos postales de España</h1>
-              <p class="chulapa-subtitle p-summary fs-lg">Busca un código postal o una dirección y explora las áreas estimadas</p>
+              <h1 class="p-name fs-4xl">Visor de códigos postales</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Busca un código o una dirección</p>
               <hr class="mb-0">
             </div>
           </div>
@@ -259,8 +257,10 @@ y vuelve a abrirlo con el icono de capas.</li>
 capas. El ajuste solo afecta al relleno de <strong>Códigos postales estimados</strong>.
 Baja la opacidad al 0 % para ver el fondo con solo los contornos de las
 áreas postales.</li>
-        <li>En escritorio, el prefijo, la lista de códigos, <strong>Compartir vista</strong> e
-<strong>Información</strong> están en una fila sobre el mapa.</li>
+        <li><strong>Empezar de nuevo</strong> recarga el visor con la vista inicial y borra la
+búsqueda y la selección. En móvil está dentro de <strong>Explorar</strong>.</li>
+        <li>En escritorio, el prefijo, la lista de códigos, <strong>Empezar de nuevo</strong>,
+<strong>Compartir vista</strong> e <strong>Información</strong> están en una fila sobre el mapa.</li>
         <li>En móvil, la barra inferior ofrece <strong>Buscar</strong>, <strong>Explorar</strong> para el prefijo
 y la lista de códigos e <strong>Información</strong> para la leyenda y el alcance de
 los datos. <strong>Compartir</strong> está bajo el control de capas. Usa la flecha
