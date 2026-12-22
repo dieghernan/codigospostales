@@ -2,6 +2,7 @@
 
 ## En desarrollo
 
+- El visor ocupa la pantalla con la opción `fill_viewport` de chulapa2 en lugar de su propio CSS de altura completa.
 - La barra de controles de escritorio y la barra inferior de móvil tienen altura fija, así que el mapa ya no se mueve cuando terminan de cargar las fuentes del tema.
 - En móvil, elegir un prefijo en Explorar cierra la hoja para dejar ver sus áreas, como al elegir un código, y el anillo de foco de los campos de la hoja ya no queda recortado.
 - El visor marca la sección abierta de la barra inferior con una línea superior, como Leaflet-providersESP. El panel de Información de escritorio toma la altura de su contenido, la hoja de Información en móvil ya no repite su título y todos los botones × comparten estilo. Las áreas parten de un 20 % de opacidad para que las calles se lean a escala de ciudad, y la ventana emergente del CP solo aparece al pulsar un área en el mapa.
