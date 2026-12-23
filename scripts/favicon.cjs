@@ -7,7 +7,7 @@ const fs = require('node:fs/promises');
 async function main() {
   const assets = path.resolve(__dirname, '../docs/assets/img');
   const source = path.join(assets, 'favicon.svg');
-  for (const size of [16, 32, 192, 512]) {
+  for (const size of [192, 512]) {
     const name = `favicon-${size}.png`;
     await sharp(source).resize(size, size).png().toFile(path.join(assets, name));
   }

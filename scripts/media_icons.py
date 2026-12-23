@@ -19,7 +19,7 @@ def main():
         points = [(x * scale, y * scale) for x, y in points]
         draw.polygon(points, fill=color)
         draw.line(points + [points[0]], fill='#003449', width=3 * scale, joint='curve')
-    for size in (16, 32, 192, 512):
+    for size in (192, 512):
         image.resize((size, size), Image.Resampling.LANCZOS).save(ASSETS / f'favicon-{size}.png')
     # Phones cut their own shape, so these fill the square. A maskable icon keeps
     # the drawing inside the central circle that every shape shows.

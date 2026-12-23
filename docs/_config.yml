@@ -136,7 +136,6 @@ exclude:
   - README.md
   # Ninguna página usa estas imágenes. La de GitHub se sube en los ajustes del repositorio.
   - assets/img/codigos-postales-28-python.png
-  - assets/img/favicon-16.png
   - assets/img/github-preview.jpg
 
 markdown: kramdown
