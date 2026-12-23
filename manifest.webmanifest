@@ -3,7 +3,7 @@
   "short_name": "Cód. Postales",
   "description": "Delimitaciones estimadas de los códigos postales de España a partir de datos abiertos de CartoCiudad, disponibles en GeoPackage.",
   "id": "/codigospostales/",
-  "start_url": "/codigospostales/",
+  "start_url": "/codigospostales/visor/mapa/",
   "scope": "/codigospostales/",
   "display": "standalone",
   "orientation": "any",
@@ -24,16 +24,54 @@
       "purpose": "any"
     },
     {
-      "src": "/codigospostales/assets/img/favicon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/codigospostales/assets/img/favicon-512.png",
+      "src": "/codigospostales/assets/img/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/codigospostales/assets/img/app-narrow.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Mapa de los códigos postales de Barcelona en el móvil"
+    },
+    {
+      "src": "/codigospostales/assets/img/app-wide.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Mapa de los códigos postales de Barcelona en el escritorio"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Descargar los datos",
+      "short_name": "Descargas",
+      "description": "Archivos GeoPackage con las áreas postales",
+      "url": "/codigospostales/#archivos-disponibles",
+      "icons": [
+        {
+          "src": "/codigospostales/assets/img/shortcut-download.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Ejemplos de uso",
+      "short_name": "Ejemplos",
+      "description": "Cómo usar los datos en R, Python y QGIS",
+      "url": "/codigospostales/ejemplos/",
+      "icons": [
+        {
+          "src": "/codigospostales/assets/img/shortcut-examples.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
