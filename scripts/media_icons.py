@@ -21,7 +21,14 @@ def main():
         draw.line(points + [points[0]], fill='#003449', width=3 * scale, joint='curve')
     for size in (16, 32, 192, 512):
         image.resize((size, size), Image.Resampling.LANCZOS).save(ASSETS / f'favicon-{size}.png')
-    image.resize((180, 180), Image.Resampling.LANCZOS).save(ASSETS / 'apple-touch-icon.png')
+    # Phones cut their own shape, so these fill the square. A maskable icon keeps
+    # the drawing inside the central circle that every shape shows.
+    square = Image.new('RGBA', image.size, '#003449')
+    square.alpha_composite(image)
+    square.convert('RGB').resize((180, 180), Image.Resampling.LANCZOS).save(ASSETS / 'apple-touch-icon.png')
+    maskable = Image.new('RGB', (512, 512), '#003449')
+    maskable.paste(square.convert('RGB').resize((380, 380), Image.Resampling.LANCZOS), (66, 66))
+    maskable.save(ASSETS / 'icon-maskable-512.png')
     image.save(ASSETS / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
 
 

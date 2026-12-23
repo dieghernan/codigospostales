@@ -1,4 +1,5 @@
 // Run with Node.js and sharp installed: node scripts/favicon.cjs
+// media_icons.py renders the icons that phones cut: apple-touch and maskable.
 const sharp = require('sharp');
 const path = require('node:path');
 const fs = require('node:fs/promises');
@@ -6,8 +7,8 @@ const fs = require('node:fs/promises');
 async function main() {
   const assets = path.resolve(__dirname, '../docs/assets/img');
   const source = path.join(assets, 'favicon.svg');
-  for (const size of [16, 32, 180, 192, 512]) {
-    const name = size === 180 ? 'apple-touch-icon.png' : `favicon-${size}.png`;
+  for (const size of [16, 32, 192, 512]) {
+    const name = `favicon-${size}.png`;
     await sharp(source).resize(size, size).png().toFile(path.join(assets, name));
   }
   const sizes = [16, 32, 48];
