@@ -10,7 +10,6 @@ generation dates and product versions; do not copy these values into templates.
 
 `dataset.html` describes the same dataset on the landing page and both viewers.
 `application.html` links each viewer to that dataset using its stable identifier.
-`distribution.html` and `release.html` resolve each product's own metadata.
 The publication date is distinct from file generation dates and source freshness.
 
 Build from `docs/` with `bundle exec jekyll build`, then run

@@ -1,11 +1,5 @@
 ---
 ---
-/* Keep focus visible on native controls and disclosures. The theme covers links. */
-button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
-  outline: var(--bs-focus-ring);
-  outline-offset: 3px;
-}
-
 // ORCID's official icon for iDs that were typed in rather than authenticated,
 // unaltered and at least 16px, as its display guidelines ask.
 // https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/
