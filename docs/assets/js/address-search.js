@@ -171,7 +171,7 @@ window.addAddressSearch = (map, { launcher, onOpen, beforeSearch, onLocate, onCo
           title: 'Dirección localizada',
           attribution: 'Geocodificación: <a href="https://www.cartociudad.es/">CartoCiudad (IGN/CNIG)</a>'
         }).addTo(map).bindPopup(content);
-        map.setView([location.lat, location.lng], 16);
+        map.setView([location.lat, location.lng], 16, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? { animate: false } : {});
         marker.openPopup();
         const returnFocus = results.contains(document.activeElement);
         results.hidden = true;

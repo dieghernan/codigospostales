@@ -521,6 +521,9 @@ test('folds the map credits into one line on mobile', async ({ page }) => {
   await toggle.click();
   await expect(page.getByRole('button', { name: 'Ocultar créditos del mapa', exact: true })).toHaveAttribute('aria-expanded', 'true');
   expect((await credits.boundingBox()).height).toBeGreaterThan(folded);
+  await page.getByRole('button', { name: 'Ocultar créditos del mapa' }).click();
+  await credits.getByRole('link', { name: 'Leaflet' }).focus();
+  await expect(page.locator('.postal-credits-toggle')).toHaveAttribute('aria-expanded', 'true');
   await expect(credits.getByRole('link', { name: 'Leaflet' })).toBeVisible();
 });
 
@@ -650,6 +653,7 @@ test('returns keyboard focus to the address field after choosing a result', asyn
 test('explores and selects a CP from the filterable list of buttons', async ({ page }) => {
   await page.goto(mapPath);
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
+  await expect(page.locator('#code-list button')).toHaveCount(0);
   await page.locator('.postal-code-browser > summary').focus();
   await page.keyboard.press('Enter');
   const filter = page.getByRole('searchbox', { name: 'Filtrar códigos del prefijo' });
@@ -836,4 +840,23 @@ test('keeps postal areas clickable after geolocating and clears the location not
   await page.locator('#postal-prefix').selectOption('28');
   await expect(page.locator('#map-status')).toHaveAttribute('data-state', 'ready', { timeout: 45000 });
   await expect(dot).toHaveCount(0);
+});
+
+test('keeps focus inside layer labels and the search bar in landscape', async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 320 });
+  await page.goto(mapPath);
+  await page.locator('.leaflet-control-layers-toggle').press('Space');
+  await expect(page.locator('.layers-close')).toBeFocused();
+  await page.keyboard.press('Tab');
+  const label = page.locator('.leaflet-control-layers label').first();
+  await expect(label.locator('input')).toBeFocused();
+  await expect(label).toHaveCSS('outline-offset', '-3px');
+  await expect(label).toHaveCSS('outline-style', 'solid');
+  await expect(label.locator('input')).toHaveCSS('outline-style', 'none');
+  await page.keyboard.press('Escape');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.locator('#address-open').click();
+  await expect(page.locator('#address-query')).toBeFocused();
+  await expect(page.locator('.address-field')).toHaveCSS('outline-style', 'solid');
+  await expect(page.locator('.address-field')).toHaveCSS('outline-offset', '-2px');
 });
