@@ -6,6 +6,7 @@
   const select = document.getElementById('postal-prefix');
   const loading = document.getElementById('map-loading');
   const pendingLoads = new Map();
+  const codeBrowser = document.querySelector('.postal-code-browser');
   const legend = document.querySelector('.postal-legend');
   const legendPanel = legend.querySelector('.postal-legend-content');
   const mobile = window.matchMedia('(width < 768px)');
@@ -14,14 +15,15 @@
 
   function positionMapPanels() {
     const bounds = container.getBoundingClientRect();
-    const attribution = container.querySelector('.leaflet-control-attribution');
-    const footerHeight = attribution?.getBoundingClientRect().height || 0;
     if (mobile.matches) {
       const viewport = window.visualViewport;
       const offset = viewport ? Math.max(0, bounds.bottom - viewport.offsetTop - viewport.height) : 0;
       mobileTools.style.setProperty('--postal-keyboard-offset', `${offset}px`);
       return;
     }
+    const attribution = container.querySelector('.leaflet-control-attribution');
+    const footerHeight = attribution?.getBoundingClientRect().height || 0;
+    if (codeBrowser.open) positionCodeBrowser();
     const top = Math.max(10, bounds.top + 10);
     legendPanel.style.setProperty('--legend-top', `${top}px`);
     // The panel is as tall as its content, and never runs past the map's bottom edge.
@@ -110,6 +112,7 @@
     color: '#142c3d', weight: 3, fillColor: '#58a879', fillOpacity: 0.2 * 5 / 3
   };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionOptions = () => reducedMotion.matches ? { animate: false } : {};
   const styleAnimations = new WeakMap();
   const hoveredAreas = new WeakSet();
 
@@ -407,6 +410,7 @@
     creditsToggle.title = label;
     positionMapPanels();
   }
+  credits.addEventListener('focusin', () => setCredits(true));
   creditsToggle.addEventListener('click', () => setCredits(!credits.classList.contains('is-open')));
   L.DomEvent.disableClickPropagation(creditsToggle);
   credits.after(creditsToggle);
@@ -582,13 +586,19 @@
       postal.clearLayers().addData(data);
       loadedPrefix = prefix;
       codeFilter.value = '';
-      renderCodeList();
       selectedCode = undefined;
+      availableCodes = [...new Set(data.features.map(feature => feature.properties.COD_POSTAL))].sort();
+      renderedFilter = undefined;
+      codeList.replaceChildren();
+      if (codeBrowser.open || (mobileTools.open && activeTool?.dataset.postalTool === 'explore')) {
+        renderCodeList();
+      }
       document.getElementById('postal-code-status').textContent = '';
 
       if (fit) {
         map.fitBounds(postal.getBounds(), {
           padding: [16, 16],
+          ...motionOptions(),
           maxZoom: 12
         });
       }
@@ -677,7 +687,7 @@
     }
     selectedCode = code;
     match.setStyle(selectedStyle).bringToFront();
-    if (fit) map.fitBounds(match.getBounds(), { padding: [24, 24], maxZoom: 16 });
+    if (fit) map.fitBounds(match.getBounds(), { ...motionOptions(), padding: [24, 24], maxZoom: 16 });
     if (announce) {
       document.getElementById('postal-code-status').textContent =
         `CP ${code}: área estimada seleccionada.`;
@@ -691,7 +701,6 @@
   }
 
   let codeSearch = 0;
-  const codeBrowser = document.querySelector('.postal-code-browser');
   const codeFilter = document.getElementById('code-filter');
   const codeList = document.getElementById('code-list');
   function positionCodeBrowser() {
@@ -700,18 +709,23 @@
     const bottom = container.querySelector('.leaflet-control-attribution').getBoundingClientRect().top;
     codeBrowser.style.setProperty('--code-list-height', `${Math.max(80, bottom - top - 10)}px`);
   }
-  window.addEventListener('resize', positionCodeBrowser);
+  let availableCodes = [];
+  let renderedFilter;
+  const exclusiveDetails = 'name' in codeBrowser;
   codeBrowser.addEventListener('toggle', () => {
     if (codeBrowser.open) {
-      legend.open = false;
+      if (!exclusiveDetails) legend.open = false;
+      renderCodeList();
       layersControl.collapse();
       positionCodeBrowser();
     }
   });
   // Each code is a button: one tap selects it, with no separate confirm step.
   function renderCodeList() {
-    const codes = [...new Set(postal.getLayers().map(layer => layer.feature.properties.COD_POSTAL))]
-      .sort().filter(code => code.startsWith(codeFilter.value.trim()));
+    const filter = codeFilter.value.trim();
+    if (filter === renderedFilter) return;
+    renderedFilter = filter;
+    const codes = availableCodes.filter(code => code.startsWith(filter));
     codeList.replaceChildren(...codes.map(code => {
       const item = document.createElement('li');
       const button = document.createElement('button');
@@ -949,7 +963,7 @@
 
       const loaded = await loadPrefix({ fit: !savedView });
       if (savedView) {
-        map.setView([Number(saved.get('lat')), Number(saved.get('lng'))], Number(saved.get('zoom')));
+        map.setView([Number(saved.get('lat')), Number(saved.get('lng'))], Number(saved.get('zoom')), motionOptions());
       }
       if (loaded && /^\d{5}$/.test(saved.get('cp') || '')) {
         if (!selectCode(saved.get('cp'), !savedView)) {
@@ -1011,6 +1025,7 @@
       }
       layersControl.collapse();
       activeTool = button;
+      if (button.dataset.postalTool === 'explore') renderCodeList();
       for (const tool of toolButtons) {
         tool.setAttribute('aria-expanded', String(tool === button));
       }
@@ -1040,7 +1055,7 @@
     const legendTrigger = legend.querySelector('summary');
     legend.addEventListener('toggle', () => {
       if (legend.open) {
-        codeBrowser.open = false;
+        if (!exclusiveDetails) codeBrowser.open = false;
         layersControl.collapse();
         positionMapPanels();
       }

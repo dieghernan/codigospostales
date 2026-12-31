@@ -154,7 +154,16 @@
   min-height: 36px;
 }
 .address-field:has(#address-query:focus-visible) {
-  box-shadow: inset 0 0 0 2px var(--bs-focus-ring-color);
+  outline: 2px solid var(--bs-focus-ring-color);
+  outline-offset: -2px;
+}
+.address-field:has(#address-query:focus-visible) #address-query {
+  outline: none;
+}
+@media (forced-colors: active) {
+  .address-field:has(#address-query:focus-visible) {
+    outline-color: Highlight;
+  }
 }
 .address-field .btn-icon {
   flex: none;
@@ -182,7 +191,6 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  outline: 0;
 }
 #address-query::-webkit-search-cancel-button {
   display: none;
@@ -482,6 +490,17 @@
 #postal-map .leaflet-control-layers label {
   margin-bottom: 0.35rem;
 }
+#postal-map .leaflet-control-layers label:has(.leaflet-control-layers-selector) {
+  padding: 3px;
+}
+/* Frame the label without covering the check mark or radio dot. */
+#postal-map .leaflet-control-layers label:has(.leaflet-control-layers-selector:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+#postal-map .leaflet-control-layers label:has(.leaflet-control-layers-selector:focus-visible) input {
+  outline: none;
+}
 #postal-map .leaflet-control-layers-overlays:has(+ .postal-opacity-control) > label:last-child {
   margin-block-start: .5rem;
   margin-block-end: .125rem;
@@ -602,7 +621,7 @@
 }
 /* Buttons that fill a bar or sit at a panel's edge draw their ring inside,
    so it is not clipped or pressed against the edge. */
-.postal-map-app :is(.postal-tool-bar button, .sheet-close, .postal-credits-toggle, #share-view):focus-visible {
+.postal-map-app :is(.postal-tool-bar button, .sheet-close, .postal-credits-toggle, #share-view, .code-grid button, #address-results button, .layers-close):focus-visible {
   outline-offset: -4px;
 }
 .postal-map-app .postal-tool-bar button:focus-visible {

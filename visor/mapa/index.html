@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-29 -->
+    <!-- Page build 2026-12-31 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -155,7 +155,7 @@
 <link rel="describedby" type="text/plain" title="Información para asistentes de IA" href="https://dieghernan.github.io/codigospostales/llms.txt">
 
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="/codigospostales/assets/css/visor.css">
 
 
@@ -235,7 +235,7 @@
     </div>
     <p id="postal-prefix-help" class="help-text">Primeros dos dígitos del CP, no la provincia.</p>
   </section>
-  <details class="postal-code-browser">
+  <details class="postal-code-browser" name="postal-panels">
     <summary>Lista de códigos postales</summary>
     <form id="browse-codes" class="postal-code-browser-content" aria-label="Explorar códigos del prefijo">
       <label for="code-filter">Filtrar códigos del prefijo</label>
@@ -255,7 +255,7 @@
     <input id="share-url" class="form-control form-control-sm" type="text" readonly hidden aria-label="Enlace a esta vista">
     <button id="share-close" class="btn-icon theme-secondary sheet-close" type="button" aria-label="Cerrar enlace compartido" title="Cerrar enlace compartido"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </div>
-  <details class="postal-legend">
+  <details class="postal-legend" name="postal-panels">
     <summary><i class="bi bi-info-circle" aria-hidden="true"></i> Información</summary>
     <div class="postal-legend-content" role="region" aria-labelledby="legend-heading">
       <div class="legend-heading-row d-flex align-items-center justify-content-between gap-3 border-bottom mb-4 pb-3">
@@ -341,8 +341,8 @@
     <script type="module" src="https://dieghernan.github.io/codigospostales/assets/js/navbar.js"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@v1.5.0/dist/leaflet-providersESP.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@v1.5.0/dist/leaflet-providersESP.min.js" integrity="sha384-KrExrVgSst/mgEC2okAzok3ZRd0oX/lHOkQVywD5gtL6cZ4KZRh7ReJzUfofG18b" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="/codigospostales/assets/js/address-search.js"></script>
 <script src="/codigospostales/assets/js/visor.js"></script>
   </body>
