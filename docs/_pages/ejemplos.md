@@ -136,7 +136,7 @@ Haz clic o toca la imagen para ampliar.
 
 <div class="col-8 md:col-6 mx-auto my-6">
   <a href="{{ preview_map }}" data-photoswipe="image">
-    <img src="{{ preview_map }}" class="img-thumbnail" 
+    <img src="{{ preview_map }}" class="img-thumbnail" width="1120" height="1120"
          alt="Mapa de las delimitaciones estimadas de los códigos postales con prefijo 28, con relleno azul claro y contornos oscuros.">
   </a>
 </div>

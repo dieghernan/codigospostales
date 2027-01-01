@@ -87,7 +87,7 @@ geometría completa de cada código, sin recortarla a una provincia.
 
 <div class="col-8 md:col-6 mx-auto my-6">
   <a href="{{ map }}" data-photoswipe="image">
-    <img src="{{ map }}" class="img-thumbnail"
+    <img src="{{ map }}" class="img-thumbnail" width="1120" height="1120"
          alt="Delimitaciones estimadas de los códigos postales con prefijo 28, en azul claro con contornos oscuros.">
   </a>
 </div>
